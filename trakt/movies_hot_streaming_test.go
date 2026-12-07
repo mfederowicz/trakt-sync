@@ -12,8 +12,8 @@ import (
 	"github.com/mfederowicz/trakt-sync/uri"
 )
 
-// TestMoviesServiceHotAndStreaming checks that the hot and streaming routes are locked in the registry: the methods
-// return an *EndpointRemovedError and send no request.
+// TestMoviesServiceHotAndStreaming checks that the code of the hot and streaming routes is removed in the registry:
+// the methods return an *EndpointRemovedError and send no request.
 func TestMoviesServiceHotAndStreaming(t *testing.T) {
 	tests := []struct {
 		name string
@@ -22,14 +22,14 @@ func TestMoviesServiceHotAndStreaming(t *testing.T) {
 	}{
 		{
 			name: "hot",
-			want: "GET movies/hot is locked since 2026-11-17: Trakt removed this endpoint from its API, the live API no longer serves it; no request was sent",
+			want: "GET movies/hot is removed since 2026-12-07: Trakt removed this endpoint from its API, the live API no longer serves it; no request was sent",
 			call: func(s *MoviesService, opts *uri.ListOptions) ([]*str.MoviesItem, *str.Response, error) {
 				return s.GetHotMovies(context.Background(), opts)
 			},
 		},
 		{
 			name: "streaming",
-			want: "GET movies/streaming/{period} is locked since 2026-11-17: Trakt removed this endpoint from its API, the live API no longer serves it; no request was sent",
+			want: "GET movies/streaming/{period} is removed since 2026-12-07: Trakt removed this endpoint from its API, the live API no longer serves it; no request was sent",
 			call: func(s *MoviesService, opts *uri.ListOptions) ([]*str.MoviesItem, *str.Response, error) {
 				return s.GetStreamingMovies(context.Background(), "daily", opts)
 			},

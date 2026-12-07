@@ -61,7 +61,6 @@ const (
 	EmptyServiceIDMsg            = "set streaming service id ie: -service_id netflix"
 	EmptySmartListIDMsg          = "set smart list slug ie: -i my-smart-list"
 	CountryUsage                 = "2 character country code ie: us"
-	EndpointNotLiveMsg           = "the Trakt API returns 404 for this route (documented, but not served by the live API): %w"
 	EmptyCountryMsg              = "set 2 character country code ie: -country us"
 	EmptyMovieIDMsg              = "set Trakt ID, Trakt slug, or IMDB ID Example:  ie: -i 12345 or -i tron-legacy-2010"
 	EmptyNotesIDMsg              = "set notesId ie: -i 12345678"

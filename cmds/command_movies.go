@@ -92,10 +92,6 @@ func moviesFunc(cmd *Command, _ ...string) error {
 		consts.Studios:      handlers.MoviesStudiosHandler{},
 		consts.Watching:     handlers.MoviesWatchingHandler{},
 		consts.Videos:       handlers.MoviesVideosHandler{},
-		consts.Refresh:      handlers.MoviesRefreshHandler{},
-
-		consts.Hot:       handlers.MoviesHotHandler{},
-		consts.Streaming: handlers.MoviesStreamingHandler{},
 
 		consts.Report:           handlers.MoviesReportHandler{},
 		consts.RefreshJustwatch: handlers.MoviesRefreshJustwatchHandler{},
