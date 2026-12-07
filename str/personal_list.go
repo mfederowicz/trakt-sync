@@ -14,6 +14,7 @@ type PersonalList struct {
 	CreatedAt      *Timestamp       `json:"created_at,omitempty"`
 	UpdatedAt      *Timestamp       `json:"updated_at,omitempty"`
 	ItemCount      *int             `json:"item_count,omitempty"`
+	TotalRuntime   *int             `json:"total_runtime,omitempty"`
 	CommentCount   *int             `json:"comment_count,omitempty"`
 	Likes          *int             `json:"likes,omitempty"`
 	IDs            *IDs             `json:"ids,omitempty"`
