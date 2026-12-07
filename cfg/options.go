@@ -141,9 +141,6 @@ var ModuleActionConfig = map[string]OptionsConfig{
 	"movies:report": {
 		Reason: []string{"duplicate", "remove", "data_refresh", "metadata", "adult", "runtime", "language", "spam", "tmdb", "other"},
 	},
-	"movies:streaming": {
-		Period: []string{"daily", "weekly", "monthly"},
-	},
 	"movies:comments": {
 		Type: []string{},
 		Sort: []string{"newest", "oldest", "likes", "replies", "highest", "lowest", "plays"},

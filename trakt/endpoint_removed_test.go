@@ -25,18 +25,19 @@ func lockRegisteredRoutes(t *testing.T) {
 }
 
 // TestLockedEndpointsSendNoRequest checks that every method of a registered endpoint, once the endpoint is
-// locked, returns an *EndpointRemovedError with its notice and never reaches the API.
+// locked or its code removed, returns an *EndpointRemovedError with its notice and never reaches the API.
 func TestLockedEndpointsSendNoRequest(t *testing.T) {
 	lockRegisteredRoutes(t)
 	ctx := context.Background()
 	tests := []struct {
-		name   string
-		method string
-		route  string
-		reason string // the reason of the 2026-10-13 routes still served when not set
-		call   func(c *Client) (*str.Response, error)
+		name    string
+		method  string
+		route   string
+		reason  string // the reason of the 2026-10-13 routes still served when not set
+		removed string // the Removed date of a route whose code is gone; it wins over the test's Locked date
+		call    func(c *Client) (*str.Response, error)
 	}{
-		{name: "RefreshMovieMetadata", method: http.MethodPost, route: "movies/{id}/refresh",
+		{name: "RefreshMovieMetadata", method: http.MethodPost, route: "movies/{id}/refresh", removed: "2026-12-07",
 			reason: "Trakt removed this endpoint from its API, the live API no longer serves it", call: func(c *Client) (*str.Response, error) {
 				return c.Movies.RefreshMovieMetadata(ctx, "tron-legacy-2010")
 			}},
@@ -75,12 +76,12 @@ func TestLockedEndpointsSendNoRequest(t *testing.T) {
 				_, resp, err := c.SocialRecommendations.GetSocialMovieRecommendations(ctx, &uri.ListOptions{})
 				return resp, err
 			}},
-		{name: "GetHotMovies", method: http.MethodGet, route: "movies/hot",
+		{name: "GetHotMovies", method: http.MethodGet, route: "movies/hot", removed: "2026-12-07",
 			reason: "Trakt removed this endpoint from its API, the live API no longer serves it", call: func(c *Client) (*str.Response, error) {
 				_, resp, err := c.Movies.GetHotMovies(ctx, &uri.ListOptions{})
 				return resp, err
 			}},
-		{name: "GetStreamingMovies", method: http.MethodGet, route: "movies/streaming/{period}",
+		{name: "GetStreamingMovies", method: http.MethodGet, route: "movies/streaming/{period}", removed: "2026-12-07",
 			reason: "Trakt removed this endpoint from its API, the live API no longer serves it", call: func(c *Client) (*str.Response, error) {
 				_, resp, err := c.Movies.GetStreamingMovies(ctx, "daily", &uri.ListOptions{})
 				return resp, err
@@ -152,7 +153,11 @@ func TestLockedEndpointsSendNoRequest(t *testing.T) {
 			if tt.reason != "" {
 				reason = tt.reason
 			}
-			want := tt.method + " " + tt.route + " is locked since 2026-11-01: " + reason + "; no request was sent"
+			stage := " is locked since 2026-11-01: "
+			if tt.removed != "" {
+				stage = " is removed since " + tt.removed + ": "
+			}
+			want := tt.method + " " + tt.route + stage + reason + "; no request was sent"
 			if err.Error() != want {
 				t.Errorf("error is %q, want %q", err.Error(), want)
 			}
@@ -183,5 +188,18 @@ func TestLockedEndpointLeavesOthersAlone(t *testing.T) {
 		if err := lockedEndpoint(tt.method, tt.route); err != nil {
 			t.Errorf("%s %s: %v, want nil", tt.method, tt.route, err)
 		}
+	}
+}
+
+// TestRemovedEndpointNotRegistered checks that a removed method still fails when its route is missing from the
+// registry, so it never reports success without a request.
+func TestRemovedEndpointNotRegistered(t *testing.T) {
+	err := removedEndpoint(http.MethodGet, "no/such/route")
+	removed := new(EndpointRemovedError)
+	if !errors.As(err, &removed) {
+		t.Fatalf("error is %v, want *EndpointRemovedError", err)
+	}
+	if removed.Notice.Method != http.MethodGet || removed.Notice.Route != "no/such/route" {
+		t.Errorf("notice is for %s %s, want GET no/such/route", removed.Notice.Method, removed.Notice.Route)
 	}
 }

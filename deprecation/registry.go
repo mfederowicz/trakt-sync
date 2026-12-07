@@ -27,14 +27,15 @@ const (
 	day20261120 = "2026-11-20"
 	// day20261127 is the day the Trakt API contract removed the last three Plex settings routes, answering 404 since 2026-11-18
 	day20261127 = "2026-11-27"
+	day20261207 = "2026-12-07"
 )
 
 // notices lists every deprecated endpoint with the module action that calls it.
 // A stage change is a new date on the row: Locked stops the requests, Removed marks the code as gone.
 var notices = []Notice{
-	{Module: consts.Movies, Action: consts.Hot, Method: http.MethodGet, Route: "movies/hot", Reason: endpointGone, Deprecated: day20261117, Locked: day20261117},
-	{Module: consts.Movies, Action: consts.Refresh, Method: http.MethodPost, Route: "movies/{id}/refresh", Reason: endpointGone, Deprecated: day20261013, Locked: day20261120},
-	{Module: consts.Movies, Action: consts.Streaming, Method: http.MethodGet, Route: "movies/streaming/{period}", Reason: endpointGone, Deprecated: day20261117, Locked: day20261117},
+	{Module: consts.Movies, Action: consts.Hot, Method: http.MethodGet, Route: "movies/hot", Reason: endpointGone, Deprecated: day20261117, Locked: day20261117, Removed: day20261207},
+	{Module: consts.Movies, Action: consts.Refresh, Method: http.MethodPost, Route: "movies/{id}/refresh", Reason: endpointGone, Deprecated: day20261013, Locked: day20261120, Removed: day20261207},
+	{Module: consts.Movies, Action: consts.Streaming, Method: http.MethodGet, Route: "movies/streaming/{period}", Reason: endpointGone, Deprecated: day20261117, Locked: day20261117, Removed: day20261207},
 	{Module: consts.People, Action: consts.Lists, Method: http.MethodGet, Route: "people/{id}/lists/{type}/{sort}", Reason: peopleListsEmpty, Deprecated: day20261020},
 	{Module: consts.People, Action: consts.Refresh, Method: http.MethodPost, Route: "people/{id}/refresh", Reason: endpointGone, Deprecated: day20261013, Locked: day20261120},
 	{Module: consts.Search, Action: consts.RemoveRecent, Method: http.MethodPost, Route: "search/recent/remove", Reason: endpointGone, Deprecated: day20261013, Locked: day20261120},

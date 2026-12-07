@@ -27,7 +27,6 @@ func TestHandlersWithoutResponse(t *testing.T) {
 		{name: "comments like", handler: CommentsLikeHandler{}, options: str.Options{CommentID: 1}},
 		{name: "lists like", handler: ListsLikeHandler{}, options: str.Options{InternalID: "1"}},
 		{name: "lists list", handler: ListsListHandler{}, options: str.Options{InternalID: "1"}},
-		{name: "movies refresh", handler: MoviesRefreshHandler{}, options: str.Options{InternalID: "tron-legacy-2010"}},
 		{name: "people refresh", handler: PeopleRefreshHandler{}, options: str.Options{ID: "bryan-cranston"}},
 		{name: "shows refresh", handler: ShowsRefreshHandler{}, options: str.Options{InternalID: "breaking-bad"}},
 		{name: "users list", handler: UsersListHandler{}, options: str.Options{ID: "1"}},

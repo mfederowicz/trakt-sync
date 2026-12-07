@@ -710,29 +710,13 @@ func (m *MoviesService) GetMovieVideos(ctx context.Context, id string, opts *uri
 }
 
 // RefreshMovieMetadata Queue this movie for a full metadata and image refresh.
-// It might take up to 8 hours for the updated metadata to be availabe through the API.
 //
 // API docs: https://docs.trakt.tv/reference/postmoviesrefresh
 //
 // Deprecated: Trakt dropped this endpoint from its API contract on 2026-10-13; the live API no longer serves it (checked 2026-11-20).
-// The method sends no request and returns an *EndpointRemovedError; in a later release it will be removed.
-func (m *MoviesService) RefreshMovieMetadata(ctx context.Context, id string) (*str.Response, error) {
-	if err := lockedEndpoint(http.MethodPost, "movies/{id}/refresh"); err != nil {
-		return nil, err
-	}
-	var url = fmt.Sprintf("movies/%s/refresh", id)
-	m.client.debug("refresh movie:" + url)
-	req, err := m.client.NewRequest(http.MethodPost, url, nil)
-	if err != nil {
-		return nil, err
-	}
-
-	resp, err := m.client.Do(ctx, req, nil)
-	if err != nil {
-		return resp, err
-	}
-
-	return resp, nil
+// Its code is removed: the method sends no request and returns an *EndpointRemovedError.
+func (*MoviesService) RefreshMovieMetadata(_ context.Context, _ string) (*str.Response, error) {
+	return nil, removedEndpoint(http.MethodPost, "movies/{id}/refresh")
 }
 
 // GetHotMovies Returns hot movies, based on current list activity.
@@ -740,12 +724,9 @@ func (m *MoviesService) RefreshMovieMetadata(ctx context.Context, id string) (*s
 // API docs: https://docs.trakt.tv/reference/getmovieshot
 //
 // Deprecated: Trakt removed this endpoint from its API contract on 2026-11-17; the live API no longer serves it.
-// The method sends no request and returns an *EndpointRemovedError; in a later release it will be removed.
-func (m *MoviesService) GetHotMovies(ctx context.Context, opts *uri.ListOptions) ([]*str.MoviesItem, *str.Response, error) {
-	if err := lockedEndpoint(http.MethodGet, "movies/hot"); err != nil {
-		return nil, nil, err
-	}
-	return m.fetchMoviesItems(ctx, "movies/hot", opts)
+// Its code is removed: the method sends no request and returns an *EndpointRemovedError.
+func (*MoviesService) GetHotMovies(_ context.Context, _ *uri.ListOptions) ([]*str.MoviesItem, *str.Response, error) {
+	return nil, nil, removedEndpoint(http.MethodGet, "movies/hot")
 }
 
 // GetStreamingMovies Returns the most streamed movies in the specified time period.
@@ -753,32 +734,9 @@ func (m *MoviesService) GetHotMovies(ctx context.Context, opts *uri.ListOptions)
 // API docs: https://docs.trakt.tv/reference/getmoviesstreaming
 //
 // Deprecated: Trakt removed this endpoint from its API contract on 2026-11-17; the live API no longer serves it.
-// The method sends no request and returns an *EndpointRemovedError; in a later release it will be removed.
-func (m *MoviesService) GetStreamingMovies(ctx context.Context, period string, opts *uri.ListOptions) ([]*str.MoviesItem, *str.Response, error) {
-	if err := lockedEndpoint(http.MethodGet, "movies/streaming/{period}"); err != nil {
-		return nil, nil, err
-	}
-	return m.fetchMoviesItems(ctx, fmt.Sprintf("movies/streaming/%s", period), opts)
-}
-
-func (m *MoviesService) fetchMoviesItems(ctx context.Context, url string, opts *uri.ListOptions) ([]*str.MoviesItem, *str.Response, error) {
-	url, err := uri.AddQuery(url, opts)
-	if err != nil {
-		return nil, nil, err
-	}
-
-	req, err := m.client.NewRequest(http.MethodGet, url, nil)
-	if err != nil {
-		return nil, nil, err
-	}
-
-	list := []*str.MoviesItem{}
-	resp, err := m.client.Do(ctx, req, &list)
-	if err != nil {
-		return nil, resp, err
-	}
-
-	return list, resp, nil
+// Its code is removed: the method sends no request and returns an *EndpointRemovedError.
+func (*MoviesService) GetStreamingMovies(_ context.Context, _ string, _ *uri.ListOptions) ([]*str.MoviesItem, *str.Response, error) {
+	return nil, nil, removedEndpoint(http.MethodGet, "movies/streaming/{period}")
 }
 
 // ReportMovie Report a movie for moderator review.

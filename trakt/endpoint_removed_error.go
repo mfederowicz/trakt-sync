@@ -23,3 +23,12 @@ func lockedEndpoint(method, route string) error {
 	}
 	return &EndpointRemovedError{Notice: notice}
 }
+
+// removedEndpoint returns the *EndpointRemovedError of an endpoint whose code is removed; a route missing from
+// the registry still gets an error with its method and route, so a removed method never reports success
+func removedEndpoint(method, route string) error {
+	if notice, ok := lookupRoute(method, route); ok {
+		return &EndpointRemovedError{Notice: notice}
+	}
+	return &EndpointRemovedError{Notice: deprecation.Notice{Method: method, Route: route}}
+}

@@ -75,8 +75,8 @@ func TestDeprecationResult(t *testing.T) {
 	assert.EqualError(t, deprecationResult(notice), "movies -a refresh is removed since 2026-12-01: Trakt removed this endpoint; no request was sent")
 }
 
-// TestLockedActionsSendNothing checks that an action whose endpoint is locked ends with its notice as the error,
-// prints nothing and never runs.
+// TestLockedActionsSendNothing checks that an action whose endpoint is locked or whose code is removed ends with
+// its notice as the error, prints nothing and never runs.
 func TestLockedActionsSendNothing(t *testing.T) {
 	fs := afero.NewMemMapFs()
 	assert.NoError(t, fs.MkdirAll("/locked/", consts.X755))
@@ -88,6 +88,7 @@ func TestLockedActionsSendNothing(t *testing.T) {
 
 	const status = ": Trakt removed this endpoint from its API, the live API no longer serves it; no request was sent"
 	const gone = " is locked since 2026-11-20" + status
+	const removed = " is removed since 2026-12-07" + status
 	const retired = " is locked since 2026-11-20: Trakt retired saved filters, the live API answers 410 saved_filters_retired; no request was sent"
 	tests := []struct {
 		name string
@@ -95,8 +96,8 @@ func TestLockedActionsSendNothing(t *testing.T) {
 		args []string
 		want string
 	}{
-		{name: "movies hot", cmd: MoviesCmd, args: []string{"-a", "hot"}, want: "movies -a hot is locked since 2026-11-17" + status},
-		{name: "movies streaming", cmd: MoviesCmd, args: []string{"-a", "streaming", "-period", "daily"}, want: "movies -a streaming is locked since 2026-11-17" + status},
+		{name: "movies hot", cmd: MoviesCmd, args: []string{"-a", "hot"}, want: "movies -a hot" + removed},
+		{name: "movies streaming", cmd: MoviesCmd, args: []string{"-a", "streaming", "-period", "daily"}, want: "movies -a streaming" + removed},
 		{name: "users plex_connect", cmd: UsersCmd, args: []string{"-a", "plex_connect", "-return_url", "http://localhost:8080"}, want: "users -a plex_connect is locked since 2026-11-18" + status},
 		{name: "users plex_servers", cmd: UsersCmd, args: []string{"-a", "plex_servers"}, want: "users -a plex_servers is locked since 2026-11-18" + status},
 		{name: "users plex_server", cmd: UsersCmd, args: []string{"-a", "plex_server", "-i", "abc"}, want: "users -a plex_server is locked since 2026-11-18" + status},
@@ -104,7 +105,7 @@ func TestLockedActionsSendNothing(t *testing.T) {
 		{name: "users plex_settings", cmd: UsersCmd, args: []string{"-a", "plex_settings"}, want: "users -a plex_settings is locked since 2026-11-27" + status},
 		{name: "users update_plex_settings", cmd: UsersCmd, args: []string{"-a", "update_plex_settings"}, want: "users -a update_plex_settings is locked since 2026-11-27" + status},
 		{name: "users plex_disconnect", cmd: UsersCmd, args: []string{"-a", "plex_disconnect"}, want: "users -a plex_disconnect is locked since 2026-11-27" + status},
-		{name: "movies refresh", cmd: MoviesCmd, args: []string{"-a", "refresh", "-i", "tron-legacy-2010"}, want: "movies -a refresh" + gone},
+		{name: "movies refresh", cmd: MoviesCmd, args: []string{"-a", "refresh", "-i", "tron-legacy-2010"}, want: "movies -a refresh" + removed},
 		{name: "shows refresh", cmd: ShowsCmd, args: []string{"-a", "refresh", "-i", "the-sopranos"}, want: "shows -a refresh" + gone},
 		{name: "people refresh", cmd: PeopleCmd, args: []string{"-a", "refresh", "-i", "bryan-cranston"}, want: "people -a refresh" + gone},
 		{name: "search remove_recent", cmd: SearchCmd, args: []string{"-a", "remove_recent", "-q", "reacher", "-i", "139606"}, want: "search -a remove_recent" + gone},

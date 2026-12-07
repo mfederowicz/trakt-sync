@@ -39,6 +39,11 @@ schedule.
 
 ### Fixed
 
+### Removed
+
+- The code behind `movies -a hot`, `streaming` and `refresh` is removed; the actions were locked since 2026-11-17 and 2026-11-20. The action names stay: they still send no request and now stop with `movies -a hot is removed since 2026-12-07: Trakt removed this endpoint from its API, the live API no longer serves it; no request was sent`.
+- Library: `MoviesService.GetHotMovies`, `GetStreamingMovies` and `RefreshMovieMetadata` keep their signatures but no code: they return a `*trakt.EndpointRemovedError` for the removed stage and send no request, as before.
+
 ## [1.33.0] - 2026-11-27
 
 ### Added

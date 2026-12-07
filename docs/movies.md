@@ -66,13 +66,13 @@ Needs your login (OAuth). Returns unreleased movies ranked for your taste, at mo
 ```console
 $ ./trakt-sync movies -a anticipated_recommendations -> export_movies_anticipated_recommendations.json
 ```
-##### Hot and streaming movies (locked)
+##### Hot and streaming movies (removed)
 Trakt removed the `hot` and `streaming` charts from its API on 2026-11-17 (the live API already answered 404,
-[trakt/trakt-api#1074](https://github.com/trakt/trakt-api/issues/1074)). Both actions are locked: they send no request
-and stop with a notice:
+[trakt/trakt-api#1074](https://github.com/trakt/trakt-api/issues/1074)). The code behind both actions is removed: they
+send no request and stop with a notice:
 ```console
 $ ./trakt-sync movies -a hot
-movies -a hot is locked since 2026-11-17: Trakt removed this endpoint from its API, the live API no longer serves it; no request was sent
+movies -a hot is removed since 2026-12-07: Trakt removed this endpoint from its API, the live API no longer serves it; no request was sent
 ```
 ##### Filter the movie lists
 `trending`, `popular`, `anticipated`, `watched`, `played`, `collected` and `favorited` take the Trakt media filters:
@@ -227,12 +227,12 @@ an API app without access gets a limited access error.
 ```console
 $ ./trakt-sync movies -a videos -i tron-legacy-2010
 ```
-##### Refresh movie metadata (locked)
+##### Refresh movie metadata (removed)
 Trakt dropped this endpoint from its API contract on 2026-10-13, and the live API answers 404 since 2026-11-20.
-`movies -a refresh` is locked: it sends no request and stops with a notice:
+The code behind `movies -a refresh` is removed: it sends no request and stops with a notice:
 ```console
 $ ./trakt-sync movies -a refresh -i tron-legacy-2010
-movies -a refresh is locked since 2026-11-20: Trakt removed this endpoint from its API, the live API no longer serves it; no request was sent
+movies -a refresh is removed since 2026-12-07: Trakt removed this endpoint from its API, the live API no longer serves it; no request was sent
 ```
 ```console
 $ ./trakt-sync movies -a refresh_justwatch -i tron-legacy-2010
