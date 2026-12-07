@@ -143,21 +143,7 @@ func (s *SearchService) AddRecentSearch(ctx context.Context, search *str.RecentS
 // API docs: https://docs.trakt.tv/reference/postsearchrecentremove
 //
 // Deprecated: Trakt dropped this endpoint from its API contract on 2026-10-13; the live API no longer serves it (checked 2026-11-20).
-// The method sends no request and returns an *EndpointRemovedError; in a later release it will be removed.
-func (s *SearchService) RemoveRecentSearch(ctx context.Context, search *str.RecentSearch) (*str.Response, error) {
-	if err := lockedEndpoint(http.MethodPost, "search/recent/remove"); err != nil {
-		return nil, err
-	}
-	var url = "search/recent/remove"
-	req, err := s.client.NewRequest(http.MethodPost, url, search)
-	if err != nil {
-		return nil, err
-	}
-
-	resp, err := s.client.Do(ctx, req, nil)
-	if err != nil {
-		return resp, err
-	}
-
-	return resp, nil
+// Its code is removed: the method sends no request and returns an *EndpointRemovedError.
+func (*SearchService) RemoveRecentSearch(_ context.Context, _ *str.RecentSearch) (*str.Response, error) {
+	return nil, removedEndpoint(http.MethodPost, "search/recent/remove")
 }

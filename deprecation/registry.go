@@ -38,7 +38,7 @@ var notices = []Notice{
 	{Module: consts.Movies, Action: consts.Streaming, Method: http.MethodGet, Route: "movies/streaming/{period}", Reason: endpointGone, Deprecated: day20261117, Locked: day20261117, Removed: day20261207},
 	{Module: consts.People, Action: consts.Lists, Method: http.MethodGet, Route: "people/{id}/lists/{type}/{sort}", Reason: peopleListsEmpty, Deprecated: day20261020},
 	{Module: consts.People, Action: consts.Refresh, Method: http.MethodPost, Route: "people/{id}/refresh", Reason: endpointGone, Deprecated: day20261013, Locked: day20261120, Removed: day20261207},
-	{Module: consts.Search, Action: consts.RemoveRecent, Method: http.MethodPost, Route: "search/recent/remove", Reason: endpointGone, Deprecated: day20261013, Locked: day20261120},
+	{Module: consts.Search, Action: consts.RemoveRecent, Method: http.MethodPost, Route: "search/recent/remove", Reason: endpointGone, Deprecated: day20261013, Locked: day20261120, Removed: day20261207},
 	{Module: consts.Shows, Action: consts.Refresh, Method: http.MethodPost, Route: "shows/{id}/refresh", Reason: endpointGone, Deprecated: day20261013, Locked: day20261120, Removed: day20261207},
 	{Module: consts.SocialRecommendations, Action: consts.Movies, Method: http.MethodGet, Route: "social_recommendations/movies", Reason: endpointGone, Deprecated: day20261013, Locked: day20261120},
 	{Module: consts.SocialRecommendations, Action: consts.Shows, Method: http.MethodGet, Route: "social_recommendations/shows", Reason: endpointGone, Deprecated: day20261013, Locked: day20261120},

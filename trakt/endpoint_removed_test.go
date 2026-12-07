@@ -54,7 +54,7 @@ func TestLockedEndpointsSendNoRequest(t *testing.T) {
 				_, resp, err := c.People.GetListsContainingThisPerson(ctx, "bryan-cranston", "personal", "popular", &uri.ListOptions{})
 				return resp, err
 			}},
-		{name: "RemoveRecentSearch", method: http.MethodPost, route: "search/recent/remove",
+		{name: "RemoveRecentSearch", method: http.MethodPost, route: "search/recent/remove", removed: "2026-12-07",
 			reason: "Trakt removed this endpoint from its API, the live API no longer serves it", call: func(c *Client) (*str.Response, error) {
 				return c.Search.RemoveRecentSearch(ctx, &str.RecentSearch{Query: "reacher", ID: 139606, Type: "shows"})
 			}},

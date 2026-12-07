@@ -47,6 +47,8 @@ schedule.
 - Library: `ShowsService.RefreshShowMetadata` keeps its signature but no code: it returns a `*trakt.EndpointRemovedError` and sends no request, as before.
 - The code behind `people -a refresh` is removed; the action was locked since 2026-11-20. The action name stays: it still sends no request and now stops with `people -a refresh is removed since 2026-12-07: Trakt removed this endpoint from its API, the live API no longer serves it; no request was sent`. `people -a lists` is unchanged.
 - Library: `PeopleService.RefreshPersonMetadata` keeps its signature but no code: it returns a `*trakt.EndpointRemovedError` and sends no request, as before.
+- The code behind `search -a remove_recent` is removed; the action was locked since 2026-11-20. The action name stays: it still sends no request and now stops with `search -a remove_recent is removed since 2026-12-07: Trakt removed this endpoint from its API, the live API no longer serves it; no request was sent`. `search -a add_recent` is unchanged.
+- Library: `SearchService.RemoveRecentSearch` keeps its signature but no code: it returns a `*trakt.EndpointRemovedError` and sends no request, as before.
 
 ## [1.33.0] - 2026-11-27
 

@@ -49,12 +49,11 @@ func searchFunc(cmd *Command, _ ...string) error {
 
 	var handler handlers.SearchHandler
 	allHandlers := map[string]handlers.Handler{
-		consts.TextQuery:    handlers.SearchTextQueryHandler{},
-		consts.IDLookup:     handlers.SearchIDLookupHandler{},
-		consts.ExactQuery:   handlers.SearchExactQueryHandler{},
-		consts.Trending:     handlers.SearchTrendingHandler{},
-		consts.AddRecent:    handlers.SearchAddRecentHandler{},
-		consts.RemoveRecent: handlers.SearchRemoveRecentHandler{},
+		consts.TextQuery:  handlers.SearchTextQueryHandler{},
+		consts.IDLookup:   handlers.SearchIDLookupHandler{},
+		consts.ExactQuery: handlers.SearchExactQueryHandler{},
+		consts.Trending:   handlers.SearchTrendingHandler{},
+		consts.AddRecent:  handlers.SearchAddRecentHandler{},
 	}
 	handler, err := cmd.common.GetHandlerForMap(options.Action, allHandlers)
 
