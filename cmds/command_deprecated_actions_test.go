@@ -106,7 +106,7 @@ func TestLockedActionsSendNothing(t *testing.T) {
 		{name: "users update_plex_settings", cmd: UsersCmd, args: []string{"-a", "update_plex_settings"}, want: "users -a update_plex_settings is locked since 2026-11-27" + status},
 		{name: "users plex_disconnect", cmd: UsersCmd, args: []string{"-a", "plex_disconnect"}, want: "users -a plex_disconnect is locked since 2026-11-27" + status},
 		{name: "movies refresh", cmd: MoviesCmd, args: []string{"-a", "refresh", "-i", "tron-legacy-2010"}, want: "movies -a refresh" + removed},
-		{name: "shows refresh", cmd: ShowsCmd, args: []string{"-a", "refresh", "-i", "the-sopranos"}, want: "shows -a refresh" + gone},
+		{name: "shows refresh", cmd: ShowsCmd, args: []string{"-a", "refresh", "-i", "the-sopranos"}, want: "shows -a refresh" + removed},
 		{name: "people refresh", cmd: PeopleCmd, args: []string{"-a", "refresh", "-i", "bryan-cranston"}, want: "people -a refresh" + gone},
 		{name: "search remove_recent", cmd: SearchCmd, args: []string{"-a", "remove_recent", "-q", "reacher", "-i", "139606"}, want: "search -a remove_recent" + gone},
 		{name: "users add_saved_filters", cmd: UsersCmd, args: []string{"-a", "add_saved_filters"}, want: "users -a add_saved_filters" + retired},

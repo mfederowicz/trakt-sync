@@ -102,7 +102,6 @@ func showsFunc(cmd *Command, _ ...string) error {
 		consts.NextEpisode:        handlers.ShowsNextEpisodeHandler{},
 		consts.LastEpisode:        handlers.ShowsLastEpisodeHandler{},
 		consts.Videos:             handlers.ShowsVideosHandler{},
-		consts.Refresh:            handlers.ShowsRefreshHandler{},
 
 		consts.Report:     handlers.ShowsReportHandler{},
 		consts.Sentiments: handlers.ShowsSentimentsHandler{},

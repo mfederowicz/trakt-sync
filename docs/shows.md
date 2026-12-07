@@ -274,12 +274,12 @@ an API app without access gets a limited access error.
 ```console
 $ ./trakt-sync shows -a videos -i the-sopranos
 ```
-##### Refresh show metadata (locked)
+##### Refresh show metadata (removed)
 Trakt dropped this endpoint from its API contract on 2026-10-13, and the live API answers 404 since 2026-11-20.
-`shows -a refresh` is locked: it sends no request and stops with a notice:
+The code behind `shows -a refresh` is removed: it sends no request and stops with a notice:
 ```console
 $ ./trakt-sync shows -a refresh -i the-sopranos
-shows -a refresh is locked since 2026-11-20: Trakt removed this endpoint from its API, the live API no longer serves it; no request was sent
+shows -a refresh is removed since 2026-12-07: Trakt removed this endpoint from its API, the live API no longer serves it; no request was sent
 ```
 ##### Refresh show JustWatch links
 ```console

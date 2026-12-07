@@ -39,7 +39,7 @@ var notices = []Notice{
 	{Module: consts.People, Action: consts.Lists, Method: http.MethodGet, Route: "people/{id}/lists/{type}/{sort}", Reason: peopleListsEmpty, Deprecated: day20261020},
 	{Module: consts.People, Action: consts.Refresh, Method: http.MethodPost, Route: "people/{id}/refresh", Reason: endpointGone, Deprecated: day20261013, Locked: day20261120},
 	{Module: consts.Search, Action: consts.RemoveRecent, Method: http.MethodPost, Route: "search/recent/remove", Reason: endpointGone, Deprecated: day20261013, Locked: day20261120},
-	{Module: consts.Shows, Action: consts.Refresh, Method: http.MethodPost, Route: "shows/{id}/refresh", Reason: endpointGone, Deprecated: day20261013, Locked: day20261120},
+	{Module: consts.Shows, Action: consts.Refresh, Method: http.MethodPost, Route: "shows/{id}/refresh", Reason: endpointGone, Deprecated: day20261013, Locked: day20261120, Removed: day20261207},
 	{Module: consts.SocialRecommendations, Action: consts.Movies, Method: http.MethodGet, Route: "social_recommendations/movies", Reason: endpointGone, Deprecated: day20261013, Locked: day20261120},
 	{Module: consts.SocialRecommendations, Action: consts.Shows, Method: http.MethodGet, Route: "social_recommendations/shows", Reason: endpointGone, Deprecated: day20261013, Locked: day20261120},
 	{Module: consts.Sync, Action: consts.UpdateFavorites, Method: http.MethodPut, Route: "sync/favorites", Reason: endpointDropped, Deprecated: day20261013},
