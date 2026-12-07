@@ -41,7 +41,6 @@ func peopleFunc(cmd *Command, _ ...string) error {
 		consts.Movies:     handlers.PeopleMoviesHandler{},
 		consts.Shows:      handlers.PeopleShowsHandler{},
 		consts.Lists:      handlers.PeopleListsHandler{},
-		consts.Refresh:    handlers.PeopleRefreshHandler{},
 
 		consts.Report: handlers.PeopleReportHandler{},
 	}

@@ -227,29 +227,13 @@ func (p *PeopleService) GetRecentlyUpdatedPeopleTraktIDs(ctx context.Context, st
 }
 
 // RefreshPersonMetadata Queue this person for a full metadata and image refresh.
-// It might take up to 8 hours for the updated metadata to be availabe through the API.
 //
 // API docs: https://docs.trakt.tv/reference/postpeoplerefresh
 //
 // Deprecated: Trakt dropped this endpoint from its API contract on 2026-10-13; the live API no longer serves it (checked 2026-11-20).
-// The method sends no request and returns an *EndpointRemovedError; in a later release it will be removed.
-func (p *PeopleService) RefreshPersonMetadata(ctx context.Context, id string) (*str.Response, error) {
-	if err := lockedEndpoint(http.MethodPost, "people/{id}/refresh"); err != nil {
-		return nil, err
-	}
-	var url = fmt.Sprintf("people/%s/refresh", id)
-	p.client.debug("refresh people:" + url)
-	req, err := p.client.NewRequest(http.MethodPost, url, nil)
-	if err != nil {
-		return nil, err
-	}
-
-	resp, err := p.client.Do(ctx, req, nil)
-	if err != nil {
-		return resp, err
-	}
-
-	return resp, nil
+// Its code is removed: the method sends no request and returns an *EndpointRemovedError.
+func (*PeopleService) RefreshPersonMetadata(_ context.Context, _ string) (*str.Response, error) {
+	return nil, removedEndpoint(http.MethodPost, "people/{id}/refresh")
 }
 
 // ReportPerson Report a person for moderator review.

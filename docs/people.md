@@ -33,12 +33,12 @@ $ ./trakt-sync people -a lists -i john-wayne -t official -s likes
 
 The Trakt API currently returns no lists for any person on this route (checked 2026-10-01, again 2026-10-31), so the export is `[]`.
 Deprecated since 2026-10-20: the Trakt API contract marks the endpoint deprecated because lists no longer hold people. `people -a lists` still sends its request and prints a deprecation notice first; it may stop working.
-##### Refresh person metadata (locked)
+##### Refresh person metadata (removed)
 Trakt dropped this endpoint from its API contract on 2026-10-13, and the live API answers 404 since 2026-11-20.
-`people -a refresh` is locked: it sends no request and stops with a notice:
+The code behind `people -a refresh` is removed: it sends no request and stops with a notice:
 ```console
 $ ./trakt-sync people -a refresh -i john-wayne
-people -a refresh is locked since 2026-11-20: Trakt removed this endpoint from its API, the live API no longer serves it; no request was sent
+people -a refresh is removed since 2026-12-07: Trakt removed this endpoint from its API, the live API no longer serves it; no request was sent
 ```
 ##### Report a person
 ```console
