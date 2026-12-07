@@ -71,7 +71,7 @@ func TestLockedEndpointsSendNoRequest(t *testing.T) {
 			_, resp, err := c.Sync.UpdateFavorites(ctx, new(str.PersonalList))
 			return resp, err
 		}},
-		{name: "GetSocialMovieRecommendations", method: http.MethodGet, route: "social_recommendations/movies",
+		{name: "GetSocialMovieRecommendations", method: http.MethodGet, route: "social_recommendations/movies", removed: "2026-12-07",
 			reason: "Trakt removed this endpoint from its API, the live API no longer serves it", call: func(c *Client) (*str.Response, error) {
 				_, resp, err := c.SocialRecommendations.GetSocialMovieRecommendations(ctx, &uri.ListOptions{})
 				return resp, err
@@ -118,7 +118,7 @@ func TestLockedEndpointsSendNoRequest(t *testing.T) {
 			reason: "Trakt removed this endpoint from its API, the live API no longer serves it", call: func(c *Client) (*str.Response, error) {
 				return c.Users.DisconnectPlex(ctx)
 			}},
-		{name: "GetSocialShowRecommendations", method: http.MethodGet, route: "social_recommendations/shows",
+		{name: "GetSocialShowRecommendations", method: http.MethodGet, route: "social_recommendations/shows", removed: "2026-12-07",
 			reason: "Trakt removed this endpoint from its API, the live API no longer serves it", call: func(c *Client) (*str.Response, error) {
 				_, resp, err := c.SocialRecommendations.GetSocialShowRecommendations(ctx, &uri.ListOptions{})
 				return resp, err

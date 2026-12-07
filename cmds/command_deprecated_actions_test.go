@@ -87,7 +87,6 @@ func TestLockedActionsSendNothing(t *testing.T) {
 	config.TokenPath, config.SettingsPath = "/locked/token.json", "/locked/user_settings.json"
 
 	const status = ": Trakt removed this endpoint from its API, the live API no longer serves it; no request was sent"
-	const gone = " is locked since 2026-11-20" + status
 	const removed = " is removed since 2026-12-07" + status
 	const retired = " is locked since 2026-11-20: Trakt retired saved filters, the live API answers 410 saved_filters_retired; no request was sent"
 	tests := []struct {
@@ -111,8 +110,8 @@ func TestLockedActionsSendNothing(t *testing.T) {
 		{name: "search remove_recent", cmd: SearchCmd, args: []string{"-a", "remove_recent", "-q", "reacher", "-i", "139606"}, want: "search -a remove_recent" + removed},
 		{name: "users add_saved_filters", cmd: UsersCmd, args: []string{"-a", "add_saved_filters"}, want: "users -a add_saved_filters" + retired},
 		{name: "users delete_saved_filter", cmd: UsersCmd, args: []string{"-a", "delete_saved_filter", "-i", "101"}, want: "users -a delete_saved_filter" + retired},
-		{name: "social_recommendations movies", cmd: SocialRecommendationsCmd, args: []string{"-a", "movies"}, want: "social_recommendations -a movies" + gone},
-		{name: "social_recommendations shows", cmd: SocialRecommendationsCmd, args: []string{"-a", "shows", "-watch_window", "30"}, want: "social_recommendations -a shows" + gone},
+		{name: "social_recommendations movies", cmd: SocialRecommendationsCmd, args: []string{"-a", "movies"}, want: "social_recommendations -a movies" + removed},
+		{name: "social_recommendations shows", cmd: SocialRecommendationsCmd, args: []string{"-a", "shows", "-watch_window", "30"}, want: "social_recommendations -a shows" + removed},
 	}
 	for _, tt := range tests {
 		tt := tt

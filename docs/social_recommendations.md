@@ -1,9 +1,9 @@
-#### Social recommendations (locked):
+#### Social recommendations (removed):
 Trakt dropped the social recommendations endpoints from its API contract on 2026-10-13, and the live API answers 404
-since 2026-11-20. Both actions are locked: they send no request and stop with a notice. [`recommendations`](./recommendations.md) is not affected.
+since 2026-11-20. The code behind both actions is removed: they send no request and stop with a notice. [`recommendations`](./recommendations.md) is not affected.
 ```console
 $ ./trakt-sync social_recommendations -a movies
-social_recommendations -a movies is locked since 2026-11-20: Trakt removed this endpoint from its API, the live API no longer serves it; no request was sent
+social_recommendations -a movies is removed since 2026-12-07: Trakt removed this endpoint from its API, the live API no longer serves it; no request was sent
 ```
 The rest of this page describes what the actions did while Trakt served them.
 

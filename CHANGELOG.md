@@ -49,6 +49,8 @@ schedule.
 - Library: `PeopleService.RefreshPersonMetadata` keeps its signature but no code: it returns a `*trakt.EndpointRemovedError` and sends no request, as before.
 - The code behind `search -a remove_recent` is removed; the action was locked since 2026-11-20. The action name stays: it still sends no request and now stops with `search -a remove_recent is removed since 2026-12-07: Trakt removed this endpoint from its API, the live API no longer serves it; no request was sent`. `search -a add_recent` is unchanged.
 - Library: `SearchService.RemoveRecentSearch` keeps its signature but no code: it returns a `*trakt.EndpointRemovedError` and sends no request, as before.
+- The code behind `social_recommendations -a movies` and `-a shows`, the whole module, is removed; the actions were locked since 2026-11-20. The module, its action names and flags stay: they still send no request and now stop with `social_recommendations -a movies is removed since 2026-12-07: Trakt removed this endpoint from its API, the live API no longer serves it; no request was sent`. `recommendations` is not affected.
+- Library: `SocialRecommendationsService.GetSocialMovieRecommendations` and `GetSocialShowRecommendations` keep their signatures but no code: they return a `*trakt.EndpointRemovedError` and send no request, as before.
 
 ## [1.33.0] - 2026-11-27
 
