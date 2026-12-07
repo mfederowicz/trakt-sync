@@ -135,20 +135,11 @@ func usersListsFunc(cmd *Command, _ ...string) error {
 		consts.YearInReview:        handlers.UsersYearInReviewHandler{},
 		consts.YearInReviewPersona: handlers.UsersYearInReviewPersonaHandler{},
 		consts.UpdateSettings:      handlers.UsersUpdateSettingsHandler{},
-		consts.AddSavedFilters:     handlers.UsersAddSavedFiltersHandler{},
-		consts.DeleteSavedFilter:   handlers.UsersDeleteSavedFilterHandler{},
 		consts.DataSyncs:           handlers.UsersDataSyncsHandler{},
 		consts.DataSync:            handlers.UsersDataSyncHandler{},
 		consts.DataSyncPaused:      handlers.UsersDataSyncItemsHandler{},
 		consts.DataSyncSkipped:     handlers.UsersDataSyncItemsHandler{},
 		consts.UndoDataSync:        handlers.UsersUndoDataSyncHandler{},
-		consts.PlexSettings:        handlers.UsersPlexSettingsHandler{},
-		consts.UpdatePlexSettings:  handlers.UsersUpdatePlexSettingsHandler{},
-		consts.PlexConnect:         handlers.UsersPlexConnectHandler{},
-		consts.PlexDisconnect:      handlers.UsersPlexDisconnectHandler{},
-		consts.PlexServers:         handlers.UsersPlexServersHandler{},
-		consts.PlexServer:          handlers.UsersPlexServerHandler{},
-		consts.PlexSync:            handlers.UsersPlexSyncHandler{},
 	}
 
 	handler, err = cmd.common.GetHandlerForMap(options.Action, allHandlers)

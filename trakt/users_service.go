@@ -1567,23 +1567,9 @@ func (u *UsersService) UpdateSettings(ctx context.Context, settings *str.Setting
 // API docs: https://docs.trakt.tv/reference/postusersfiltersadd
 //
 // Deprecated: Trakt dropped this endpoint from its API contract on 2026-10-13; the live API answers 410 saved_filters_retired (checked 2026-11-20).
-// The method sends no request and returns an *EndpointRemovedError; in a later release it will be removed.
-func (u *UsersService) AddSavedFilters(ctx context.Context, filters []*str.SavedFilterAdd) (*str.SavedFiltersResult, *str.Response, error) {
-	if err := lockedEndpoint(http.MethodPost, "users/saved_filters"); err != nil {
-		return nil, nil, err
-	}
-	req, err := u.client.NewRequest(http.MethodPost, "users/saved_filters", filters)
-	if err != nil {
-		return nil, nil, err
-	}
-
-	result := new(str.SavedFiltersResult)
-	resp, err := u.client.Do(ctx, req, result)
-	if err != nil {
-		return nil, resp, err
-	}
-
-	return result, resp, nil
+// Its code is removed: the method sends no request and returns an *EndpointRemovedError.
+func (*UsersService) AddSavedFilters(_ context.Context, _ []*str.SavedFilterAdd) (*str.SavedFiltersResult, *str.Response, error) {
+	return nil, nil, removedEndpoint(http.MethodPost, "users/saved_filters")
 }
 
 // DeleteSavedFilter Delete a saved filter by id.
@@ -1591,17 +1577,9 @@ func (u *UsersService) AddSavedFilters(ctx context.Context, filters []*str.Saved
 // API docs: https://docs.trakt.tv/reference/deleteusersfiltersdelete
 //
 // Deprecated: Trakt dropped this endpoint from its API contract on 2026-10-13; the live API answers 410 saved_filters_retired (checked 2026-11-20).
-// The method sends no request and returns an *EndpointRemovedError; in a later release it will be removed.
-func (u *UsersService) DeleteSavedFilter(ctx context.Context, id int) (*str.Response, error) {
-	if err := lockedEndpoint(http.MethodDelete, "users/saved_filters/{id}"); err != nil {
-		return nil, err
-	}
-	req, err := u.client.NewRequest(http.MethodDelete, fmt.Sprintf("users/saved_filters/%d", id), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return u.client.Do(ctx, req, nil)
+// Its code is removed: the method sends no request and returns an *EndpointRemovedError.
+func (*UsersService) DeleteSavedFilter(_ context.Context, _ int) (*str.Response, error) {
+	return nil, removedEndpoint(http.MethodDelete, "users/saved_filters/{id}")
 }
 
 // GetDataSyncs Returns the authenticated user's data syncs; a non-empty syncType (younify, plex, import) filters them.
@@ -1690,18 +1668,9 @@ func (u *UsersService) UndoDataSync(ctx context.Context, id int) (*str.Response,
 // API docs: https://docs.trakt.tv/reference/getusersplexsettings
 //
 // Deprecated: Trakt removed this endpoint from its API contract on 2026-11-27; the live API no longer serves it.
-// The method sends no request and returns an *EndpointRemovedError; in a later release it will be removed.
-func (u *UsersService) GetPlexSettings(ctx context.Context) (*str.PlexSettings, *str.Response, error) {
-	if err := lockedEndpoint(http.MethodGet, "users/settings/plex"); err != nil {
-		return nil, nil, err
-	}
-	result := new(str.PlexSettings)
-	resp, err := u.plexRequest(ctx, http.MethodGet, "users/settings/plex", nil, result)
-	if err != nil {
-		return nil, resp, err
-	}
-
-	return result, resp, nil
+// Its code is removed: the method sends no request and returns an *EndpointRemovedError.
+func (*UsersService) GetPlexSettings(_ context.Context) (*str.PlexSettings, *str.Response, error) {
+	return nil, nil, removedEndpoint(http.MethodGet, "users/settings/plex")
 }
 
 // UpdatePlexSettings Writes Plex toggles, selection and home users; omitted keys are left unchanged (204).
@@ -1709,12 +1678,9 @@ func (u *UsersService) GetPlexSettings(ctx context.Context) (*str.PlexSettings, 
 // API docs: https://docs.trakt.tv/reference/putusersplexupdatesettings
 //
 // Deprecated: Trakt removed this endpoint from its API contract on 2026-11-27; the live API no longer serves it.
-// The method sends no request and returns an *EndpointRemovedError; in a later release it will be removed.
-func (u *UsersService) UpdatePlexSettings(ctx context.Context, settings *str.PlexSettingsUpdate) (*str.Response, error) {
-	if err := lockedEndpoint(http.MethodPut, "users/settings/plex"); err != nil {
-		return nil, err
-	}
-	return u.plexRequest(ctx, http.MethodPut, "users/settings/plex", settings, nil)
+// Its code is removed: the method sends no request and returns an *EndpointRemovedError.
+func (*UsersService) UpdatePlexSettings(_ context.Context, _ *str.PlexSettingsUpdate) (*str.Response, error) {
+	return nil, removedEndpoint(http.MethodPut, "users/settings/plex")
 }
 
 // ConnectPlex Mints a Plex web auth URL that returns to returnURL.
@@ -1722,18 +1688,9 @@ func (u *UsersService) UpdatePlexSettings(ctx context.Context, settings *str.Ple
 // API docs: https://docs.trakt.tv/reference/postusersplexconnect
 //
 // Deprecated: Trakt removed this endpoint from its API contract on 2026-11-18; the live API no longer serves it.
-// The method sends no request and returns an *EndpointRemovedError; in a later release it will be removed.
-func (u *UsersService) ConnectPlex(ctx context.Context, connect *str.PlexConnect) (*str.PlexConnectResult, *str.Response, error) {
-	if err := lockedEndpoint(http.MethodPost, "users/settings/plex/connect"); err != nil {
-		return nil, nil, err
-	}
-	result := new(str.PlexConnectResult)
-	resp, err := u.plexRequest(ctx, http.MethodPost, "users/settings/plex/connect", connect, result)
-	if err != nil {
-		return nil, resp, err
-	}
-
-	return result, resp, nil
+// Its code is removed: the method sends no request and returns an *EndpointRemovedError.
+func (*UsersService) ConnectPlex(_ context.Context, _ *str.PlexConnect) (*str.PlexConnectResult, *str.Response, error) {
+	return nil, nil, removedEndpoint(http.MethodPost, "users/settings/plex/connect")
 }
 
 // DisconnectPlex Destroys the Plex authorization and clears the selection and sync state (204).
@@ -1741,12 +1698,9 @@ func (u *UsersService) ConnectPlex(ctx context.Context, connect *str.PlexConnect
 // API docs: https://docs.trakt.tv/reference/deleteusersplexdisconnect
 //
 // Deprecated: Trakt removed this endpoint from its API contract on 2026-11-27; the live API no longer serves it.
-// The method sends no request and returns an *EndpointRemovedError; in a later release it will be removed.
-func (u *UsersService) DisconnectPlex(ctx context.Context) (*str.Response, error) {
-	if err := lockedEndpoint(http.MethodDelete, "users/settings/plex/connect"); err != nil {
-		return nil, err
-	}
-	return u.plexRequest(ctx, http.MethodDelete, "users/settings/plex/connect", nil, nil)
+// Its code is removed: the method sends no request and returns an *EndpointRemovedError.
+func (*UsersService) DisconnectPlex(_ context.Context) (*str.Response, error) {
+	return nil, removedEndpoint(http.MethodDelete, "users/settings/plex/connect")
 }
 
 // GetPlexServers Lists the user's Plex servers.
@@ -1754,18 +1708,9 @@ func (u *UsersService) DisconnectPlex(ctx context.Context) (*str.Response, error
 // API docs: https://docs.trakt.tv/reference/getusersplexservers
 //
 // Deprecated: Trakt removed this endpoint from its API contract on 2026-11-18; the live API no longer serves it.
-// The method sends no request and returns an *EndpointRemovedError; in a later release it will be removed.
-func (u *UsersService) GetPlexServers(ctx context.Context) (*str.PlexServers, *str.Response, error) {
-	if err := lockedEndpoint(http.MethodGet, "users/settings/plex/servers"); err != nil {
-		return nil, nil, err
-	}
-	result := new(str.PlexServers)
-	resp, err := u.plexRequest(ctx, http.MethodGet, "users/settings/plex/servers", nil, result)
-	if err != nil {
-		return nil, resp, err
-	}
-
-	return result, resp, nil
+// Its code is removed: the method sends no request and returns an *EndpointRemovedError.
+func (*UsersService) GetPlexServers(_ context.Context) (*str.PlexServers, *str.Response, error) {
+	return nil, nil, removedEndpoint(http.MethodGet, "users/settings/plex/servers")
 }
 
 // GetPlexServerAccounts Returns the home accounts and syncable libraries of a Plex server.
@@ -1773,18 +1718,9 @@ func (u *UsersService) GetPlexServers(ctx context.Context) (*str.PlexServers, *s
 // API docs: https://docs.trakt.tv/reference/getusersplexserveraccounts
 //
 // Deprecated: Trakt removed this endpoint from its API contract on 2026-11-18; the live API no longer serves it.
-// The method sends no request and returns an *EndpointRemovedError; in a later release it will be removed.
-func (u *UsersService) GetPlexServerAccounts(ctx context.Context, serverID string) (*str.PlexServerAccounts, *str.Response, error) {
-	if err := lockedEndpoint(http.MethodGet, "users/settings/plex/servers/{server_id}"); err != nil {
-		return nil, nil, err
-	}
-	result := new(str.PlexServerAccounts)
-	resp, err := u.plexRequest(ctx, http.MethodGet, fmt.Sprintf("users/settings/plex/servers/%s", serverID), nil, result)
-	if err != nil {
-		return nil, resp, err
-	}
-
-	return result, resp, nil
+// Its code is removed: the method sends no request and returns an *EndpointRemovedError.
+func (*UsersService) GetPlexServerAccounts(_ context.Context, _ string) (*str.PlexServerAccounts, *str.Response, error) {
+	return nil, nil, removedEndpoint(http.MethodGet, "users/settings/plex/servers/{server_id}")
 }
 
 // SyncPlex Enqueues a Plex sync now (201); 422 when there is no server to sync.
@@ -1792,20 +1728,7 @@ func (u *UsersService) GetPlexServerAccounts(ctx context.Context, serverID strin
 // API docs: https://docs.trakt.tv/reference/postusersplexsync
 //
 // Deprecated: Trakt removed this endpoint from its API contract on 2026-11-18; the live API no longer serves it.
-// The method sends no request and returns an *EndpointRemovedError; in a later release it will be removed.
-func (u *UsersService) SyncPlex(ctx context.Context, sync *str.PlexSyncRequest) (*str.Response, error) {
-	if err := lockedEndpoint(http.MethodPost, "users/settings/plex/sync"); err != nil {
-		return nil, err
-	}
-	return u.plexRequest(ctx, http.MethodPost, "users/settings/plex/sync", sync, nil)
-}
-
-// plexRequest sends one Plex settings request and decodes the answer into result when it is not nil.
-func (u *UsersService) plexRequest(ctx context.Context, method string, url string, body any, result any) (*str.Response, error) {
-	req, err := u.client.NewRequest(method, url, body)
-	if err != nil {
-		return nil, err
-	}
-
-	return u.client.Do(ctx, req, result)
+// Its code is removed: the method sends no request and returns an *EndpointRemovedError.
+func (*UsersService) SyncPlex(_ context.Context, _ *str.PlexSyncRequest) (*str.Response, error) {
+	return nil, removedEndpoint(http.MethodPost, "users/settings/plex/sync")
 }

@@ -88,7 +88,7 @@ func TestLockedActionsSendNothing(t *testing.T) {
 
 	const status = ": Trakt removed this endpoint from its API, the live API no longer serves it; no request was sent"
 	const removed = " is removed since 2026-12-07" + status
-	const retired = " is locked since 2026-11-20: Trakt retired saved filters, the live API answers 410 saved_filters_retired; no request was sent"
+	const retired = " is removed since 2026-12-07: Trakt retired saved filters, the live API answers 410 saved_filters_retired; no request was sent"
 	tests := []struct {
 		name string
 		cmd  *Command
@@ -97,13 +97,13 @@ func TestLockedActionsSendNothing(t *testing.T) {
 	}{
 		{name: "movies hot", cmd: MoviesCmd, args: []string{"-a", "hot"}, want: "movies -a hot" + removed},
 		{name: "movies streaming", cmd: MoviesCmd, args: []string{"-a", "streaming", "-period", "daily"}, want: "movies -a streaming" + removed},
-		{name: "users plex_connect", cmd: UsersCmd, args: []string{"-a", "plex_connect", "-return_url", "http://localhost:8080"}, want: "users -a plex_connect is locked since 2026-11-18" + status},
-		{name: "users plex_servers", cmd: UsersCmd, args: []string{"-a", "plex_servers"}, want: "users -a plex_servers is locked since 2026-11-18" + status},
-		{name: "users plex_server", cmd: UsersCmd, args: []string{"-a", "plex_server", "-i", "abc"}, want: "users -a plex_server is locked since 2026-11-18" + status},
-		{name: "users plex_sync", cmd: UsersCmd, args: []string{"-a", "plex_sync", "-i", "abc", "-all_data"}, want: "users -a plex_sync is locked since 2026-11-18" + status},
-		{name: "users plex_settings", cmd: UsersCmd, args: []string{"-a", "plex_settings"}, want: "users -a plex_settings is locked since 2026-11-27" + status},
-		{name: "users update_plex_settings", cmd: UsersCmd, args: []string{"-a", "update_plex_settings"}, want: "users -a update_plex_settings is locked since 2026-11-27" + status},
-		{name: "users plex_disconnect", cmd: UsersCmd, args: []string{"-a", "plex_disconnect"}, want: "users -a plex_disconnect is locked since 2026-11-27" + status},
+		{name: "users plex_connect", cmd: UsersCmd, args: []string{"-a", "plex_connect", "-return_url", "http://localhost:8080"}, want: "users -a plex_connect" + removed},
+		{name: "users plex_servers", cmd: UsersCmd, args: []string{"-a", "plex_servers"}, want: "users -a plex_servers" + removed},
+		{name: "users plex_server", cmd: UsersCmd, args: []string{"-a", "plex_server", "-i", "abc"}, want: "users -a plex_server" + removed},
+		{name: "users plex_sync", cmd: UsersCmd, args: []string{"-a", "plex_sync", "-i", "abc", "-all_data"}, want: "users -a plex_sync" + removed},
+		{name: "users plex_settings", cmd: UsersCmd, args: []string{"-a", "plex_settings"}, want: "users -a plex_settings" + removed},
+		{name: "users update_plex_settings", cmd: UsersCmd, args: []string{"-a", "update_plex_settings"}, want: "users -a update_plex_settings" + removed},
+		{name: "users plex_disconnect", cmd: UsersCmd, args: []string{"-a", "plex_disconnect"}, want: "users -a plex_disconnect" + removed},
 		{name: "movies refresh", cmd: MoviesCmd, args: []string{"-a", "refresh", "-i", "tron-legacy-2010"}, want: "movies -a refresh" + removed},
 		{name: "shows refresh", cmd: ShowsCmd, args: []string{"-a", "refresh", "-i", "the-sopranos"}, want: "shows -a refresh" + removed},
 		{name: "people refresh", cmd: PeopleCmd, args: []string{"-a", "refresh", "-i", "bryan-cranston"}, want: "people -a refresh" + removed},

@@ -58,12 +58,12 @@ func TestLockedEndpointsSendNoRequest(t *testing.T) {
 			reason: "Trakt removed this endpoint from its API, the live API no longer serves it", call: func(c *Client) (*str.Response, error) {
 				return c.Search.RemoveRecentSearch(ctx, &str.RecentSearch{Query: "reacher", ID: 139606, Type: "shows"})
 			}},
-		{name: "AddSavedFilters", method: http.MethodPost, route: "users/saved_filters",
+		{name: "AddSavedFilters", method: http.MethodPost, route: "users/saved_filters", removed: "2026-12-07",
 			reason: "Trakt retired saved filters, the live API answers 410 saved_filters_retired", call: func(c *Client) (*str.Response, error) {
 				_, resp, err := c.Users.AddSavedFilters(ctx, []*str.SavedFilterAdd{{Name: str.String("Sci-fi")}})
 				return resp, err
 			}},
-		{name: "DeleteSavedFilter", method: http.MethodDelete, route: "users/saved_filters/{id}",
+		{name: "DeleteSavedFilter", method: http.MethodDelete, route: "users/saved_filters/{id}", removed: "2026-12-07",
 			reason: "Trakt retired saved filters, the live API answers 410 saved_filters_retired", call: func(c *Client) (*str.Response, error) {
 				return c.Users.DeleteSavedFilter(ctx, 101)
 			}},
@@ -86,35 +86,35 @@ func TestLockedEndpointsSendNoRequest(t *testing.T) {
 				_, resp, err := c.Movies.GetStreamingMovies(ctx, "daily", &uri.ListOptions{})
 				return resp, err
 			}},
-		{name: "ConnectPlex", method: http.MethodPost, route: "users/settings/plex/connect",
+		{name: "ConnectPlex", method: http.MethodPost, route: "users/settings/plex/connect", removed: "2026-12-07",
 			reason: "Trakt removed this endpoint from its API, the live API no longer serves it", call: func(c *Client) (*str.Response, error) {
 				_, resp, err := c.Users.ConnectPlex(ctx, &str.PlexConnect{ReturnURL: str.String("trakt://settings")})
 				return resp, err
 			}},
-		{name: "GetPlexServers", method: http.MethodGet, route: "users/settings/plex/servers",
+		{name: "GetPlexServers", method: http.MethodGet, route: "users/settings/plex/servers", removed: "2026-12-07",
 			reason: "Trakt removed this endpoint from its API, the live API no longer serves it", call: func(c *Client) (*str.Response, error) {
 				_, resp, err := c.Users.GetPlexServers(ctx)
 				return resp, err
 			}},
-		{name: "GetPlexServerAccounts", method: http.MethodGet, route: "users/settings/plex/servers/{server_id}",
+		{name: "GetPlexServerAccounts", method: http.MethodGet, route: "users/settings/plex/servers/{server_id}", removed: "2026-12-07",
 			reason: "Trakt removed this endpoint from its API, the live API no longer serves it", call: func(c *Client) (*str.Response, error) {
 				_, resp, err := c.Users.GetPlexServerAccounts(ctx, "abc")
 				return resp, err
 			}},
-		{name: "SyncPlex", method: http.MethodPost, route: "users/settings/plex/sync",
+		{name: "SyncPlex", method: http.MethodPost, route: "users/settings/plex/sync", removed: "2026-12-07",
 			reason: "Trakt removed this endpoint from its API, the live API no longer serves it", call: func(c *Client) (*str.Response, error) {
 				return c.Users.SyncPlex(ctx, &str.PlexSyncRequest{ServerID: str.String("abc")})
 			}},
-		{name: "GetPlexSettings", method: http.MethodGet, route: "users/settings/plex",
+		{name: "GetPlexSettings", method: http.MethodGet, route: "users/settings/plex", removed: "2026-12-07",
 			reason: "Trakt removed this endpoint from its API, the live API no longer serves it", call: func(c *Client) (*str.Response, error) {
 				_, resp, err := c.Users.GetPlexSettings(ctx)
 				return resp, err
 			}},
-		{name: "UpdatePlexSettings", method: http.MethodPut, route: "users/settings/plex",
+		{name: "UpdatePlexSettings", method: http.MethodPut, route: "users/settings/plex", removed: "2026-12-07",
 			reason: "Trakt removed this endpoint from its API, the live API no longer serves it", call: func(c *Client) (*str.Response, error) {
 				return c.Users.UpdatePlexSettings(ctx, &str.PlexSettingsUpdate{TriggerSync: &str.PlexTriggerSync{WatchedAllData: str.Bool(true)}})
 			}},
-		{name: "DisconnectPlex", method: http.MethodDelete, route: "users/settings/plex/connect",
+		{name: "DisconnectPlex", method: http.MethodDelete, route: "users/settings/plex/connect", removed: "2026-12-07",
 			reason: "Trakt removed this endpoint from its API, the live API no longer serves it", call: func(c *Client) (*str.Response, error) {
 				return c.Users.DisconnectPlex(ctx)
 			}},

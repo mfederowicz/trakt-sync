@@ -15,7 +15,6 @@ import (
 
 // No case mocks 426: the VIP handling would open the upgrade page in a real browser.
 func TestUsersWritesHandlers(t *testing.T) {
-	filters := `[{"name":"Sci-fi","url":"https://trakt.tv/movies/trending?genres=science-fiction"}]`
 	tests := []struct {
 		name       string
 		handler    Handler
@@ -40,18 +39,6 @@ func TestUsersWritesHandlers(t *testing.T) {
 			input: `{"browsing":{"dark_knight":""}}`, wantErr: "browsing.dark_knight '' is not valid", wantNoAPI: true},
 		{name: "update settings unknown key", handler: UsersUpdateSettingsHandler{}, options: str.Options{Action: consts.UpdateSettings},
 			input: `{"browsing":{"dark_night":"auto"}}`, wantErr: "invalid update_settings JSON", wantNoAPI: true},
-		{name: "add saved filters is locked", handler: UsersAddSavedFiltersHandler{}, options: str.Options{Action: consts.AddSavedFilters}, input: filters,
-			wantErr: "POST users/saved_filters is locked since 2026-11-20: Trakt retired saved filters, the live API answers 410 saved_filters_retired; no request was sent", wantNoAPI: true},
-		{name: "add saved filters empty", handler: UsersAddSavedFiltersHandler{}, options: str.Options{Action: consts.AddSavedFilters},
-			input: `[]`, wantErr: "needs a JSON array", wantNoAPI: true},
-		{name: "add saved filters missing url", handler: UsersAddSavedFiltersHandler{}, options: str.Options{Action: consts.AddSavedFilters},
-			input: `[{"name":"Sci-fi"}]`, wantErr: "saved filter 1 needs name and url", wantNoAPI: true},
-		{name: "delete saved filter is locked", handler: UsersDeleteSavedFilterHandler{}, options: str.Options{Action: consts.DeleteSavedFilter, ID: "101"},
-			wantErr: "DELETE users/saved_filters/{id} is locked since 2026-11-20: Trakt retired saved filters, the live API answers 410 saved_filters_retired; no request was sent", wantNoAPI: true},
-		{name: "delete saved filter without id", handler: UsersDeleteSavedFilterHandler{}, options: str.Options{Action: consts.DeleteSavedFilter},
-			wantErr: "set saved filter id", wantNoAPI: true},
-		{name: "delete saved filter slug id", handler: UsersDeleteSavedFilterHandler{}, options: str.Options{Action: consts.DeleteSavedFilter, ID: "sci-fi"},
-			wantErr: "set saved filter id", wantNoAPI: true},
 	}
 
 	for _, tt := range tests {

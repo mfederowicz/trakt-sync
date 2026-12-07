@@ -29,13 +29,13 @@ $ ./trakt-sync users -a follower_requests -follower_request 123 -deny
 ```console
 $ ./trakt-sync users -a saved_filters -u username
 ```
-##### Add and delete saved filters (locked)
+##### Add and delete saved filters (removed)
 Trakt dropped both endpoints from its API contract on 2026-10-13, and since 2026-11-20 the live API answers
-`410 {"error":"saved_filters_retired"}`. `add_saved_filters` and `delete_saved_filter` are locked: they send no request
-and stop with a notice:
+`410 {"error":"saved_filters_retired"}`. The code behind `add_saved_filters` and `delete_saved_filter` is removed: they
+send no request and stop with a notice:
 ```console
 $ ./trakt-sync users -a delete_saved_filter -i 101
-users -a delete_saved_filter is locked since 2026-11-20: Trakt retired saved filters, the live API answers 410 saved_filters_retired; no request was sent
+users -a delete_saved_filter is removed since 2026-12-07: Trakt retired saved filters, the live API answers 410 saved_filters_retired; no request was sent
 ```
 ##### Export hidden items for a section (movie,show,season,user):
 Sections: `calendar` (default), `progress_watched`, `progress_collected`, `recommendations`, `comments`, `dropped`.
@@ -801,14 +801,15 @@ Reverses every item the sync imported (history, ratings, paused, watchlist, coll
 ```console
 $ ./trakt-sync users -a undo_data_sync -i 157
 ```
-##### Plex settings, connect, servers and sync (locked)
+##### Plex settings, connect, servers and sync (removed)
 Trakt removed `plex_connect`, `plex_servers`, `plex_server` and `plex_sync` from its API on 2026-11-18
 ([trakt/trakt-api#1075](https://github.com/trakt/trakt-api/issues/1075)), and `plex_settings`, `update_plex_settings`
 and `plex_disconnect` on 2026-11-27 ([trakt/trakt-api#1098](https://github.com/trakt/trakt-api/issues/1098)); the live
-API already answered 404 for all of them. The seven actions are locked: they send no request and stop with a notice:
+API already answered 404 for all of them. The code behind the seven actions is removed: they send no request and stop
+with a notice:
 ```console
 $ ./trakt-sync users -a plex_settings
-users -a plex_settings is locked since 2026-11-27: Trakt removed this endpoint from its API, the live API no longer serves it; no request was sent
+users -a plex_settings is removed since 2026-12-07: Trakt removed this endpoint from its API, the live API no longer serves it; no request was sent
 ```
 ##### Filter watchlist, history and list items
 `watchlist`, `history` and `list_items` take the Trakt media filters: `-genres`, `-subgenres`, `-years`, `-ratings`,
