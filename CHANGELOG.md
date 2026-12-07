@@ -32,6 +32,9 @@ schedule.
 
 ### Added
 
+- List exports (such as `users -a lists`, `lists -a list` and `lists -a trending`) keep `total_runtime`, the runtime in minutes of every item on the list. Trakt leaves it out for lists from a source that does not carry it.
+- Library: `str.PersonalList.TotalRuntime`.
+
 ### Changed
 
 ### Fixed
