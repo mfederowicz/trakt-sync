@@ -45,7 +45,7 @@ func TestLockedEndpointsSendNoRequest(t *testing.T) {
 			reason: "Trakt removed this endpoint from its API, the live API no longer serves it", call: func(c *Client) (*str.Response, error) {
 				return c.Shows.RefreshShowMetadata(ctx, "breaking-bad")
 			}},
-		{name: "RefreshPersonMetadata", method: http.MethodPost, route: "people/{id}/refresh",
+		{name: "RefreshPersonMetadata", method: http.MethodPost, route: "people/{id}/refresh", removed: "2026-12-07",
 			reason: "Trakt removed this endpoint from its API, the live API no longer serves it", call: func(c *Client) (*str.Response, error) {
 				return c.People.RefreshPersonMetadata(ctx, "bryan-cranston")
 			}},
