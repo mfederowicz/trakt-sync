@@ -76,6 +76,9 @@ var SocialActivityTypes = []string{"friends", "followers", "following"}
 // UsersSortPathValues are the {sort} values of the users watchlist / favorites /{type}/{sort} routes
 var UsersSortPathValues = []string{"rank", "added", "title", "released", "runtime", "popularity", "percentage", "votes"}
 
+// WatchlistSortPathValues are the {sort} values of the users watchlist /{type}/{sort} routes: every favorites value plus the VIP only for_you and cleanup
+var WatchlistSortPathValues = []string{"rank", "added", "title", "released", "runtime", "popularity", "percentage", "votes", "for_you", "cleanup"}
+
 // SettingsSpoilerValues are the browsing.spoilers values of a users/settings update
 var SettingsSpoilerValues = []string{"show", "hide"}
 

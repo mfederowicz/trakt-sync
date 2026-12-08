@@ -359,8 +359,12 @@ func notOpenToAPIApps(action string, err error) error {
 
 // sortRouteType maps -t to the {type} of the users watchlist / favorites /{type}/{sort} routes and checks -sort.
 func sortRouteType(section string, options *str.Options) (string, error) {
-	if !slices.Contains(cfg.UsersSortPathValues, options.SortPath) {
-		return consts.EmptyString, fmt.Errorf("sort '%s' is not valid, avaliable values: %v", options.SortPath, cfg.UsersSortPathValues)
+	valid := cfg.UsersSortPathValues
+	if section == consts.Watchlist {
+		valid = cfg.WatchlistSortPathValues
+	}
+	if !slices.Contains(valid, options.SortPath) {
+		return consts.EmptyString, fmt.Errorf("sort '%s' is not valid, avaliable values: %v", options.SortPath, valid)
 	}
 	switch options.Type {
 	case consts.Movies, consts.Shows:

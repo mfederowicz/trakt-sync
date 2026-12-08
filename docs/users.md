@@ -617,6 +617,11 @@ imdb_votes, and tmdb_votes. If sent for a non VIP, the items will fall back to r
 ```console
 $ ./trakt-sync users -a watchlist -u username -t movies -sort added
 ```
+🔥VIP Only `-sort for_you` and `-sort cleanup` work on the watchlist only (not on `favorites`). With `cleanup` every item carries
+up to 2 `cleanup_reasons` (`age`, `rating`, `ended`, `runtime` or `taste`), kept in the export:
+```console
+$ ./trakt-sync users -a watchlist -u username -t all -sort cleanup
+```
 `-ignore_watched true` leaves out what you already watched; it also takes `ignore_watched` from the config file. `-ignore_collected` and
 `-ignore_watchlisted` are not sent: on 2026-11-15 the live API ignored both on the watchlist.
 ```console

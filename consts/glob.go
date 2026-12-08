@@ -222,7 +222,7 @@ const (
 	SmartListTmdbRatingsUsage    = "TMDB rating range ie: -tmdb_ratings 7.5-10"
 	SmartListVotesUsage          = "Trakt vote count range, either side optional ie: -votes 1000-"
 	SmartListWatchNowUsage       = "where to watch: favorites, any, free, subscriptions or a service name ie: netflix; - prefix excludes ie: -watchnow=-netflix"
-	SortPathUsage                = "watchlist / favorites sort in the path: rank, added, title, released, runtime, popularity, percentage, votes"
+	SortPathUsage                = "watchlist / favorites sort in the path: rank, added, title, released, runtime, popularity, percentage, votes; watchlist also for_you, cleanup (VIP only)"
 	SpoilerUsage                 = "allow to overwrite spoiler"
 	StartAtUsage                 = "allow to overwrite start_at"
 	StartDateUsage               = "allow to overwrite start_date"

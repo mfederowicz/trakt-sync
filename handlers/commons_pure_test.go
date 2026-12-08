@@ -233,6 +233,10 @@ func TestSortRouteType(t *testing.T) {
 		{name: "shows", section: consts.Favorites, options: str.Options{Type: "shows", SortPath: "added"}, want: "shows"},
 		{name: "all on the watchlist", section: consts.Watchlist, options: str.Options{Type: "all", SortPath: "title"}, want: "movie,show"},
 		{name: "all on favorites", section: consts.Favorites, options: str.Options{Type: "all", SortPath: "title"}, want: "media"},
+		{name: "for_you on the watchlist", section: consts.Watchlist, options: str.Options{Type: "movies", SortPath: "for_you"}, want: "movies"},
+		{name: "cleanup on the watchlist", section: consts.Watchlist, options: str.Options{Type: "all", SortPath: "cleanup"}, want: "movie,show"},
+		{name: "cleanup on favorites", section: consts.Favorites, options: str.Options{Type: "movies", SortPath: "cleanup"}, wantErr: "sort 'cleanup' is not valid"},
+		{name: "for_you on favorites", section: consts.Favorites, options: str.Options{Type: "shows", SortPath: "for_you"}, wantErr: "sort 'for_you' is not valid"},
 		{name: "unknown sort", section: consts.Watchlist, options: str.Options{Type: "movies", SortPath: "random"}, wantErr: "sort 'random' is not valid"},
 		{name: "type without a sorted route", section: consts.Watchlist, options: str.Options{Type: "seasons", SortPath: "rank"}, wantErr: "-sort works with -t all, movies or shows, not 'seasons'"},
 	}

@@ -34,6 +34,8 @@ schedule.
 
 - List exports (such as `users -a lists`, `lists -a list` and `lists -a trending`) keep `total_runtime`, the runtime in minutes of every item on the list. Trakt leaves it out for lists from a source that does not carry it.
 - Library: `str.PersonalList.TotalRuntime`.
+- `users -a watchlist -sort` takes `for_you` and `cleanup`, the two VIP only watchlist sorts. With `cleanup` the export keeps `cleanup_reasons`, up to 2 reasons to remove each item. `users -a favorites -sort` still rejects both.
+- Library: `str.CleanupReason` and `str.ExportlistItem.CleanupReasons`.
 
 ### Changed
 
