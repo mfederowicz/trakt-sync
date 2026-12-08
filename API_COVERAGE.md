@@ -7,7 +7,7 @@ Trakt API routes (from the contract) and whether trakt-sync implements them.
 - ✅ implemented: a service method in `trakt/` calls this exact route.
 - 🟡 needs checking: a service method calls this route only through a generic path parameter (for example `sync/collection/%s`); confirm the CLI accepts this value.
 - ⬜ missing: no service method calls this route.
-- ⚠️ not served: listed in the contract, but the live API does not serve it (404, 401 for every API app, always empty, or another route answers; see [Findings](#findings)). The Go method column shows whether trakt-sync implements it anyway.
+- ⚠️ not served: listed in the contract, but the live API does not serve it (404, 401 for every API app, 410, always empty, or another route answers; see [Findings](#findings)). The Go method column shows whether trakt-sync implements it anyway.
 - ➖ not used: the CLI has no use for this route; the Go method column says why. Not work to pick.
 - Update this file in the same PR that adds or removes an endpoint.
 
@@ -39,10 +39,10 @@ Trakt API routes (from the contract) and whether trakt-sync implements them.
 | [`smart-lists`](#smart-lists) | 4 | 0 | 0 | 0 | 0 | 4 |
 | [`sync`](#sync) | 37 | 0 | 0 | 0 | 0 | 37 |
 | [`team`](#team) | 1 | 0 | 0 | 0 | 0 | 1 |
-| [`users`](#users) | 87 | 0 | 0 | 14 | 1 | 102 |
+| [`users`](#users) | 86 | 0 | 0 | 15 | 1 | 102 |
 | [`watchnow`](#watchnow) | 2 | 0 | 0 | 0 | 0 | 2 |
 | [`younify`](#younify) | 0 | 0 | 0 | 6 | 0 | 6 |
-| **Total** | **305** | **0** | **0** | **26** | **3** | **334** |
+| **Total** | **304** | **0** | **0** | **27** | **3** | **334** |
 
 ## awards
 
@@ -407,7 +407,7 @@ Trakt API routes (from the contract) and whether trakt-sync implements them.
 | ✅ | GET | `/users/requests/following` | Get pending following requests | `UsersService.GetPendingFollowingRequests` |
 | ✅ | POST | `/users/requests/{id}` | Approve follow request | `UsersService.ApproveFollowRequest` |
 | ✅ | DELETE | `/users/requests/{id}` | Deny follow request | `UsersService.DenyFollowRequest` |
-| ✅ | GET | `/users/saved_filters/{section}` | Get saved filters | `UsersService.GetSavedFilters` |
+| ⚠️ | GET | `/users/saved_filters/{section}` | Get saved filters | `UsersService.GetSavedFilters` |
 | ⚠️ | PUT | `/users/set_cover` | Update cover image |  |
 | ✅ | GET | `/users/settings` | Retrieve settings | `UsersService.GetSettings` |
 | ✅ | PUT | `/users/settings` | Update settings | `UsersService.UpdateSettings` |
@@ -530,4 +530,5 @@ The ⚠️ routes are live API gaps, not client bugs. A row that ends with "Upst
 | - | `GET /awards`, `GET /awards/ceremonies`, `GET /movies/{id}/awards`, `GET /shows/{id}/awards`, `GET /people/{id}/awards` | the contract marks all five Limited Access: "This endpoint is limited to official apps and may not be available to all API consumers" (trakt/trakt-api `ea45607`, `030a5e3`, 2026-11-10). Not implemented. |
 | - | `PUT /users/avatar`, `DELETE /users/avatar`, `PUT /users/set_cover` | the contract marks all three Limited Access: "available only to first-party Trakt applications. Third-party applications receive a `401` response even with a valid OAuth token." Not implemented. |
 | `UsersService.GetDataSyncs`, `GetDataSync`, `GetDataSyncItems`, `UndoDataSync` | `/users/syncs/*` (all 6 routes) | `GET /users/syncs/` returns 401 with the maintainer's token (checked 2026-09-25, again 2026-10-31 and 2026-11-04) and 403 `Forbidden` since 2026-11-14, while the token works on other OAuth routes such as `/users/reactions/comments`; looks not open to API apps. The other routes were not tried; assumed the same. The CLI explains a 401 and a 403. Upstream issue: [trakt/trakt-api#1075](https://github.com/trakt/trakt-api/issues/1075) |
+| `UsersService.GetSavedFilters` | `GET /users/saved_filters/{section}` | the contract (trakt/trakt-api `a796377`) still lists the route (VIP only, 200), but the live API answers 410 with an empty body for every section (`movies`, `shows`, `calendars`, `search`) and for an empty one (checked 2026-12-07 with a non-VIP account, again 2026-12-08). `POST /users/saved_filters` and `DELETE /users/saved_filters/{id}`, dropped from the contract on 2026-10-13, answer 410 `saved_filters_retired`. `users -a saved_filters` still sends its request and turns the 410 into a clear error. Upstream issue: not filed yet. |
 | `UsersService.GetPlexSettings`, `UpdatePlexSettings`, `ConnectPlex`, `DisconnectPlex`, `GetPlexServers`, `GetPlexServerAccounts`, `SyncPlex` | `/users/settings/plex/*` (all 7 routes) | `GET /users/settings/plex/` and `GET /users/settings/plex/servers` return 401 with the maintainer's token (checked 2026-09-25), which works on other OAuth routes; looks not open to API apps. The write routes were not tried; assumed the same. The CLI explains a 401 (a Plex `error_code` 401 is reported as a Plex error instead). Since 2026-10-31 `GET /users/settings/plex/servers` answers 405 instead (again 2026-11-04 and 2026-11-08), while the contract still lists GET with 200/401/502/504 and `GET /users/settings/plex/` still answers 401; the CLI explains the 405. Upstream issue: [trakt/trakt-api#1075](https://github.com/trakt/trakt-api/issues/1075). On 2026-11-18 the contract removed `POST /users/settings/plex/connect`, `GET /users/settings/plex/servers`, `GET /users/settings/plex/servers/{server_id}` and `POST /users/settings/plex/sync` (trakt/trakt-api `0c044fd`, PR #1090) and marked the other three first-party only (401). Checked through the CLI the same day: all four removed routes answer 404, and so does `GET /users/settings/plex/` (still in the contract). On 2026-11-27 the contract removed the other three, `GET` and `PUT /users/settings/plex/` and `DELETE /users/settings/plex/connect` (trakt/trakt-api `013b734`, PR #1103, closing our [#1098](https://github.com/trakt/trakt-api/issues/1098)). All seven actions and methods are locked in the `deprecation` registry and send no request; on 2026-12-07 their code was removed and the seven rows left the table. |
