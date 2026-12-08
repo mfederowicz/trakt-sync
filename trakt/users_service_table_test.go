@@ -119,6 +119,15 @@ func TestUsersServiceRequests(t *testing.T) {
 				r, _, err := c.Users.GetWatchlistBySort(ctx, user, "movies", "added", opts)
 				return r, err
 			}},
+		{name: "GetWatchlistBySort cleanup", method: http.MethodGet, path: "/users/sean/watchlist/movie,show/cleanup", query: "limit=10",
+			body: `[{"rank":1,"id":7,"listed_at":"2020-01-15T10:00:00Z","type":"movie","movie":{"title":"TRON: Legacy","year":2010},` +
+				`"cleanup_reasons":[{"type":"age","years":6},{"type":"rating","source":"tmdb","rating":5.8}]},` +
+				`{"rank":2,"id":8,"listed_at":"2021-03-01T10:00:00Z","type":"show","show":{"title":"Lost","year":2004},` +
+				`"cleanup_reasons":[{"type":"ended","status":"canceled","seasons":6},{"type":"runtime","minutes":5040},{"type":"taste"}]}]`,
+			call: func(c *Client) (any, error) {
+				r, _, err := c.Users.GetWatchlistBySort(ctx, user, "movie,show", "cleanup", opts)
+				return r, err
+			}},
 		{name: "GetFavoritesBySort", method: http.MethodGet, path: "/users/me/favorites/shows/rank", query: "limit=10", body: items,
 			call: func(c *Client) (any, error) {
 				r, _, err := c.Users.GetFavoritesBySort(ctx, "", "shows", "rank", opts)
