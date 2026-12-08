@@ -179,6 +179,7 @@ const (
 	ReplyUsage                   = "allow to overwrite reply"
 	FollowerRequestUsage         = "allow to overwrite follower_request"
 	ResetAtUsage                 = "allow to overwrite reset_at"
+	SavedFiltersRetiredMsg       = "%s: Trakt answered 410; saved filters are retired on the live API, although the API contract still lists this route: %w"
 	ScrobbleError                = "scrobble error:%w"
 	SeasonUsage                  = "allow to overwrite season"
 	SeparatorString              = CommaString

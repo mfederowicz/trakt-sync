@@ -101,6 +101,7 @@ func (u *UsersService) GetUserProfile(ctx context.Context, id string) (*str.User
 }
 
 // GetSavedFilters Get all saved filters a users has created.
+// The contract still lists this route, but the live API answers 410 for every section (checked 2026-12-07).
 //
 // API docs: https://docs.trakt.tv/reference/getusersfilterssaved
 func (u *UsersService) GetSavedFilters(ctx context.Context, section string) ([]*str.SavedFilter, *str.Response, error) {

@@ -4,6 +4,7 @@ package handlers
 import (
 	"encoding/json"
 	"fmt"
+	"net/http"
 
 	"github.com/mfederowicz/trakt-sync/cli"
 	"github.com/mfederowicz/trakt-sync/consts"
@@ -21,6 +22,9 @@ func (UsersSavedFiltersHandler) Handle(options *str.Options, client *trakt.Clien
 	printer.Println("users saved filters handler:" + options.UserName)
 
 	filters, resp, err := fetchUsersSavedFilters(client, options)
+	if resp != nil && resp.StatusCode == http.StatusGone {
+		return fmt.Errorf(consts.SavedFiltersRetiredMsg, options.Action, err)
+	}
 	if err != nil {
 		return fmt.Errorf("fetch saved filters error:%w", err)
 	}

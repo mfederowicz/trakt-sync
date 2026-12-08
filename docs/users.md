@@ -29,6 +29,10 @@ $ ./trakt-sync users -a follower_requests -follower_request 123 -deny
 ```console
 $ ./trakt-sync users -a saved_filters -u username
 ```
+The API contract still lists this route, but since 2026-12-07 the live API answers 410 for every section, so the action stops with:
+```console
+users/saved_filters: saved_filters: Trakt answered 410; saved filters are retired on the live API, although the API contract still lists this route: GET https://api.trakt.tv/users/saved_filters/movies: 410
+```
 ##### Add and delete saved filters (removed)
 Trakt dropped both endpoints from its API contract on 2026-10-13, and since 2026-11-20 the live API answers
 `410 {"error":"saved_filters_retired"}`. The code behind `add_saved_filters` and `delete_saved_filter` is removed: they

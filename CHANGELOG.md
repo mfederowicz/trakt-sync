@@ -41,6 +41,8 @@ schedule.
 
 ### Fixed
 
+- `users -a saved_filters` now says that Trakt retired saved filters when the live API answers 410, which it does for every section since 2026-12-07 although the API contract still lists the route. Before, it stopped with a bare `410`.
+
 ### Removed
 
 - The code behind `movies -a hot`, `streaming` and `refresh` is removed; the actions were locked since 2026-11-17 and 2026-11-20. The action names stay: they still send no request and now stop with `movies -a hot is removed since 2026-12-07: Trakt removed this endpoint from its API, the live API no longer serves it; no request was sent`.
