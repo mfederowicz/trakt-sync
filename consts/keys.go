@@ -188,6 +188,7 @@ const (
 	Settings              = "settings"
 	Show                  = "show"
 	ShowEpisode           = "show_episode"
+	ShowEpisodes          = "show_episodes"
 	Shows                 = "shows"
 	SmartList             = "smart_list"
 	SmartListDraft        = "smart_list_draft"

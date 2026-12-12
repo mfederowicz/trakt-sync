@@ -141,6 +141,33 @@ func (p *PeopleService) GetShowCredits(ctx context.Context, id string, opts *uri
 	return result, resp, nil
 }
 
+// GetShowEpisodeCredits Returns the episodes of one show this person is credited on, sorted by season then
+// episode number, without specials.
+//
+// API docs: https://docs.trakt.tv/reference/getpeopleshowepisodes
+func (p *PeopleService) GetShowEpisodeCredits(ctx context.Context, id string, showID string, opts *uri.ListOptions) ([]*str.PersonShowEpisodeCredit, *str.Response, error) {
+	var url = fmt.Sprintf("people/%s/shows/%s/episodes", id, showID)
+	url, err := uri.AddQuery(url, opts)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	p.client.debug("fetch show episode credits url:" + url)
+	req, err := p.client.NewRequest(http.MethodGet, url, nil)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	list := []*str.PersonShowEpisodeCredit{}
+	resp, err := p.client.Do(ctx, req, &list)
+	if err != nil {
+		p.client.debug("fetch show episode credits err:" + err.Error())
+		return nil, resp, err
+	}
+
+	return list, resp, nil
+}
+
 // GetSinglePerson Returns a single person's details.
 //
 // API docs: https://docs.trakt.tv/reference/getpeoplesummary

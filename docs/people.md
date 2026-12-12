@@ -22,6 +22,14 @@ $ ./trakt-sync people -a movies -i john-wayne
 ```console
 $ ./trakt-sync people -a shows -i john-wayne
 ```
+##### Show episode credits
+The episodes of one show a person is credited on, sorted by season then episode, without specials. Each item has
+`characters` (acting roles, empty for crew only), `jobs` (crew jobs by department, empty for acting only) and the
+`episode`. `-show` takes the show's Trakt ID, slug or IMDB ID. All pages are fetched (paging follows `per_page` and
+`pages_limit`); `-ex full` adds episode details:
+```console
+$ ./trakt-sync people -a show_episodes -i bryan-cranston -show breaking-bad
+```
 ```console
 $ ./trakt-sync people -a lists -i john-wayne
 ```

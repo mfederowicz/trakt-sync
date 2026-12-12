@@ -100,6 +100,8 @@ func TestModuleFlagUpdaters(t *testing.T) {
 		{name: "people report", cmd: PeopleCmd, args: []string{"-a", "report", "-i", "john-wayne", "-r", "metadata", "-message", "wrong birthday"}, path: func(string) string { return "/people/john-wayne/report" }},
 		{name: "people report default reason is rejected", cmd: PeopleCmd, args: []string{"-a", "report", "-i", "john-wayne"}, path: func(string) string { return "" }},
 		{name: "people -start_date", cmd: PeopleCmd, args: []string{"-a", "updates", "-start_date", "2026-01-15"}, path: func(tz string) string { return "/people/updates/" + startDate(tz) }},
+		{name: "people show_episodes", cmd: PeopleCmd, args: []string{"-a", "show_episodes", "-i", "john-wayne", "-show", "gunsmoke"}, path: func(string) string { return "/people/john-wayne/shows/gunsmoke/episodes" }},
+		{name: "people show_episodes without -show is rejected", cmd: PeopleCmd, args: []string{"-a", "show_episodes", "-i", "john-wayne"}, path: func(string) string { return "" }},
 		{name: "people lists", cmd: PeopleCmd, args: []string{"-a", "lists", "-i", "john-wayne"}, path: func(string) string { return "/people/john-wayne/lists/personal/popular" }},
 		{name: "people lists -t -s", cmd: PeopleCmd, args: []string{"-a", "lists", "-i", "john-wayne", "-t", "official", "-s", "likes"}, path: func(string) string { return "/people/john-wayne/lists/official/likes" }},
 		{name: "people default start", cmd: PeopleCmd, args: []string{"-a", "updates"}, path: func(tz string) string { return "/people/updates/" + window(tz) }},

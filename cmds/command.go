@@ -380,6 +380,7 @@ func setOptionsDependsOnModulePeople(options str.Options) str.Options {
 	options.Sort = *_peopleSort
 	options.Type = *_peopleType
 	options.Language = *_peopleLang
+	options.ShowID = *_peopleShow
 	if options.Action == consts.Lists {
 		if len(options.Sort) == consts.ZeroValue {
 			options.Sort = consts.Popular

@@ -27,6 +27,13 @@ func TestPeopleServiceRequests(t *testing.T) {
 			call: func(c *Client) (any, error) { r, _, err := c.People.GetMovieCredits(ctx, id, opts); return r, err }},
 		{name: "GetShowCredits", method: http.MethodGet, path: "/people/bryan-cranston/shows", query: "limit=10", body: credits,
 			call: func(c *Client) (any, error) { r, _, err := c.People.GetShowCredits(ctx, id, opts); return r, err }},
+		{name: "GetShowEpisodeCredits", method: http.MethodGet, path: "/people/bryan-cranston/shows/breaking-bad/episodes", query: "limit=10",
+			body: `[{"characters":["Walter White"],"jobs":{"directing":["Director"],"production":["Producer"]},"episode":{"season":1,"number":1,"title":"Pilot","ids":{"trakt":62085}}},` +
+				`{"characters":[],"jobs":{"directing":["Director"]},"episode":{"season":3,"number":7,"title":"One Minute"}}]`,
+			call: func(c *Client) (any, error) {
+				r, _, err := c.People.GetShowEpisodeCredits(ctx, id, "breaking-bad", opts)
+				return r, err
+			}},
 		{name: "GetSinglePerson", method: http.MethodGet, path: "/people/bryan-cranston", query: "limit=10", body: person,
 			call: func(c *Client) (any, error) { r, _, err := c.People.GetSinglePerson(ctx, id, opts); return r, err }},
 		{name: "GetRecentlyUpdatedPeople", method: http.MethodGet, path: "/people/updates/2026-10-01", query: "limit=10", body: `[{"person":{"name":"Bryan Cranston"}}]`,

@@ -19,6 +19,7 @@ var (
 	_peopleSort    = PeopleCmd.Flag.String("s", consts.EmptyString, consts.PeopleSortUsage)
 	_peopleType    = PeopleCmd.Flag.String("t", consts.EmptyString, consts.PeopleTypeUsage)
 	_peopleLang    = PeopleCmd.Flag.String("language", consts.EmptyString, consts.PeopleLanguageUsage)
+	_peopleShow    = PeopleCmd.Flag.String("show", consts.EmptyString, consts.PeopleShowUsage)
 )
 
 // PeopleCmd returns all data for selected person.
@@ -35,19 +36,20 @@ func peopleFunc(cmd *Command, _ ...string) error {
 	options = cmd.UpdateOptionsWithCommandFlags(options)
 	var handler handlers.PeopleHandler
 	var allHandlers = map[string]handlers.Handler{
-		consts.Updates:    handlers.PeopleUpdatesHandler{},
-		consts.UpdatedIDs: handlers.PeopleUpdatedIDsHandler{},
-		consts.Summary:    handlers.PeopleSummaryHandler{},
-		consts.Movies:     handlers.PeopleMoviesHandler{},
-		consts.Shows:      handlers.PeopleShowsHandler{},
-		consts.Lists:      handlers.PeopleListsHandler{},
+		consts.Updates:      handlers.PeopleUpdatesHandler{},
+		consts.UpdatedIDs:   handlers.PeopleUpdatedIDsHandler{},
+		consts.Summary:      handlers.PeopleSummaryHandler{},
+		consts.Movies:       handlers.PeopleMoviesHandler{},
+		consts.Shows:        handlers.PeopleShowsHandler{},
+		consts.ShowEpisodes: handlers.PeopleShowEpisodesHandler{},
+		consts.Lists:        handlers.PeopleListsHandler{},
 
 		consts.Report: handlers.PeopleReportHandler{},
 	}
 	handler, err := cmd.common.GetHandlerForMap(options.Action, allHandlers)
 
 	if err != nil {
-		cmd.common.GenActionsUsage(cmd.Name, []string{consts.Updates, consts.UpdatedIDs, consts.Summary, consts.Movies, consts.Shows, consts.Lists, consts.Refresh, consts.Report})
+		cmd.common.GenActionsUsage(cmd.Name, []string{consts.Updates, consts.UpdatedIDs, consts.Summary, consts.Movies, consts.Shows, consts.ShowEpisodes, consts.Lists, consts.Refresh, consts.Report})
 		return unknownActionError(cmd.Name, options.Action)
 	}
 
