@@ -35,6 +35,7 @@ type Options struct {
 	WatchNowCountry   string
 	WatchWindow       int
 	ServiceID         string
+	ShowID            string
 	ReturnURL         string
 	AllData           bool
 	SkipSync          bool

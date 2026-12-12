@@ -3,7 +3,7 @@
 Trakt API routes (from the contract) and whether trakt-sync implements them.
 
 - Source: [trakt/trakt-api](https://github.com/trakt/trakt-api) contracts, via the generated spec at <https://developer.trakt.tv/openapi.json>.
-- Snapshot date: 2026-11-27. Update rows when the contract changes.
+- Snapshot date: 2026-12-11. Update rows when the contract changes.
 - ✅ implemented: a service method in `trakt/` calls this exact route.
 - 🟡 needs checking: a service method calls this route only through a generic path parameter (for example `sync/collection/%s`); confirm the CLI accepts this value.
 - ⬜ missing: no service method calls this route.
@@ -30,7 +30,7 @@ Trakt API routes (from the contract) and whether trakt-sync implements them.
 | [`networks`](#networks) | 1 | 0 | 0 | 0 | 0 | 1 |
 | [`notes`](#notes) | 5 | 0 | 0 | 0 | 0 | 5 |
 | [`oauth`](#oauth) | 3 | 0 | 0 | 0 | 2 | 5 |
-| [`people`](#people) | 6 | 0 | 0 | 2 | 0 | 8 |
+| [`people`](#people) | 7 | 0 | 0 | 2 | 0 | 9 |
 | [`recommendations`](#recommendations) | 4 | 0 | 0 | 0 | 0 | 4 |
 | [`scrobble`](#scrobble) | 3 | 0 | 0 | 0 | 0 | 3 |
 | [`search`](#search) | 5 | 0 | 0 | 0 | 0 | 5 |
@@ -42,7 +42,7 @@ Trakt API routes (from the contract) and whether trakt-sync implements them.
 | [`users`](#users) | 86 | 0 | 0 | 15 | 1 | 102 |
 | [`watchnow`](#watchnow) | 2 | 0 | 0 | 0 | 0 | 2 |
 | [`younify`](#younify) | 0 | 0 | 0 | 6 | 0 | 6 |
-| **Total** | **304** | **0** | **0** | **27** | **3** | **334** |
+| **Total** | **305** | **0** | **0** | **27** | **3** | **335** |
 
 ## awards
 
@@ -233,6 +233,7 @@ Trakt API routes (from the contract) and whether trakt-sync implements them.
 | ✅ | GET | `/people/{id}/movies` | Get movie credits | `PeopleService.GetMovieCredits` |
 | ✅ | POST | `/people/{id}/report` | Report a person | `PeopleService.ReportPerson` |
 | ✅ | GET | `/people/{id}/shows` | Get show credits | `PeopleService.GetShowCredits` |
+| ✅ | GET | `/people/{id}/shows/{show_id}/episodes` | Get show episode credits | `PeopleService.GetShowEpisodeCredits` |
 
 ## recommendations
 

@@ -36,6 +36,8 @@ schedule.
 - Library: `str.PersonalList.TotalRuntime`.
 - `users -a watchlist -sort` takes `for_you` and `cleanup`, the two VIP only watchlist sorts. With `cleanup` the export keeps `cleanup_reasons`, up to 2 reasons to remove each item. `users -a favorites -sort` still rejects both.
 - Library: `str.CleanupReason` and `str.ExportlistItem.CleanupReasons`.
+- `people -a show_episodes -i <person> -show <show>`: the episodes of one show a person is credited on, with their characters and crew jobs, sorted by season then episode (no specials). Fetches all pages; `-ex full` adds episode details.
+- Library: `PeopleService.GetShowEpisodeCredits`, `str.PersonShowEpisodeCredit` and `str.Options.ShowID`.
 
 ### Changed
 
