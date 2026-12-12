@@ -101,10 +101,16 @@ func (u *UsersService) GetUserProfile(ctx context.Context, id string) (*str.User
 }
 
 // GetSavedFilters Get all saved filters a users has created.
-// The contract still lists this route, but the live API answers 410 for every section (checked 2026-12-07).
 //
 // API docs: https://docs.trakt.tv/reference/getusersfilterssaved
+//
+// Deprecated: Trakt removed this endpoint from its API contract on 2026-12-11; the live API answers 410
+// saved_filters_retired (checked 2026-12-07). The method sends no request and returns an *EndpointRemovedError;
+// in a later release it will be removed.
 func (u *UsersService) GetSavedFilters(ctx context.Context, section string) ([]*str.SavedFilter, *str.Response, error) {
+	if err := lockedEndpoint(http.MethodGet, "users/saved_filters/{section}"); err != nil {
+		return nil, nil, err
+	}
 	var url string
 
 	url = fmt.Sprintf("users/saved_filters/%s", section)

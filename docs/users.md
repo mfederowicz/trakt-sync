@@ -25,13 +25,13 @@ $ ./trakt-sync users -a follower_requests -follower_request 123
 ```console
 $ ./trakt-sync users -a follower_requests -follower_request 123 -deny
 ```
-##### Fetch saved filters for selected user:
+##### Fetch saved filters (locked)
+Trakt removed this route from its API on 2026-12-11 ([trakt/trakt-api#1111](https://github.com/trakt/trakt-api/issues/1111));
+the live API already answered `410 {"error":"saved_filters_retired"}` for every section since 2026-12-07. The action is
+locked: it sends no request and stops with a notice:
 ```console
-$ ./trakt-sync users -a saved_filters -u username
-```
-The API contract still lists this route, but since 2026-12-07 the live API answers 410 for every section, so the action stops with:
-```console
-users/saved_filters: saved_filters: Trakt answered 410; saved filters are retired on the live API, although the API contract still lists this route: GET https://api.trakt.tv/users/saved_filters/movies: 410
+$ ./trakt-sync users -a saved_filters -t movies
+users -a saved_filters is locked since 2026-12-11: Trakt retired saved filters, the live API answers 410 saved_filters_retired; no request was sent
 ```
 ##### Add and delete saved filters (removed)
 Trakt dropped both endpoints from its API contract on 2026-10-13, and since 2026-11-20 the live API answers

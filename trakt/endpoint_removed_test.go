@@ -67,6 +67,11 @@ func TestLockedEndpointsSendNoRequest(t *testing.T) {
 			reason: "Trakt retired saved filters, the live API answers 410 saved_filters_retired", call: func(c *Client) (*str.Response, error) {
 				return c.Users.DeleteSavedFilter(ctx, 101)
 			}},
+		{name: "GetSavedFilters", method: http.MethodGet, route: "users/saved_filters/{section}",
+			reason: "Trakt retired saved filters, the live API answers 410 saved_filters_retired", call: func(c *Client) (*str.Response, error) {
+				_, resp, err := c.Users.GetSavedFilters(ctx, "movies")
+				return resp, err
+			}},
 		{name: "UpdateFavorites", method: http.MethodPut, route: "sync/favorites", call: func(c *Client) (*str.Response, error) {
 			_, resp, err := c.Sync.UpdateFavorites(ctx, new(str.PersonalList))
 			return resp, err
@@ -180,7 +185,7 @@ func TestLockedEndpointLeavesOthersAlone(t *testing.T) {
 	}
 	for _, tt := range []struct{ method, route string }{
 		{http.MethodPost, "sync/favorites"},
-		{http.MethodGet, "users/saved_filters/{section}"},
+		{http.MethodGet, "users/hidden/{section}"},
 		{http.MethodPost, "movies/{id}/refresh/justwatch"},
 		{http.MethodPost, "search/recent"},
 		{http.MethodGet, "users/settings"},
