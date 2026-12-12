@@ -23,8 +23,6 @@ func TestUsersServiceRequests(t *testing.T) {
 		reordered     = `{"updated":2,"skipped_ids":[12]}`
 	)
 	cases := []serviceCase{
-		{name: "GetSavedFilters", method: http.MethodGet, path: "/users/saved_filters/movies", body: `[{"rank":1,"id":101,"section":"movies","name":"Movies: IMDB + TMDB ratings","path":"/movies/recommended/weekly","query":"imdb_ratings=6.9-10.0"}]`,
-			call: func(c *Client) (any, error) { r, _, err := c.Users.GetSavedFilters(ctx, "movies"); return r, err }},
 		{name: "GetYearInReviewPersona", method: http.MethodGet, path: "/users/sean/yir/2026/persona",
 			body: `{"persona":"cinephile","runner_up":"critic","confidence":"strong","rarity":12,"card_number":7,"traits":["night-owl","doc-nerd"],` +
 				`"highlights":[{"kind":"movies","value":212},{"kind":"avg-rating","value":7.4}],"runner_up_highlights":[{"kind":"ratings","value":180}],` +

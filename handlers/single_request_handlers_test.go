@@ -120,7 +120,6 @@ func singleRequestHandlers() []singleRequestHandler {
 		{name: "users friends", handler: UsersFriendsHandler{}, options: user, path: "/users/me/friends", body: list},
 		{name: "users hidden items", handler: UsersHiddenItemsHandler{}, path: "/users/hidden/", body: list},
 		{name: "users profile", handler: UsersProfileHandler{}, options: user, path: "/users/me", body: object},
-		{name: "users saved filters", handler: UsersSavedFiltersHandler{}, options: typed, path: "/users/saved_filters/movies", body: list},
 		{name: "users settings", handler: UsersSettingsHandler{}, path: "/users/settings", body: object},
 		{name: "users stats", handler: UsersStatsHandler{}, options: user, path: "/users/me/stats", body: object},
 	}

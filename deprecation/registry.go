@@ -28,6 +28,8 @@ const (
 	// day20261127 is the day the Trakt API contract removed the last three Plex settings routes, answering 404 since 2026-11-18
 	day20261127 = "2026-11-27"
 	day20261207 = "2026-12-07"
+	// day20261211 is the day the Trakt API contract removed the saved filters route, answering 410 since 2026-12-07
+	day20261211 = "2026-12-11"
 )
 
 // notices lists every deprecated endpoint with the module action that calls it.
@@ -51,6 +53,7 @@ var notices = []Notice{
 	{Module: consts.Users, Action: consts.PlexServers, Method: http.MethodGet, Route: "users/settings/plex/servers", Reason: endpointGone, Deprecated: day20261118, Locked: day20261118, Removed: day20261207},
 	{Module: consts.Users, Action: consts.PlexSettings, Method: http.MethodGet, Route: "users/settings/plex", Reason: endpointGone, Deprecated: day20261127, Locked: day20261127, Removed: day20261207},
 	{Module: consts.Users, Action: consts.PlexSync, Method: http.MethodPost, Route: "users/settings/plex/sync", Reason: endpointGone, Deprecated: day20261118, Locked: day20261118, Removed: day20261207},
+	{Module: consts.Users, Action: consts.SavedFilters, Method: http.MethodGet, Route: "users/saved_filters/{section}", Reason: savedFiltersRetired, Deprecated: day20261211, Locked: day20261211},
 	{Module: consts.Users, Action: consts.UpdatePlexSettings, Method: http.MethodPut, Route: "users/settings/plex", Reason: endpointGone, Deprecated: day20261127, Locked: day20261127, Removed: day20261207},
 }
 
