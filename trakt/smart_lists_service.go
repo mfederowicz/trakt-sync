@@ -15,7 +15,7 @@ type SmartListsService Service
 
 // GetSmartList Returns a single smart list definition by its slug.
 //
-// API docs: https://docs.trakt.tv/reference/getsmart_listssummary
+// API docs: https://developer.trakt.tv/?section=reference&operation=getSmart_listsSummary
 func (s *SmartListsService) GetSmartList(ctx context.Context, id string) (*str.SmartList, *str.Response, error) {
 	var url = fmt.Sprintf("smart-lists/%s", id)
 	req, err := s.client.NewRequest(http.MethodGet, url, nil)
@@ -34,7 +34,7 @@ func (s *SmartListsService) GetSmartList(ctx context.Context, id string) (*str.S
 
 // GetSmartListItems Returns the dynamic items a smart list resolves to.
 //
-// API docs: https://docs.trakt.tv/reference/getsmart_listsitems
+// API docs: https://developer.trakt.tv/?section=reference&operation=getSmart_listsItems
 func (s *SmartListsService) GetSmartListItems(ctx context.Context, id string, opts *uri.SmartListItemsOptions) ([]*str.UserListItem, *str.Response, error) {
 	var url = fmt.Sprintf("smart-lists/%s/items", id)
 	url, err := uri.AddQuery(url, opts)
@@ -57,7 +57,7 @@ func (s *SmartListsService) GetSmartListItems(ctx context.Context, id string, op
 
 // GetSmartListItemsByTypeAndSort Returns the items of a smart list narrowed to a type (all, movies, shows) and sorted.
 //
-// API docs: https://docs.trakt.tv/reference/getsmart_liststypedsorted
+// API docs: https://developer.trakt.tv/?section=reference&operation=getSmart_listsTypedSorted
 func (s *SmartListsService) GetSmartListItemsByTypeAndSort(ctx context.Context, id string, itemType string, sortBy string, sortHow string, opts *uri.SmartListItemsOptions) ([]*str.UserListItem, *str.Response, error) {
 	var url = fmt.Sprintf("smart-lists/%s/items/%s/%s/%s", id, itemType, sortBy, sortHow)
 	url, err := uri.AddQuery(url, opts)
@@ -80,7 +80,7 @@ func (s *SmartListsService) GetSmartListItemsByTypeAndSort(ctx context.Context, 
 
 // GetSmartListTemplates Returns the official smart list templates in display order.
 //
-// API docs: https://docs.trakt.tv/reference/getsmart_liststemplates
+// API docs: https://developer.trakt.tv/?section=reference&operation=getSmart_listsTemplates
 func (s *SmartListsService) GetSmartListTemplates(ctx context.Context, opts *uri.ListOptions) ([]*str.SmartListTemplate, *str.Response, error) {
 	var url = "smart-lists/templates"
 	url, err := uri.AddQuery(url, opts)

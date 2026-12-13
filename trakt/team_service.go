@@ -14,7 +14,7 @@ type TeamService Service
 
 // GetTeamMembers Returns Trakt team members.
 //
-// API docs: https://docs.trakt.tv/reference/getteammembers
+// API docs: https://developer.trakt.tv/?section=reference&operation=getTeamMembers
 func (t *TeamService) GetTeamMembers(ctx context.Context, opts *uri.ListOptions) ([]*str.TeamMember, *str.Response, error) {
 	var url = "team"
 	url, err := uri.AddQuery(url, opts)

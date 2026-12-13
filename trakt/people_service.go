@@ -17,7 +17,7 @@ type PeopleService Service
 
 // GetListsContainingThisPerson Returns all lists that contain this person.
 //
-// API docs: https://docs.trakt.tv/reference/getpeoplelists
+// API docs: https://developer.trakt.tv/?section=reference&operation=getPeopleLists
 //
 // Deprecated: Trakt deprecated this endpoint in its API contract on 2026-10-20: lists no longer hold people, so it
 // always returns an empty list. The method still sends its request; in a later release it will return an
@@ -54,7 +54,7 @@ func (p *PeopleService) GetListsContainingThisPerson(ctx context.Context, id str
 // GetAllPeopleForShow Returns all cast and crew for a show.
 // Each cast member will have a characters array and a standard person object.
 //
-// API docs: https://docs.trakt.tv/reference/getshowspeople
+// API docs: https://developer.trakt.tv/?section=reference&operation=getShowsPeople
 func (p *PeopleService) GetAllPeopleForShow(ctx context.Context, id string, opts *uri.ListOptions) (*str.ShowPeople, *str.Response, error) {
 	var url string
 
@@ -87,7 +87,7 @@ func (p *PeopleService) GetAllPeopleForShow(ctx context.Context, id string, opts
 
 // GetMovieCredits Returns all movies where this person is in the cast or crew.
 //
-// API docs: https://docs.trakt.tv/reference/getpeoplemovies
+// API docs: https://developer.trakt.tv/?section=reference&operation=getPeopleMovies
 func (p *PeopleService) GetMovieCredits(ctx context.Context, id string, opts *uri.ListOptions) (*str.PersonMovies, *str.Response, error) {
 	var url = fmt.Sprintf("people/%s/movies", id)
 	url, err := uri.AddQuery(url, opts)
@@ -115,7 +115,7 @@ func (p *PeopleService) GetMovieCredits(ctx context.Context, id string, opts *ur
 
 // GetShowCredits Returns all shows where this person is in the cast or crew, including the episode_count for which they appear.
 //
-// API docs: https://docs.trakt.tv/reference/getpeopleshows
+// API docs: https://developer.trakt.tv/?section=reference&operation=getPeopleShows
 func (p *PeopleService) GetShowCredits(ctx context.Context, id string, opts *uri.ListOptions) (*str.PersonShows, *str.Response, error) {
 	var url = fmt.Sprintf("people/%s/shows", id)
 	url, err := uri.AddQuery(url, opts)
@@ -144,7 +144,7 @@ func (p *PeopleService) GetShowCredits(ctx context.Context, id string, opts *uri
 // GetShowEpisodeCredits Returns the episodes of one show this person is credited on, sorted by season then
 // episode number, without specials.
 //
-// API docs: https://docs.trakt.tv/reference/getpeopleshowepisodes
+// API docs: https://developer.trakt.tv/?section=reference&operation=getPeopleShowEpisodes
 func (p *PeopleService) GetShowEpisodeCredits(ctx context.Context, id string, showID string, opts *uri.ListOptions) ([]*str.PersonShowEpisodeCredit, *str.Response, error) {
 	var url = fmt.Sprintf("people/%s/shows/%s/episodes", id, showID)
 	url, err := uri.AddQuery(url, opts)
@@ -170,7 +170,7 @@ func (p *PeopleService) GetShowEpisodeCredits(ctx context.Context, id string, sh
 
 // GetSinglePerson Returns a single person's details.
 //
-// API docs: https://docs.trakt.tv/reference/getpeoplesummary
+// API docs: https://developer.trakt.tv/?section=reference&operation=getPeopleSummary
 func (p *PeopleService) GetSinglePerson(ctx context.Context, id string, opts *uri.ListOptions) (*str.Person, *str.Response, error) {
 	var url string
 
@@ -198,7 +198,7 @@ func (p *PeopleService) GetSinglePerson(ctx context.Context, id string, opts *ur
 
 // GetRecentlyUpdatedPeople Returns all people updated since the specified UTC date and time.
 //
-// API docs: https://docs.trakt.tv/reference/getpeopleupdates
+// API docs: https://developer.trakt.tv/?section=reference&operation=getPeopleUpdates
 func (p *PeopleService) GetRecentlyUpdatedPeople(ctx context.Context, startDate string, opts *uri.ListOptions) ([]*str.PersonItem, *str.Response, error) {
 	var url string
 
@@ -226,7 +226,7 @@ func (p *PeopleService) GetRecentlyUpdatedPeople(ctx context.Context, startDate 
 
 // GetRecentlyUpdatedPeopleTraktIDs Returns all people Trakt IDs updated since the specified UTC date and time.
 //
-// API docs: https://docs.trakt.tv/reference/getpeopleupdatedids
+// API docs: https://developer.trakt.tv/?section=reference&operation=getPeopleUpdatedIds
 func (p *PeopleService) GetRecentlyUpdatedPeopleTraktIDs(ctx context.Context, startDate string, opts *uri.ListOptions) ([]*int, *str.Response, error) {
 	var url string
 
@@ -255,8 +255,6 @@ func (p *PeopleService) GetRecentlyUpdatedPeopleTraktIDs(ctx context.Context, st
 
 // RefreshPersonMetadata Queue this person for a full metadata and image refresh.
 //
-// API docs: https://docs.trakt.tv/reference/postpeoplerefresh
-//
 // Deprecated: Trakt dropped this endpoint from its API contract on 2026-10-13; the live API no longer serves it (checked 2026-11-20).
 // Its code is removed: the method sends no request and returns an *EndpointRemovedError.
 func (*PeopleService) RefreshPersonMetadata(_ context.Context, _ string) (*str.Response, error) {
@@ -265,7 +263,7 @@ func (*PeopleService) RefreshPersonMetadata(_ context.Context, _ string) (*str.R
 
 // ReportPerson Report a person for moderator review.
 //
-// API docs: https://docs.trakt.tv/reference/postpeoplereport
+// API docs: https://developer.trakt.tv/?section=reference&operation=postPeopleReport
 func (p *PeopleService) ReportPerson(ctx context.Context, id string, report *str.PersonReport) (*str.Response, error) {
 	var url = fmt.Sprintf("people/%s/report", id)
 	req, err := p.client.NewRequest(http.MethodPost, url, report)

@@ -45,7 +45,7 @@ func (m *MoviesService) GetMovie(ctx context.Context, id string, opts *uri.ListO
 
 // GetTrendingMovies Returns the most watched movies over the last 24 hours.
 // Movies with the most watchers are returned first.
-// API docs: https://docs.trakt.tv/reference/getmoviestrending
+// API docs: https://developer.trakt.tv/?section=reference&operation=getMoviesTrending
 func (m *MoviesService) GetTrendingMovies(ctx context.Context, opts *uri.ListOptions) ([]*str.MoviesItem, *str.Response, error) {
 	var url = "movies/trending"
 	url, err := uri.AddQuery(url, opts)
@@ -71,7 +71,7 @@ func (m *MoviesService) GetTrendingMovies(ctx context.Context, opts *uri.ListOpt
 
 // GetPopularMovies Returns the most popular movies.
 // Popularity is calculated using the rating percentage and the number of ratings.
-// API docs: https://docs.trakt.tv/reference/getmoviespopular
+// API docs: https://developer.trakt.tv/?section=reference&operation=getMoviesPopular
 func (m *MoviesService) GetPopularMovies(ctx context.Context, opts *uri.ListOptions) ([]*str.Movie, *str.Response, error) {
 	var url = "movies/popular"
 	url, err := uri.AddQuery(url, opts)
@@ -97,7 +97,7 @@ func (m *MoviesService) GetPopularMovies(ctx context.Context, opts *uri.ListOpti
 
 // GetFavoritedMovies Returns the most favorited movies in the specified time period, defaulting to weekly.
 // All stats are relative to the specific time period.
-// API docs: https://docs.trakt.tv/reference/getmoviesfavorited
+// API docs: https://developer.trakt.tv/?section=reference&operation=getMoviesFavorited
 func (m *MoviesService) GetFavoritedMovies(ctx context.Context, opts *uri.ListOptions, period string) ([]*str.MoviesItem, *str.Response, error) {
 	var url = fmt.Sprintf("movies/favorited/%s", period)
 	url, err := uri.AddQuery(url, opts)
@@ -123,7 +123,7 @@ func (m *MoviesService) GetFavoritedMovies(ctx context.Context, opts *uri.ListOp
 
 // GetPlayedMovies Returns the most played (a single user can watch multiple times) movies in the specified time period, defaulting to weekly.
 // All stats are relative to the specific time period.
-// API docs: https://docs.trakt.tv/reference/getmoviesplayed
+// API docs: https://developer.trakt.tv/?section=reference&operation=getMoviesPlayed
 func (m *MoviesService) GetPlayedMovies(ctx context.Context, opts *uri.ListOptions, period string) ([]*str.MoviesItem, *str.Response, error) {
 	var url = fmt.Sprintf("movies/played/%s", period)
 	url, err := uri.AddQuery(url, opts)
@@ -149,7 +149,7 @@ func (m *MoviesService) GetPlayedMovies(ctx context.Context, opts *uri.ListOptio
 
 // GetWatchedMovies  Returns the most watched (unique users) movies in the specified time period, defaulting to weekly.
 // All stats are relative to the specific time period.
-// API docs: https://docs.trakt.tv/reference/getmovieswatched
+// API docs: https://developer.trakt.tv/?section=reference&operation=getMoviesWatched
 func (m *MoviesService) GetWatchedMovies(ctx context.Context, opts *uri.ListOptions, period string) ([]*str.MoviesItem, *str.Response, error) {
 	var url = fmt.Sprintf("movies/watched/%s", period)
 	url, err := uri.AddQuery(url, opts)
@@ -175,7 +175,7 @@ func (m *MoviesService) GetWatchedMovies(ctx context.Context, opts *uri.ListOpti
 
 // GetCollectedMovies Returns the most collected (unique users) movies in the specified time period, defaulting to weekly.
 // All stats are relative to the specific time period.
-// API docs: https://docs.trakt.tv/reference/getmoviescollected
+// API docs: https://developer.trakt.tv/?section=reference&operation=getMoviesCollected
 func (m *MoviesService) GetCollectedMovies(ctx context.Context, opts *uri.ListOptions, period string) ([]*str.MoviesItem, *str.Response, error) {
 	var url = fmt.Sprintf("movies/collected/%s", period)
 	url, err := uri.AddQuery(url, opts)
@@ -200,7 +200,7 @@ func (m *MoviesService) GetCollectedMovies(ctx context.Context, opts *uri.ListOp
 }
 
 // GetAnticipatedMovies Returns the most anticipated movies based on the number of lists a movie appears on.
-// API docs: https://docs.trakt.tv/reference/getmoviesanticipated
+// API docs: https://developer.trakt.tv/?section=reference&operation=getMoviesAnticipated
 func (m *MoviesService) GetAnticipatedMovies(ctx context.Context, opts *uri.ListOptions) ([]*str.MoviesItem, *str.Response, error) {
 	var url = "movies/anticipated"
 	url, err := uri.AddQuery(url, opts)
@@ -226,7 +226,7 @@ func (m *MoviesService) GetAnticipatedMovies(ctx context.Context, opts *uri.List
 
 // GetAnticipatedRecommendations Returns unreleased movies ranked for the taste of the user, at most 100 in total.
 //
-// API docs: https://docs.trakt.tv/reference/getmoviesanticipatedrecommendations
+// API docs: https://developer.trakt.tv/?section=reference&operation=getMoviesAnticipatedRecommendations
 func (m *MoviesService) GetAnticipatedRecommendations(ctx context.Context, opts *uri.ListOptions) ([]*str.AnticipatedRecommendation, *str.Response, error) {
 	var url = "movies/recommendations/anticipated"
 	url, err := uri.AddQuery(url, opts)
@@ -248,7 +248,7 @@ func (m *MoviesService) GetAnticipatedRecommendations(ctx context.Context, opts 
 }
 
 // GetBoxoffice Returns the top 10 grossing movies in the U.S. box office last weekend. Updated every Monday morning.
-// API docs: https://docs.trakt.tv/reference/getmoviesboxoffice
+// API docs: https://developer.trakt.tv/?section=reference&operation=getMoviesBoxoffice
 func (m *MoviesService) GetBoxoffice(ctx context.Context, opts *uri.ListOptions) ([]*str.MoviesItem, *str.Response, error) {
 	var url = "movies/boxoffice"
 	url, err := uri.AddQuery(url, opts)
@@ -274,7 +274,7 @@ func (m *MoviesService) GetBoxoffice(ctx context.Context, opts *uri.ListOptions)
 
 // GetRecentlyUpdatedMovies Returns all movies updated since the specified UTC date and time.
 //
-// API docs: https://docs.trakt.tv/reference/getmoviesupdates
+// API docs: https://developer.trakt.tv/?section=reference&operation=getMoviesUpdates
 func (m *MoviesService) GetRecentlyUpdatedMovies(ctx context.Context, startDate string, opts *uri.ListOptions) ([]*str.MoviesItem, *str.Response, error) {
 	var url string
 
@@ -302,7 +302,7 @@ func (m *MoviesService) GetRecentlyUpdatedMovies(ctx context.Context, startDate 
 
 // GetRecentlyUpdatedMoviesTraktIDs Returns all movie Trakt IDs updated since the specified UTC date and time.
 //
-// API docs: https://docs.trakt.tv/reference/getmoviesupdatedids
+// API docs: https://developer.trakt.tv/?section=reference&operation=getMoviesUpdatedIds
 func (m *MoviesService) GetRecentlyUpdatedMoviesTraktIDs(ctx context.Context, startDate string, opts *uri.ListOptions) ([]*int, *str.Response, error) {
 	var url string
 
@@ -331,7 +331,7 @@ func (m *MoviesService) GetRecentlyUpdatedMoviesTraktIDs(ctx context.Context, st
 
 // GetAllMovieAliases Returns all title aliases for a movie. Includes country where name is different.
 //
-// API docs: https://docs.trakt.tv/reference/getmoviesaliases
+// API docs: https://developer.trakt.tv/?section=reference&operation=getMoviesAliases
 func (m *MoviesService) GetAllMovieAliases(ctx context.Context, id string) ([]*str.Alias, *str.Response, error) {
 	url := fmt.Sprintf("movies/%s/aliases", id)
 	m.client.debug("fetch aliases url:" + url)
@@ -358,7 +358,7 @@ func (m *MoviesService) GetAllMovieAliases(ctx context.Context, id string) ([]*s
 // GetAllMovieReleases Returns all releases for a movie including country, certification, release date, release type, and note.
 // An empty country returns the releases of all countries.
 //
-// API docs: https://docs.trakt.tv/reference/getmoviesreleases
+// API docs: https://developer.trakt.tv/?section=reference&operation=getMoviesReleases
 func (m *MoviesService) GetAllMovieReleases(ctx context.Context, id string, country string) ([]*str.Release, *str.Response, error) {
 	var url string
 	if country != consts.EmptyString {
@@ -391,7 +391,7 @@ func (m *MoviesService) GetAllMovieReleases(ctx context.Context, id string, coun
 // GetAllMovieTranslations Returns all translations for a movie, including language and translated values for title, tagline and overview.
 // An empty language returns all languages.
 //
-// API docs: https://docs.trakt.tv/reference/getmoviestranslations
+// API docs: https://developer.trakt.tv/?section=reference&operation=getMoviesTranslations
 func (m *MoviesService) GetAllMovieTranslations(ctx context.Context, id string, language string) ([]*str.Translation, *str.Response, error) {
 	var url string
 	if language != consts.EmptyString {
@@ -426,7 +426,7 @@ func (m *MoviesService) GetAllMovieTranslations(ctx context.Context, id string, 
 // Other sorting options include oldest, most likes, most replies, highest rated, lowest rated, and most plays..
 // An empty sort uses the API default.
 //
-// API docs: https://docs.trakt.tv/reference/getmoviescomments
+// API docs: https://developer.trakt.tv/?section=reference&operation=getMoviesComments
 func (m *MoviesService) GetAllMovieComments(ctx context.Context, id string, sort string, opts *uri.ListOptions) ([]*str.Comment, *str.Response, error) {
 	var url string
 	if sort != consts.EmptyString {
@@ -466,7 +466,7 @@ func (m *MoviesService) GetAllMovieComments(ctx context.Context, id string, sort
 // By default, personal lists are returned sorted by the most popular.
 // The type and sort segments are sent only when t and sort are both set.
 //
-// API docs: https://docs.trakt.tv/reference/getmovieslists
+// API docs: https://developer.trakt.tv/?section=reference&operation=getMoviesLists
 func (m *MoviesService) GetListsContainingMovie(ctx context.Context, id string, t string, sort string, opts *uri.ListOptions) ([]*str.PersonalList, *str.Response, error) {
 	var url string
 	if t != consts.EmptyString && sort != consts.EmptyString {
@@ -505,7 +505,7 @@ func (m *MoviesService) GetListsContainingMovie(ctx context.Context, id string, 
 // GetAllPeopleForMovie Returns all cast and crew for a movie.
 // Each cast member will have a characters array and a standard person object.
 //
-// API docs: https://docs.trakt.tv/reference/getmoviespeople
+// API docs: https://developer.trakt.tv/?section=reference&operation=getMoviesPeople
 func (m *MoviesService) GetAllPeopleForMovie(ctx context.Context, id string, opts *uri.ListOptions) (*str.MoviePeople, *str.Response, error) {
 	var url string
 
@@ -538,7 +538,7 @@ func (m *MoviesService) GetAllPeopleForMovie(ctx context.Context, id string, opt
 
 // GetMovieRatings Returns rating (between 0 and 10) and distribution for a movie.
 //
-// API docs: https://docs.trakt.tv/reference/getmoviesratings
+// API docs: https://developer.trakt.tv/?section=reference&operation=getMoviesRatings
 func (m *MoviesService) GetMovieRatings(ctx context.Context, id string) (*str.MovieRatings, *str.Response, error) {
 	url := fmt.Sprintf("movies/%s/ratings", id)
 	m.client.debug("fetch ratings url:" + url)
@@ -563,7 +563,7 @@ func (m *MoviesService) GetMovieRatings(ctx context.Context, id string) (*str.Mo
 
 // GetRelatedMovies Returns related and similar movies.
 //
-// API docs: https://docs.trakt.tv/reference/getmoviesrelated
+// API docs: https://developer.trakt.tv/?section=reference&operation=getMoviesRelated
 func (m *MoviesService) GetRelatedMovies(ctx context.Context, id string, opts *uri.ListOptions) ([]*str.Movie, *str.Response, error) {
 	var url string
 	url = fmt.Sprintf("movies/%s/related", id)
@@ -596,7 +596,7 @@ func (m *MoviesService) GetRelatedMovies(ctx context.Context, id string, opts *u
 
 // GetMovieStats Returns lots of movie stats.
 //
-// API docs: https://docs.trakt.tv/reference/getmoviesstats
+// API docs: https://developer.trakt.tv/?section=reference&operation=getMoviesStats
 func (m *MoviesService) GetMovieStats(ctx context.Context, id string) (*str.MovieStats, *str.Response, error) {
 	url := fmt.Sprintf("movies/%s/stats", id)
 	m.client.debug("fetch stats url:" + url)
@@ -621,7 +621,7 @@ func (m *MoviesService) GetMovieStats(ctx context.Context, id string) (*str.Movi
 
 // GetMovieStudios Returns all studios for movie.
 //
-// API docs: https://docs.trakt.tv/reference/getmoviesstudios
+// API docs: https://developer.trakt.tv/?section=reference&operation=getMoviesStudios
 func (m *MoviesService) GetMovieStudios(ctx context.Context, id string) ([]*str.Studio, *str.Response, error) {
 	var url = fmt.Sprintf("movies/%s/studios", id)
 	m.client.debug("fetch studios url:" + url)
@@ -647,7 +647,7 @@ func (m *MoviesService) GetMovieStudios(ctx context.Context, id string) ([]*str.
 
 // GetMovieWatching Returns all users watching this movie right now.
 //
-// API docs: https://docs.trakt.tv/reference/getmovieswatching
+// API docs: https://developer.trakt.tv/?section=reference&operation=getMoviesWatching
 func (m *MoviesService) GetMovieWatching(ctx context.Context, id string, opts *uri.ListOptions) ([]*str.UserProfile, *str.Response, error) {
 	var url = fmt.Sprintf("movies/%s/watching", id)
 	url, err := uri.AddQuery(url, opts)
@@ -679,7 +679,7 @@ func (m *MoviesService) GetMovieWatching(ctx context.Context, id string, opts *u
 
 // GetMovieVideos Returns all videos including trailers, teasers, clips, and featurettes.
 //
-// API docs: https://docs.trakt.tv/reference/getmoviesvideos
+// API docs: https://developer.trakt.tv/?section=reference&operation=getMoviesVideos
 func (m *MoviesService) GetMovieVideos(ctx context.Context, id string, opts *uri.ListOptions) ([]*str.Video, *str.Response, error) {
 	var url = fmt.Sprintf("movies/%s/videos", id)
 	url, err := uri.AddQuery(url, opts)
@@ -711,8 +711,6 @@ func (m *MoviesService) GetMovieVideos(ctx context.Context, id string, opts *uri
 
 // RefreshMovieMetadata Queue this movie for a full metadata and image refresh.
 //
-// API docs: https://docs.trakt.tv/reference/postmoviesrefresh
-//
 // Deprecated: Trakt dropped this endpoint from its API contract on 2026-10-13; the live API no longer serves it (checked 2026-11-20).
 // Its code is removed: the method sends no request and returns an *EndpointRemovedError.
 func (*MoviesService) RefreshMovieMetadata(_ context.Context, _ string) (*str.Response, error) {
@@ -720,8 +718,6 @@ func (*MoviesService) RefreshMovieMetadata(_ context.Context, _ string) (*str.Re
 }
 
 // GetHotMovies Returns hot movies, based on current list activity.
-//
-// API docs: https://docs.trakt.tv/reference/getmovieshot
 //
 // Deprecated: Trakt removed this endpoint from its API contract on 2026-11-17; the live API no longer serves it.
 // Its code is removed: the method sends no request and returns an *EndpointRemovedError.
@@ -731,8 +727,6 @@ func (*MoviesService) GetHotMovies(_ context.Context, _ *uri.ListOptions) ([]*st
 
 // GetStreamingMovies Returns the most streamed movies in the specified time period.
 //
-// API docs: https://docs.trakt.tv/reference/getmoviesstreaming
-//
 // Deprecated: Trakt removed this endpoint from its API contract on 2026-11-17; the live API no longer serves it.
 // Its code is removed: the method sends no request and returns an *EndpointRemovedError.
 func (*MoviesService) GetStreamingMovies(_ context.Context, _ string, _ *uri.ListOptions) ([]*str.MoviesItem, *str.Response, error) {
@@ -741,7 +735,7 @@ func (*MoviesService) GetStreamingMovies(_ context.Context, _ string, _ *uri.Lis
 
 // ReportMovie Report a movie for moderator review.
 //
-// API docs: https://docs.trakt.tv/reference/postmoviesreport
+// API docs: https://developer.trakt.tv/?section=reference&operation=postMoviesReport
 func (m *MoviesService) ReportMovie(ctx context.Context, id string, report *str.MovieReport) (*str.Response, error) {
 	var url = fmt.Sprintf("movies/%s/report", id)
 	req, err := m.client.NewRequest(http.MethodPost, url, report)
@@ -763,7 +757,7 @@ func (m *MoviesService) ReportMovie(ctx context.Context, id string, report *str.
 
 // RefreshMovieJustwatch Queue a refresh of the movie's JustWatch links (VIP only).
 //
-// API docs: https://docs.trakt.tv/reference/postmoviesjustwatchrefresh
+// API docs: https://developer.trakt.tv/?section=reference&operation=postMoviesJustwatchRefresh
 func (m *MoviesService) RefreshMovieJustwatch(ctx context.Context, id string) (*str.Response, error) {
 	var url = fmt.Sprintf("movies/%s/refresh/justwatch", id)
 	req, err := m.client.NewRequest(http.MethodPost, url, nil)
@@ -776,7 +770,7 @@ func (m *MoviesService) RefreshMovieJustwatch(ctx context.Context, id string) (*
 
 // GetMovieSentiments Returns sentiment counts for comments and reactions attached to a movie.
 //
-// API docs: https://docs.trakt.tv/reference/getmoviessentiments
+// API docs: https://developer.trakt.tv/?section=reference&operation=getMoviesSentiments
 func (m *MoviesService) GetMovieSentiments(ctx context.Context, id string) (*str.Sentiments, *str.Response, error) {
 	var url = fmt.Sprintf("movies/%s/sentiments", id)
 	req, err := m.client.NewRequest(http.MethodGet, url, nil)
@@ -795,7 +789,7 @@ func (m *MoviesService) GetMovieSentiments(ctx context.Context, id string) (*str
 
 // GetMovieWatchNow Returns streaming and watch now sources for a movie in the requested country.
 //
-// API docs: https://docs.trakt.tv/reference/getmovieswatchnow
+// API docs: https://developer.trakt.tv/?section=reference&operation=getMoviesWatchnow
 func (m *MoviesService) GetMovieWatchNow(ctx context.Context, id string, country string, opts *uri.ListOptions) (map[string]*str.WatchNowSources, *str.Response, error) {
 	var url = fmt.Sprintf("movies/%s/watchnow/%s", id, country)
 	url, err := uri.AddQuery(url, opts)
@@ -818,7 +812,7 @@ func (m *MoviesService) GetMovieWatchNow(ctx context.Context, id string, country
 
 // GetMovieJustwatchLinks Returns JustWatch links for a movie in the requested country.
 //
-// API docs: https://docs.trakt.tv/reference/getmoviesjustwatchlink
+// API docs: https://developer.trakt.tv/?section=reference&operation=getMoviesJustwatchLink
 func (m *MoviesService) GetMovieJustwatchLinks(ctx context.Context, id string, country string) (map[string]string, *str.Response, error) {
 	var url = fmt.Sprintf("movies/%s/watchnow/justwatch_links/%s", id, country)
 	req, err := m.client.NewRequest(http.MethodGet, url, nil)

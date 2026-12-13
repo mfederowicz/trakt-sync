@@ -15,7 +15,7 @@ type YounifyService Service
 
 // GetConnections Lists every connectable streaming service with the user's connection status.
 //
-// API docs: https://docs.trakt.tv/reference/getyounifyconnections
+// API docs: https://developer.trakt.tv/?section=reference&operation=getYounifyConnections
 func (y *YounifyService) GetConnections(ctx context.Context) ([]*str.YounifyConnection, *str.Response, error) {
 	req, err := y.client.NewRequest(http.MethodGet, "younify/connections", nil)
 	if err != nil {
@@ -33,7 +33,7 @@ func (y *YounifyService) GetConnections(ctx context.Context) ([]*str.YounifyConn
 
 // Connect Creates a signed web auth URL to connect a streaming service.
 //
-// API docs: https://docs.trakt.tv/reference/postyounifyconnect
+// API docs: https://developer.trakt.tv/?section=reference&operation=postYounifyConnect
 func (y *YounifyService) Connect(ctx context.Context, connect *str.YounifyConnect) (*str.YounifyConnectResult, *str.Response, error) {
 	req, err := y.client.NewRequest(http.MethodPost, "younify/connect", connect)
 	if err != nil {
@@ -52,8 +52,8 @@ func (y *YounifyService) Connect(ctx context.Context, connect *str.YounifyConnec
 // RefreshService Queues a re-sync of a connected streaming service; allData forces a full re-sync.
 // A nil refresh sends no body; SkipSync only marks the service as synced now.
 //
-// API docs: https://docs.trakt.tv/reference/postyounifyrefresh
-// API docs: https://docs.trakt.tv/reference/postyounifyrefreshall
+// API docs: https://developer.trakt.tv/?section=reference&operation=postYounifyRefresh
+// API docs: https://developer.trakt.tv/?section=reference&operation=postYounifyRefreshAll
 func (y *YounifyService) RefreshService(ctx context.Context, serviceID string, allData bool, refresh *str.YounifyRefresh) (*str.Response, error) {
 	var url = fmt.Sprintf("younify/users/refresh/%s", serviceID)
 	if allData {
@@ -74,7 +74,7 @@ func (y *YounifyService) RefreshService(ctx context.Context, serviceID string, a
 
 // RefreshServiceByBody Queues a re-sync of the connected streaming service named in the body.
 //
-// API docs: https://docs.trakt.tv/reference/postyounifyrefreshservice
+// API docs: https://developer.trakt.tv/?section=reference&operation=postYounifyRefreshService
 func (y *YounifyService) RefreshServiceByBody(ctx context.Context, refresh *str.YounifyRefreshService) (*str.Response, error) {
 	req, err := y.client.NewRequest(http.MethodPost, "younify/users/refresh", refresh)
 	if err != nil {
@@ -86,7 +86,7 @@ func (y *YounifyService) RefreshServiceByBody(ctx context.Context, refresh *str.
 
 // DisconnectService Unlinks a streaming service from the user.
 //
-// API docs: https://docs.trakt.tv/reference/deleteyounifydisconnect
+// API docs: https://developer.trakt.tv/?section=reference&operation=deleteYounifyDisconnect
 func (y *YounifyService) DisconnectService(ctx context.Context, serviceID string) (*str.Response, error) {
 	var url = fmt.Sprintf("younify/users/services/%s", serviceID)
 	req, err := y.client.NewRequest(http.MethodDelete, url, nil)

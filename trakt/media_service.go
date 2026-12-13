@@ -14,7 +14,7 @@ type MediaService Service
 
 // GetTrendingMedia Returns trending movies and shows, ordered by current watcher activity.
 //
-// API docs: https://docs.trakt.tv/reference/getmediatrending
+// API docs: https://developer.trakt.tv/?section=reference&operation=getMediaTrending
 func (m *MediaService) GetTrendingMedia(ctx context.Context, opts *uri.ListOptions) ([]*str.MediaItem, *str.Response, error) {
 	list := []*str.MediaItem{}
 	resp, err := m.fetchList(ctx, "media/trending", opts, &list)
@@ -27,7 +27,7 @@ func (m *MediaService) GetTrendingMedia(ctx context.Context, opts *uri.ListOptio
 
 // GetPopularMedia Returns popular movies and shows.
 //
-// API docs: https://docs.trakt.tv/reference/getmediapopular
+// API docs: https://developer.trakt.tv/?section=reference&operation=getMediaPopular
 func (m *MediaService) GetPopularMedia(ctx context.Context, opts *uri.ListOptions) ([]*str.Media, *str.Response, error) {
 	list := []*str.Media{}
 	resp, err := m.fetchList(ctx, "media/popular", opts, &list)
@@ -40,7 +40,7 @@ func (m *MediaService) GetPopularMedia(ctx context.Context, opts *uri.ListOption
 
 // GetAnticipatedMedia Returns anticipated movies and shows, based on list activity.
 //
-// API docs: https://docs.trakt.tv/reference/getmediaanticipated
+// API docs: https://developer.trakt.tv/?section=reference&operation=getMediaAnticipated
 func (m *MediaService) GetAnticipatedMedia(ctx context.Context, opts *uri.ListOptions) ([]*str.MediaItem, *str.Response, error) {
 	list := []*str.MediaItem{}
 	resp, err := m.fetchList(ctx, "media/anticipated", opts, &list)
@@ -53,7 +53,7 @@ func (m *MediaService) GetAnticipatedMedia(ctx context.Context, opts *uri.ListOp
 
 // GetAnticipatedRecommendations Returns unreleased movies and shows ranked for the taste of the user, at most 100 in total.
 //
-// API docs: https://docs.trakt.tv/reference/getmediaanticipatedrecommendations
+// API docs: https://developer.trakt.tv/?section=reference&operation=getMediaAnticipatedRecommendations
 func (m *MediaService) GetAnticipatedRecommendations(ctx context.Context, opts *uri.ListOptions) ([]*str.AnticipatedRecommendation, *str.Response, error) {
 	var url = "media/recommendations/anticipated"
 	url, err := uri.AddQuery(url, opts)

@@ -17,7 +17,7 @@ type EpisodesService Service
 
 // ReportEpisode Report an episode, by its Trakt ID, for moderator review.
 //
-// API docs: https://docs.trakt.tv/reference/postepisodesreport
+// API docs: https://developer.trakt.tv/?section=reference&operation=postEpisodesReport
 func (m *EpisodesService) ReportEpisode(ctx context.Context, id string, report *str.EpisodeReport) (*str.Response, error) {
 	var url = fmt.Sprintf("episodes/%s/report", id)
 	req, err := m.client.NewRequest(http.MethodPost, url, report)
@@ -39,7 +39,7 @@ func (m *EpisodesService) ReportEpisode(ctx context.Context, id string, report *
 
 // GetEpisodeWatchNow Returns streaming and watch now sources for an episode, by its Trakt ID, in the requested country.
 //
-// API docs: https://docs.trakt.tv/reference/getepisodeswatchnow
+// API docs: https://developer.trakt.tv/?section=reference&operation=getEpisodesWatchnow
 func (m *EpisodesService) GetEpisodeWatchNow(ctx context.Context, id string, country string, opts *uri.ListOptions) (map[string]*str.WatchNowSources, *str.Response, error) {
 	var url = fmt.Sprintf("episodes/%s/watchnow/%s", id, country)
 	url, err := uri.AddQuery(url, opts)

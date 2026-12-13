@@ -17,7 +17,7 @@ type CommentsService Service
 
 // AddComment Add a new comment to a movie, show, season, episode, or list.
 //
-// API docs: https://docs.trakt.tv/reference/postcommentspost
+// API docs: https://developer.trakt.tv/?section=reference&operation=postCommentsPost
 func (c *CommentsService) AddComment(ctx context.Context, comment *str.Comment) (*str.Comment, *str.Response, error) {
 	var url = "comments"
 	c.client.debug("create new comment")
@@ -44,7 +44,7 @@ func (c *CommentsService) AddComment(ctx context.Context, comment *str.Comment) 
 }
 
 // UpdateComment to update a single comment.
-// API docs: https://docs.trakt.tv/reference/putcommentsedit
+// API docs: https://developer.trakt.tv/?section=reference&operation=putCommentsEdit
 func (c *CommentsService) UpdateComment(ctx context.Context, id int, comment *str.Comment) (*str.Comment, *str.Response, error) {
 	var url = fmt.Sprintf("comments/%d", id)
 	c.client.debug("update comment")
@@ -89,7 +89,7 @@ func (c *CommentsService) GetComment(ctx context.Context, id int) (*str.Comment,
 }
 
 // GetCommentItem Returns comment media item object.
-// API docs: https://docs.trakt.tv/reference/getcommentsitem
+// API docs: https://developer.trakt.tv/?section=reference&operation=getCommentsItem
 func (c *CommentsService) GetCommentItem(ctx context.Context, id int, opts *uri.ListOptions) (*str.CommentMediaItem, *str.Response, error) {
 	var url = fmt.Sprintf("comments/%d/item", id)
 	url, err := uri.AddQuery(url, opts)
@@ -118,7 +118,7 @@ func (c *CommentsService) GetCommentItem(ctx context.Context, id int, opts *uri.
 }
 
 // DeleteComment to delete a single comment.
-// API docs: https://docs.trakt.tv/reference/deletecommentsdelete
+// API docs: https://developer.trakt.tv/?section=reference&operation=deleteCommentsDelete
 func (c *CommentsService) DeleteComment(ctx context.Context, id int) (*str.Response, error) {
 	var url = fmt.Sprintf("comments/%d", id)
 	c.client.debug("delete comment")
@@ -140,7 +140,7 @@ func (c *CommentsService) DeleteComment(ctx context.Context, id int) (*str.Respo
 }
 
 // GetRepliesForComment Returns all replies for a comment.
-// API docs: https://docs.trakt.tv/reference/getcommentsreplies
+// API docs: https://developer.trakt.tv/?section=reference&operation=getCommentsReplies
 func (c *CommentsService) GetRepliesForComment(ctx context.Context, opts *uri.ListOptions, id int) ([]*str.Comment, *str.Response, error) {
 	var url = fmt.Sprintf("comments/%d/replies", id)
 	url, err := uri.AddQuery(url, opts)
@@ -165,7 +165,7 @@ func (c *CommentsService) GetRepliesForComment(ctx context.Context, opts *uri.Li
 }
 
 // GetCommentUserLikes Returns all users who liked a comment.
-// API docs: https://docs.trakt.tv/reference/getcommentslikes
+// API docs: https://developer.trakt.tv/?section=reference&operation=getCommentsLikes
 func (c *CommentsService) GetCommentUserLikes(ctx context.Context, id int, opts *uri.ListOptions) ([]*str.CommentUserLike, *str.Response, error) {
 	var url = fmt.Sprintf("comments/%d/likes", id)
 	url, err := uri.AddQuery(url, opts)
@@ -191,7 +191,7 @@ func (c *CommentsService) GetCommentUserLikes(ctx context.Context, id int, opts 
 
 // LikeComment Votes help determine popular comments. Only one like is allowed per comment per user.
 //
-// API docs: https://docs.trakt.tv/reference/postcommentslike
+// API docs: https://developer.trakt.tv/?section=reference&operation=postCommentsLike
 func (c *CommentsService) LikeComment(ctx context.Context, id int) (*str.Response, error) {
 	var url = fmt.Sprintf("comments/%d/like", id)
 	c.client.debug("send like for single comment:" + url)
@@ -210,7 +210,7 @@ func (c *CommentsService) LikeComment(ctx context.Context, id int) (*str.Respons
 
 // RemoveLikeComment Remove a like on a comment.
 //
-// API docs: https://docs.trakt.tv/reference/deletecommentsunlike
+// API docs: https://developer.trakt.tv/?section=reference&operation=deleteCommentsUnlike
 func (c *CommentsService) RemoveLikeComment(ctx context.Context, id int) (*str.Response, error) {
 	var url = fmt.Sprintf("comments/%d/like", id)
 	c.client.debug("remove like for single comment:" + url)
@@ -228,7 +228,7 @@ func (c *CommentsService) RemoveLikeComment(ctx context.Context, id int) (*str.R
 }
 
 // ReplyAComment Add a new reply to an existing comment.
-// API docs: https://docs.trakt.tv/reference/postcommentsreply
+// API docs: https://developer.trakt.tv/?section=reference&operation=postCommentsReply
 func (c *CommentsService) ReplyAComment(ctx context.Context, id int, reply *str.Comment) (*str.Comment, *str.Response, error) {
 	var url = fmt.Sprintf("comments/%d/replies", id)
 	c.client.debug("reply comment")
@@ -252,7 +252,7 @@ func (c *CommentsService) ReplyAComment(ctx context.Context, id int, reply *str.
 }
 
 // GetTrendingComments Returns all comments with the most likes and replies over the last 7 days.
-// API docs: https://docs.trakt.tv/reference/getcommentstrending
+// API docs: https://developer.trakt.tv/?section=reference&operation=getCommentsTrending
 func (c *CommentsService) GetTrendingComments(ctx context.Context, contentType string, strType string, opts *uri.ListOptions) ([]*str.CommentItem, *str.Response, error) {
 	var url = fmt.Sprintf("comments/trending/%s/%s", contentType, strType)
 	url, err := uri.AddQuery(url, opts)
@@ -277,7 +277,7 @@ func (c *CommentsService) GetTrendingComments(ctx context.Context, contentType s
 }
 
 // GetRecentComments Returns the most recently written comments across all of Trakt.
-// API docs: https://docs.trakt.tv/reference/getcommentsrecent
+// API docs: https://developer.trakt.tv/?section=reference&operation=getCommentsRecent
 func (c *CommentsService) GetRecentComments(ctx context.Context, contentType string, strType string, opts *uri.ListOptions) ([]*str.CommentItem, *str.Response, error) {
 	var url = fmt.Sprintf("comments/recent/%s/%s", contentType, strType)
 	url, err := uri.AddQuery(url, opts)
@@ -302,7 +302,7 @@ func (c *CommentsService) GetRecentComments(ctx context.Context, contentType str
 }
 
 // GetUpdatedComments Returns the most recently updated comments across all of Trakt.
-// API docs: https://docs.trakt.tv/reference/getcommentsupdates
+// API docs: https://developer.trakt.tv/?section=reference&operation=getCommentsUpdates
 func (c *CommentsService) GetUpdatedComments(ctx context.Context, contentType string, strType string, opts *uri.ListOptions) ([]*str.CommentItem, *str.Response, error) {
 	var url = fmt.Sprintf("comments/updates/%s/%s", contentType, strType)
 	url, err := uri.AddQuery(url, opts)
@@ -328,7 +328,7 @@ func (c *CommentsService) GetUpdatedComments(ctx context.Context, contentType st
 
 // GetCommentReactions Returns users and reaction details for every reaction on a comment.
 //
-// API docs: https://docs.trakt.tv/reference/getcommentsreactionsall
+// API docs: https://developer.trakt.tv/?section=reference&operation=getCommentsReactionsAll
 func (c *CommentsService) GetCommentReactions(ctx context.Context, id int, opts *uri.ListOptions) ([]*str.CommentReaction, *str.Response, error) {
 	var url = fmt.Sprintf("comments/%d/reactions", id)
 	url, err := uri.AddQuery(url, opts)
@@ -352,7 +352,7 @@ func (c *CommentsService) GetCommentReactions(ctx context.Context, id int, opts 
 
 // GetCommentReactionsSummary Returns reaction totals for a comment, grouped by reaction type.
 //
-// API docs: https://docs.trakt.tv/reference/getcommentsreactionssummary
+// API docs: https://developer.trakt.tv/?section=reference&operation=getCommentsReactionsSummary
 func (c *CommentsService) GetCommentReactionsSummary(ctx context.Context, id int) (*str.ReactionSummary, *str.Response, error) {
 	var url = fmt.Sprintf("comments/%d/reactions/summary", id)
 	req, err := c.client.NewRequest(http.MethodGet, url, nil)
@@ -371,7 +371,7 @@ func (c *CommentsService) GetCommentReactionsSummary(ctx context.Context, id int
 
 // AddCommentReaction Add a reaction to a comment.
 //
-// API docs: https://docs.trakt.tv/reference/postcommentsreactionsadd
+// API docs: https://developer.trakt.tv/?section=reference&operation=postCommentsReactionsAdd
 func (c *CommentsService) AddCommentReaction(ctx context.Context, id int, reactionType string) (*str.Response, error) {
 	var url = fmt.Sprintf("comments/%d/reactions/%s", id, reactionType)
 	req, err := c.client.NewRequest(http.MethodPost, url, nil)
@@ -384,7 +384,7 @@ func (c *CommentsService) AddCommentReaction(ctx context.Context, id int, reacti
 
 // RemoveCommentReaction Remove a reaction from a comment.
 //
-// API docs: https://docs.trakt.tv/reference/deletecommentsreactionsremove
+// API docs: https://developer.trakt.tv/?section=reference&operation=deleteCommentsReactionsRemove
 func (c *CommentsService) RemoveCommentReaction(ctx context.Context, id int, reactionType string) (*str.Response, error) {
 	var url = fmt.Sprintf("comments/%d/reactions/%s", id, reactionType)
 	req, err := c.client.NewRequest(http.MethodDelete, url, nil)
@@ -397,7 +397,7 @@ func (c *CommentsService) RemoveCommentReaction(ctx context.Context, id int, rea
 
 // ReportComment Report a comment for moderator review.
 //
-// API docs: https://docs.trakt.tv/reference/postcommentsreport
+// API docs: https://developer.trakt.tv/?section=reference&operation=postCommentsReport
 func (c *CommentsService) ReportComment(ctx context.Context, id int, report *str.CommentReport) (*str.Response, error) {
 	var url = fmt.Sprintf("comments/%d/report", id)
 	req, err := c.client.NewRequest(http.MethodPost, url, report)
