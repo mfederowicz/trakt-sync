@@ -17,7 +17,7 @@ type ListsService Service
 
 // GetTrendingLists Returns all lists with the most likes and comments over the last 7 days.
 //
-// API docs: https://docs.trakt.tv/reference/getliststrending
+// API docs: https://developer.trakt.tv/?section=reference&operation=getListsTrending
 func (l *ListsService) GetTrendingLists(ctx context.Context, opts *uri.ListOptions) ([]*str.List, *str.Response, error) {
 	var url string
 
@@ -45,7 +45,7 @@ func (l *ListsService) GetTrendingLists(ctx context.Context, opts *uri.ListOptio
 
 // GetPopularLists Returns the most popular lists. Popularity is calculated using total number of likes and comments..
 //
-// API docs: https://docs.trakt.tv/reference/getlistspopular
+// API docs: https://developer.trakt.tv/?section=reference&operation=getListsPopular
 func (l *ListsService) GetPopularLists(ctx context.Context, opts *uri.ListOptions) ([]*str.List, *str.Response, error) {
 	var url string
 
@@ -73,7 +73,7 @@ func (l *ListsService) GetPopularLists(ctx context.Context, opts *uri.ListOption
 
 // GetList Returns a single list. Use the /lists/:id/items method to get the actual items this list contains.
 //
-// API docs: https://docs.trakt.tv/reference/getlistssummary
+// API docs: https://developer.trakt.tv/?section=reference&operation=getListsSummary
 func (l *ListsService) GetList(ctx context.Context, id string, opts *uri.ListOptions) (*str.PersonalList, *str.Response, error) {
 	var url = fmt.Sprintf("lists/%s", id)
 	l.client.debug("fetch single list:" + url)
@@ -102,7 +102,7 @@ func (l *ListsService) GetList(ctx context.Context, id string, opts *uri.ListOpt
 
 // GetAllUsersWhoLikedList Returns all users who liked a list.
 //
-// API docs: https://docs.trakt.tv/reference/getlistslikes
+// API docs: https://developer.trakt.tv/?section=reference&operation=getListsLikes
 func (l *ListsService) GetAllUsersWhoLikedList(ctx context.Context, opts *uri.ListOptions, id string) ([]*str.UserLike, *str.Response, error) {
 	var url = fmt.Sprintf("lists/%s/likes", id)
 	url, err := uri.AddQuery(url, opts)
@@ -128,7 +128,7 @@ func (l *ListsService) GetAllUsersWhoLikedList(ctx context.Context, opts *uri.Li
 
 // LikeList Votes help determine popular lists. Only one like is allowed per list per user.
 //
-// API docs: https://docs.trakt.tv/reference/postlistslike
+// API docs: https://developer.trakt.tv/?section=reference&operation=postListsLike
 func (l *ListsService) LikeList(ctx context.Context, id string) (*str.Response, error) {
 	var url = fmt.Sprintf("lists/%s/like", id)
 	l.client.debug("send like for single list:" + url)
@@ -147,7 +147,7 @@ func (l *ListsService) LikeList(ctx context.Context, id string) (*str.Response, 
 
 // RemoveLikeList Remove a like on a list.
 //
-// API docs: https://docs.trakt.tv/reference/deletelistsunlike
+// API docs: https://developer.trakt.tv/?section=reference&operation=deleteListsUnlike
 func (l *ListsService) RemoveLikeList(ctx context.Context, id string) (*str.Response, error) {
 	var url = fmt.Sprintf("lists/%s/like", id)
 	l.client.debug("remove like for single list:" + url)
@@ -166,7 +166,7 @@ func (l *ListsService) RemoveLikeList(ctx context.Context, id string) (*str.Resp
 
 // GetListItems Returns items from single list. An empty t returns items of all types.
 //
-// API docs: https://trakt.docs.apiary.io/#reference/lists/list-items/get-items-on-a-list
+// API docs: https://developer.trakt.tv/?section=reference&operation=getListsItemsAll
 func (l *ListsService) GetListItems(ctx context.Context, id string, t string, opts *uri.ListOptions) ([]*str.UserListItem, *str.Response, error) {
 	var url string
 
@@ -199,7 +199,7 @@ func (l *ListsService) GetListItems(ctx context.Context, id string, t string, op
 
 // GetListComments Returns comments from single list. An empty sort uses the API default.
 //
-// API docs: https://docs.trakt.tv/reference/getlistscomments
+// API docs: https://developer.trakt.tv/?section=reference&operation=getListsComments
 func (l *ListsService) GetListComments(ctx context.Context, id string, sort string, opts *uri.ListOptions) ([]*str.ListComment, *str.Response, error) {
 	var url string
 
@@ -233,21 +233,21 @@ func (l *ListsService) GetListComments(ctx context.Context, id string, sort stri
 
 // GetTrendingListsByType Returns trending lists of the given type, ordered by current activity.
 //
-// API docs: https://docs.trakt.tv/reference/getliststrendingbytype
+// API docs: https://developer.trakt.tv/?section=reference&operation=getListsTrendingByType
 func (l *ListsService) GetTrendingListsByType(ctx context.Context, listType string, opts *uri.ListOptions) ([]*str.List, *str.Response, error) {
 	return l.fetchLists(ctx, fmt.Sprintf("lists/trending/%s", listType), opts)
 }
 
 // GetPopularListsByType Returns popular lists of the given type, ordered by long-term activity.
 //
-// API docs: https://docs.trakt.tv/reference/getlistspopularbytype
+// API docs: https://developer.trakt.tv/?section=reference&operation=getListsPopularByType
 func (l *ListsService) GetPopularListsByType(ctx context.Context, listType string, opts *uri.ListOptions) ([]*str.List, *str.Response, error) {
 	return l.fetchLists(ctx, fmt.Sprintf("lists/popular/%s", listType), opts)
 }
 
 // ReportList Report a list for moderator review.
 //
-// API docs: https://docs.trakt.tv/reference/postlistsreport
+// API docs: https://developer.trakt.tv/?section=reference&operation=postListsReport
 func (l *ListsService) ReportList(ctx context.Context, id string, report *str.ListReport) (*str.Response, error) {
 	var url = fmt.Sprintf("lists/%s/report", id)
 	req, err := l.client.NewRequest(http.MethodPost, url, report)

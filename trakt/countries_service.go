@@ -14,7 +14,7 @@ type CountriesService Service
 
 // GetCountries Get a list of all countries, including names and codes.
 //
-// API docs: https://docs.trakt.tv/reference/getcountrieslist
+// API docs: https://developer.trakt.tv/?section=reference&operation=getCountriesList
 func (c *CountriesService) GetCountries(ctx context.Context, strType string) ([]*str.Country, *str.Response, error) {
 	var url = fmt.Sprintf("countries/%s", strType)
 	c.client.debug("fetch countries url:" + url)

@@ -14,7 +14,7 @@ type CertificationsService Service
 
 // GetCertifications Get a list of all certifications, including names, slugs, and descriptions.
 //
-// API docs: https://docs.trakt.tv/reference/getcertificationslist
+// API docs: https://developer.trakt.tv/?section=reference&operation=getCertificationsList
 func (c *CertificationsService) GetCertifications(ctx context.Context, strType string) (*str.Certifications, *str.Response, error) {
 	var url = fmt.Sprintf("certifications/%s", strType)
 	c.client.debug("fetch certifications url:" + url)

@@ -43,6 +43,7 @@ schedule.
 
 - `users -a saved_filters` is locked: Trakt removed the saved filters route from its API on 2026-12-11 ([trakt/trakt-api#1111](https://github.com/trakt/trakt-api/issues/1111)), and the live API already answered `410 saved_filters_retired` for every section since 2026-12-07. The action sends no request and stops with `users -a saved_filters is locked since 2026-12-11: Trakt retired saved filters, the live API answers 410 saved_filters_retired; no request was sent`; the action name stays. Before, it sent the request and stopped with a bare `410`.
 - Library: `UsersService.GetSavedFilters` is marked deprecated and returns a `*trakt.EndpointRemovedError` without sending a request. It will be removed in a later release.
+- Library: the `API docs:` links on `trakt` service methods point to the API reference at developer.trakt.tv (`?section=reference&operation=<operationId>`); the old docs.trakt.tv host is gone. Methods of routes Trakt removed lose their link.
 
 ### Fixed
 

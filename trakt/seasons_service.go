@@ -16,7 +16,7 @@ type SeasonsService Service
 
 // ReportSeason Report a season, by its Trakt ID, for moderator review.
 //
-// API docs: https://docs.trakt.tv/reference/postseasonsreport
+// API docs: https://developer.trakt.tv/?section=reference&operation=postSeasonsReport
 func (s *SeasonsService) ReportSeason(ctx context.Context, id string, report *str.SeasonReport) (*str.Response, error) {
 	var url = fmt.Sprintf("seasons/%s/report", id)
 	req, err := s.client.NewRequest(http.MethodPost, url, report)

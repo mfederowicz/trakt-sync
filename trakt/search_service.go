@@ -17,7 +17,7 @@ type SearchService Service
 // (i.e. title, overview, etc). Results are ordered by the most relevant score.
 // Specify the type of results by sending a single value or a comma delimited string for multiple types.
 //
-// API docs: https://docs.trakt.tv/reference/getsearchquery
+// API docs: https://developer.trakt.tv/?section=reference&operation=getSearchQuery
 func (s *SearchService) GetTextQueryResults(ctx context.Context, searchType string, opts *uri.ListOptions) ([]*str.SearchListItem, *str.Response, error) {
 	var url = fmt.Sprintf("search/%s", searchType)
 	url, err := uri.AddQuery(url, opts)
@@ -47,7 +47,7 @@ func (s *SearchService) GetTextQueryResults(ctx context.Context, searchType stri
 // if the id_type is not globally unique. Specify the type of results by
 // sending a single value or a comma delimited string for multiple types.
 //
-// API docs: https://docs.trakt.tv/reference/getsearchlookup
+// API docs: https://developer.trakt.tv/?section=reference&operation=getSearchLookup
 func (s *SearchService) GetIDLookupResults(ctx context.Context, formatType string, id string, opts *uri.ListOptions) ([]*str.SearchListItem, *str.Response, error) {
 	var url = fmt.Sprintf("search/%s/%s", formatType, id)
 	url, err := uri.AddQuery(url, opts)
@@ -74,7 +74,7 @@ func (s *SearchService) GetIDLookupResults(ctx context.Context, formatType strin
 
 // GetExactTextQueryResults Search for exact movie or show matches for the query.
 //
-// API docs: https://docs.trakt.tv/reference/getsearchexact
+// API docs: https://developer.trakt.tv/?section=reference&operation=getSearchExact
 func (s *SearchService) GetExactTextQueryResults(ctx context.Context, searchType string, opts *uri.ListOptions) ([]*str.SearchListItem, *str.Response, error) {
 	var url = fmt.Sprintf("search/%s/exact", searchType)
 	url, err := uri.AddQuery(url, opts)
@@ -98,7 +98,7 @@ func (s *SearchService) GetExactTextQueryResults(ctx context.Context, searchType
 
 // GetTrendingSearches Get globally trending recent searches by type.
 //
-// API docs: https://docs.trakt.tv/reference/getsearchtrending
+// API docs: https://developer.trakt.tv/?section=reference&operation=getSearchTrending
 func (s *SearchService) GetTrendingSearches(ctx context.Context, searchType string, opts *uri.ListOptions) ([]*str.SearchTrendingItem, *str.Response, error) {
 	var url = fmt.Sprintf("search/recent_by_id/global/%s", searchType)
 	url, err := uri.AddQuery(url, opts)
@@ -122,7 +122,7 @@ func (s *SearchService) GetTrendingSearches(ctx context.Context, searchType stri
 
 // AddRecentSearch Add a recent search to the global search trends.
 //
-// API docs: https://docs.trakt.tv/reference/postsearchrecentadd
+// API docs: https://developer.trakt.tv/?section=reference&operation=postSearchRecentAdd
 func (s *SearchService) AddRecentSearch(ctx context.Context, search *str.RecentSearch) (*str.Response, error) {
 	var url = "search/recent"
 	req, err := s.client.NewRequest(http.MethodPost, url, search)
@@ -139,8 +139,6 @@ func (s *SearchService) AddRecentSearch(ctx context.Context, search *str.RecentS
 }
 
 // RemoveRecentSearch Remove a recent search from the global search trends.
-//
-// API docs: https://docs.trakt.tv/reference/postsearchrecentremove
 //
 // Deprecated: Trakt dropped this endpoint from its API contract on 2026-10-13; the live API no longer serves it (checked 2026-11-20).
 // Its code is removed: the method sends no request and returns an *EndpointRemovedError.

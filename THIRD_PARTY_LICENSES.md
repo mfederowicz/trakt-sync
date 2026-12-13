@@ -2,7 +2,7 @@
 This file lists all of the licenses for third-party libraries that are used to make trakt-sync.
 
 ## trakt.tv - API documentation
-API reference: https://docs.trakt.tv
+API reference: https://developer.trakt.tv/?section=reference
 
 Developer portal (guides, OpenAPI spec): https://developer.trakt.tv
 

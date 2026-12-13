@@ -18,7 +18,7 @@ type SyncService Service
 
 // GetCollection Get all collected items in a user's collection. An empty types returns all types.
 //
-// API docs: https://docs.trakt.tv/reference/getsynccollectionall
+// API docs: https://developer.trakt.tv/?section=reference&operation=getSyncCollectionAll
 func (s *SyncService) GetCollection(ctx context.Context, types string, opts *uri.ListOptions) ([]*str.ExportlistItem, *str.Response, error) {
 	var url string
 
@@ -53,7 +53,7 @@ func (s *SyncService) GetCollection(ctx context.Context, types string, opts *uri
 // GetWatchedHistory Returns movies and episodes that a user has watched, sorted by most recent.
 // An empty types returns all types; an id of 0 returns all entries instead of one history item.
 //
-// API docs: https://docs.trakt.tv/reference/getsynchistoryget
+// API docs: https://developer.trakt.tv/?section=reference&operation=getSyncHistoryGet
 func (s *SyncService) GetWatchedHistory(ctx context.Context, id int, types string, opts *uri.ListOptions) ([]*str.ExportlistItem, *str.Response, error) {
 	var url string
 
@@ -91,7 +91,7 @@ func (s *SyncService) GetWatchedHistory(ctx context.Context, id int, types strin
 // GetWatchlist Returns all items in a user's watchlist filtered by type.
 // The type and sort segments are sent only when types, sortBy and sortHow are all set.
 //
-// API docs: https://docs.trakt.tv/reference/getsyncwatchlistget
+// API docs: https://developer.trakt.tv/?section=reference&operation=getSyncWatchlistGet
 func (s *SyncService) GetWatchlist(ctx context.Context, types string, sortBy string, sortHow string, opts *uri.ListOptions) ([]*str.ExportlistItem, *str.Response, error) {
 	var url string
 
@@ -123,7 +123,7 @@ func (s *SyncService) GetWatchlist(ctx context.Context, types string, sortBy str
 
 // GetLastActivity Returns trakt user activity.
 //
-// API docs: https://docs.trakt.tv/reference/getsynclastactivities
+// API docs: https://developer.trakt.tv/?section=reference&operation=getSyncLastActivities
 func (s *SyncService) GetLastActivity(ctx context.Context) (*str.UserLastActivities, *str.Response, error) {
 	var url string
 	url = "sync/last_activities"
@@ -147,7 +147,7 @@ func (s *SyncService) GetLastActivity(ctx context.Context) (*str.UserLastActivit
 
 // GetPlaybackProgress Returns playback progress; types movies or episodes narrows it, an empty types returns both.
 //
-// API docs: https://docs.trakt.tv/reference/getsyncprogressplayback
+// API docs: https://developer.trakt.tv/?section=reference&operation=getSyncProgressPlayback
 func (s *SyncService) GetPlaybackProgress(ctx context.Context, types string, opts *uri.ListOptions) ([]*str.PlaybackProgress, *str.Response, error) {
 	var url string
 	if types != consts.EmptyString {
@@ -177,7 +177,7 @@ func (s *SyncService) GetPlaybackProgress(ctx context.Context, types string, opt
 
 // RemovePlaybackItem removes playback item with selected id
 //
-// API docs: https://docs.trakt.tv/reference/deletesyncprogressdropmovie
+// API docs: https://developer.trakt.tv/?section=reference&operation=deleteSyncProgressDropMovie
 func (s *SyncService) RemovePlaybackItem(ctx context.Context, id int) (*str.Response, error) {
 	var url = fmt.Sprintf("sync/playback/%d", id)
 	req, err := s.client.NewRequest(http.MethodDelete, url, nil)
@@ -200,7 +200,7 @@ func (s *SyncService) RemovePlaybackItem(ctx context.Context, id int) (*str.Resp
 
 // AddItemsToCollection add items to user's collection
 //
-// API docs: https://docs.trakt.tv/reference/postsynccollectionadd
+// API docs: https://developer.trakt.tv/?section=reference&operation=postSyncCollectionAdd
 func (s *SyncService) AddItemsToCollection(ctx context.Context, items *str.ItemsList) (*str.CollectionAddResult, *str.Response, error) {
 	var url = "sync/collection"
 	s.client.debug("add items")
@@ -265,7 +265,7 @@ func (s *SyncService) GetCollectedSeasons(ctx context.Context, options *uri.List
 
 // RemoveItemsFromCollection remove items from user's collection
 //
-// API docs: https://docs.trakt.tv/reference/postsynccollectionremove
+// API docs: https://developer.trakt.tv/?section=reference&operation=postSyncCollectionRemove
 func (s *SyncService) RemoveItemsFromCollection(ctx context.Context, items *str.ItemsList) (*str.CollectionRemoveResult, *str.Response, error) {
 	var url = "sync/collection/remove"
 	s.client.debug("remove items")
@@ -285,7 +285,7 @@ func (s *SyncService) RemoveItemsFromCollection(ctx context.Context, items *str.
 
 // GetWatched Returns all movies or shows a user has watched sorted by most plays.
 //
-// API docs: https://docs.trakt.tv/reference/getsyncwatched
+// API docs: https://developer.trakt.tv/?section=reference&operation=getSyncWatched
 func (s *SyncService) GetWatched(ctx context.Context, watchType string, opts *uri.ListOptions) ([]*str.UserWatched, *str.Response, error) {
 	var url string
 	url = fmt.Sprintf("sync/watched/%s", watchType)
@@ -310,7 +310,7 @@ func (s *SyncService) GetWatched(ctx context.Context, watchType string, opts *ur
 
 // AddItemsToHistory add items to user's history
 //
-// API docs: https://docs.trakt.tv/reference/postsynchistoryadd
+// API docs: https://developer.trakt.tv/?section=reference&operation=postSyncHistoryAdd
 func (s *SyncService) AddItemsToHistory(ctx context.Context, items *str.HistoryItems) (*str.AddResult, *str.Response, error) {
 	var url = "sync/history"
 	req, err := s.client.NewRequest(http.MethodPost, url, items)
@@ -329,7 +329,7 @@ func (s *SyncService) AddItemsToHistory(ctx context.Context, items *str.HistoryI
 
 // RemoveItemsFromHistory remove items from user's history
 //
-// API docs: https://docs.trakt.tv/reference/postsynchistoryremove
+// API docs: https://developer.trakt.tv/?section=reference&operation=postSyncHistoryRemove
 func (s *SyncService) RemoveItemsFromHistory(ctx context.Context, items *str.ItemsToRemove) (*str.RemoveResult, *str.Response, error) {
 	var url = "sync/history/remove"
 	s.client.debug("remove items")
@@ -349,7 +349,7 @@ func (s *SyncService) RemoveItemsFromHistory(ctx context.Context, items *str.Ite
 
 // GetRatings Returns users ratings. An empty rating returns all ratings.
 //
-// API docs: https://docs.trakt.tv/reference/getsyncratingsget
+// API docs: https://developer.trakt.tv/?section=reference&operation=getSyncRatingsGet
 func (s *SyncService) GetRatings(ctx context.Context, types string, rating string, opts *uri.ListOptions) ([]*str.RatingListItem, *str.Response, error) {
 	var url string
 
@@ -381,7 +381,7 @@ func (s *SyncService) GetRatings(ctx context.Context, types string, rating strin
 
 // RemoveItemsFromRatings Remove ratings for one or more items.
 //
-// API docs: https://docs.trakt.tv/reference/postsyncratingsremove
+// API docs: https://developer.trakt.tv/?section=reference&operation=postSyncRatingsRemove
 func (s *SyncService) RemoveItemsFromRatings(ctx context.Context, items *str.ItemsToRemove) (*str.RemoveResult, *str.Response, error) {
 	var url = "sync/ratings/remove"
 	s.client.debug("remove items")
@@ -401,7 +401,7 @@ func (s *SyncService) RemoveItemsFromRatings(ctx context.Context, items *str.Ite
 
 // AddItemsToRatings Rate one or more items. Accepts shows, seasons, episodes and movies.
 //
-// API docs: https://docs.trakt.tv/reference/postsyncratingsadd
+// API docs: https://developer.trakt.tv/?section=reference&operation=postSyncRatingsAdd
 func (s *SyncService) AddItemsToRatings(ctx context.Context, items *str.RatingItems) (*str.AddResult, *str.Response, error) {
 	var url = "sync/ratings"
 	s.client.debug("add items")
@@ -421,7 +421,7 @@ func (s *SyncService) AddItemsToRatings(ctx context.Context, items *str.RatingIt
 
 // UpdateWatchlist Update the watchlist by sending 1 or more parameters.
 //
-// API docs: https://docs.trakt.tv/reference/putsyncwatchlistupdate
+// API docs: https://developer.trakt.tv/?section=reference&operation=putSyncWatchlistUpdate
 func (s *SyncService) UpdateWatchlist(ctx context.Context, update *str.PersonalList) (*str.PersonalList, *str.Response, error) {
 	var url = "sync/watchlist"
 	s.client.debug("update watchlist")
@@ -440,8 +440,6 @@ func (s *SyncService) UpdateWatchlist(ctx context.Context, update *str.PersonalL
 }
 
 // UpdateFavorites Update the favorites list by sending 1 or more parameters.
-//
-// API docs: https://docs.trakt.tv/reference/putsyncfavoritesupdate
 //
 // Deprecated: Trakt dropped this endpoint from its API contract on 2026-10-13. The method still sends its
 // request; in a later release it will return an *EndpointRemovedError instead, and then be removed.
@@ -467,7 +465,7 @@ func (s *SyncService) UpdateFavorites(ctx context.Context, update *str.PersonalL
 
 // UpdateWatchlistItem Update the notes on a single watchlist item.
 //
-// API docs: https://docs.trakt.tv/reference/putsyncwatchlistupdateitem
+// API docs: https://developer.trakt.tv/?section=reference&operation=putSyncWatchlistUpdateItem
 func (s *SyncService) UpdateWatchlistItem(ctx context.Context, itemID int, update *str.WatchlistItem) (*str.Response, error) {
 	var url string
 
@@ -488,7 +486,7 @@ func (s *SyncService) UpdateWatchlistItem(ctx context.Context, itemID int, updat
 
 // RemoveItemsFromWatchlist Remove one or more items from a user's watchlist.
 //
-// API docs: https://docs.trakt.tv/reference/postsyncwatchlistremove
+// API docs: https://developer.trakt.tv/?section=reference&operation=postSyncWatchlistRemove
 func (s *SyncService) RemoveItemsFromWatchlist(ctx context.Context, items *str.ItemsToRemove) (*str.RemoveResult, *str.Response, error) {
 	var url = "sync/watchlist/remove"
 	s.client.debug("remove items")
@@ -511,7 +509,7 @@ func (s *SyncService) RemoveItemsFromWatchlist(ctx context.Context, items *str.I
 // only the show itself will be added. If seasons are specified, all of
 // those seasons will be added.
 //
-// API docs: https://docs.trakt.tv/reference/postsyncwatchlistadd
+// API docs: https://developer.trakt.tv/?section=reference&operation=postSyncWatchlistAdd
 func (s *SyncService) AddItemsToWatchlist(ctx context.Context, items *str.HistoryItems) (*str.AddResult, *str.Response, error) {
 	var url = "sync/watchlist"
 	s.client.debug("add items")
@@ -532,7 +530,7 @@ func (s *SyncService) AddItemsToWatchlist(ctx context.Context, items *str.Histor
 // ReorderWatchlistItems Reorder all items on a user's watchlist by sending the updated rank of list item ids.
 // Use the /sync/watchlist method to get all list item ids.
 //
-// API docs: https://docs.trakt.tv/reference/postsyncwatchlistreorder
+// API docs: https://developer.trakt.tv/?section=reference&operation=postSyncWatchlistReorder
 func (s *SyncService) ReorderWatchlistItems(ctx context.Context, reorder *str.ItemsToReorder) (*str.ReorderResults, *str.Response, error) {
 	var url = "sync/watchlist/reorder"
 	s.client.debug("reorder watchlist")
@@ -553,7 +551,7 @@ func (s *SyncService) ReorderWatchlistItems(ctx context.Context, reorder *str.It
 // GetFavorites Returns all items in a user's favorites filtered by type.
 // The type and sort segments are sent only when types, sortBy and sortHow are all set.
 //
-// API docs: https://docs.trakt.tv/reference/getsyncfavoritesget
+// API docs: https://developer.trakt.tv/?section=reference&operation=getSyncFavoritesGet
 func (s *SyncService) GetFavorites(ctx context.Context, types string, sortBy string, sortHow string, opts *uri.ListOptions) ([]*str.ExportlistItem, *str.Response, error) {
 	var url string
 
@@ -585,7 +583,7 @@ func (s *SyncService) GetFavorites(ctx context.Context, types string, sortBy str
 
 // AddItemsToFavorites add items to favorites.
 //
-// API docs: https://docs.trakt.tv/reference/postsyncfavoritesadd
+// API docs: https://developer.trakt.tv/?section=reference&operation=postSyncFavoritesAdd
 func (s *SyncService) AddItemsToFavorites(ctx context.Context, items *str.HistoryItems) (*str.AddResult, *str.Response, error) {
 	var url = "sync/favorites"
 	s.client.debug("add items")
@@ -605,7 +603,7 @@ func (s *SyncService) AddItemsToFavorites(ctx context.Context, items *str.Histor
 
 // RemoveItemsFromFavorites remove items from favorites.
 //
-// API docs: https://docs.trakt.tv/reference/postsyncfavoritesremove
+// API docs: https://developer.trakt.tv/?section=reference&operation=postSyncFavoritesRemove
 func (s *SyncService) RemoveItemsFromFavorites(ctx context.Context, items *str.ItemsToRemove) (*str.RemoveResult, *str.Response, error) {
 	var url = "sync/favorites/remove"
 	s.client.debug("remove items")
@@ -626,7 +624,7 @@ func (s *SyncService) RemoveItemsFromFavorites(ctx context.Context, items *str.I
 // ReorderFavoritesItems Reorder all items on a user's favorites by sending the updated rank of list item ids.
 // Use the /sync/favorites method to get all list item ids.
 //
-// API docs: https://docs.trakt.tv/reference/postsyncfavoritesreorder
+// API docs: https://developer.trakt.tv/?section=reference&operation=postSyncFavoritesReorder
 func (s *SyncService) ReorderFavoritesItems(ctx context.Context, reorder *str.ItemsToReorder) (*str.ReorderResults, *str.Response, error) {
 	var url = "sync/favorites/reorder"
 	s.client.debug("reorder favorites")
@@ -646,7 +644,7 @@ func (s *SyncService) ReorderFavoritesItems(ctx context.Context, reorder *str.It
 
 // UpdateFavoriteItem Update the notes on a single favorite item.
 //
-// API docs: https://docs.trakt.tv/reference/putsyncfavoritesupdateitem
+// API docs: https://developer.trakt.tv/?section=reference&operation=putSyncFavoritesUpdateItem
 func (s *SyncService) UpdateFavoriteItem(ctx context.Context, itemID int, update *str.FavoriteItem) (*str.Response, error) {
 	var url string
 
@@ -668,8 +666,8 @@ func (s *SyncService) UpdateFavoriteItem(ctx context.Context, itemID int, update
 // GetMinimalCollection Returns the movie or episode collection in a minimal format: Trakt ID -> collected_at,
 // or collected_at|source when opts sets AvailableOn.
 //
-// API docs: https://docs.trakt.tv/reference/getsynccollectionminimalmovies
-// API docs: https://docs.trakt.tv/reference/getsynccollectionminimalepisodes
+// API docs: https://developer.trakt.tv/?section=reference&operation=getSyncCollectionMinimalMovies
+// API docs: https://developer.trakt.tv/?section=reference&operation=getSyncCollectionMinimalEpisodes
 func (s *SyncService) GetMinimalCollection(ctx context.Context, strType string, opts *uri.ListOptions) (str.MinimalCollection, *str.Response, error) {
 	var url = fmt.Sprintf("sync/collection/minimal/%s", strType)
 	url, err := uri.AddQuery(url, opts)
@@ -694,7 +692,7 @@ func (s *SyncService) GetMinimalCollection(ctx context.Context, strType string, 
 // GetMinimalShowCollection Returns the show collection in a minimal format: show Trakt ID -> season -> episode -> collected_at,
 // or collected_at|source when opts sets AvailableOn.
 //
-// API docs: https://docs.trakt.tv/reference/getsynccollectionminimalshows
+// API docs: https://developer.trakt.tv/?section=reference&operation=getSyncCollectionMinimalShows
 func (s *SyncService) GetMinimalShowCollection(ctx context.Context, opts *uri.ListOptions) (str.MinimalShowCollection, *str.Response, error) {
 	var url = "sync/collection/minimal/shows"
 	url, err := uri.AddQuery(url, opts)
@@ -718,21 +716,21 @@ func (s *SyncService) GetMinimalShowCollection(ctx context.Context, opts *uri.Li
 
 // GetUpNext Returns the up next progress: shows with their next episode to watch.
 //
-// API docs: https://docs.trakt.tv/reference/getsyncprogressupnextstandard
+// API docs: https://developer.trakt.tv/?section=reference&operation=getSyncProgressUpNextStandard
 func (s *SyncService) GetUpNext(ctx context.Context, opts *uri.SyncProgressOptions) ([]*str.ShowProgress, *str.Response, error) {
 	return s.getShowProgress(ctx, "sync/progress/up_next", opts)
 }
 
 // GetWatchedProgress Returns the watched progress of the user's shows.
 //
-// API docs: https://docs.trakt.tv/reference/getsyncprogresswatched
+// API docs: https://developer.trakt.tv/?section=reference&operation=getSyncProgressWatched
 func (s *SyncService) GetWatchedProgress(ctx context.Context, opts *uri.SyncProgressOptions) ([]*str.ShowProgress, *str.Response, error) {
 	return s.getShowProgress(ctx, "sync/progress/watched", opts)
 }
 
 // GetUpNextNitro Returns the up next progress for intent-based clients, with media filters.
 //
-// API docs: https://docs.trakt.tv/reference/getsyncprogressupnextnitro
+// API docs: https://developer.trakt.tv/?section=reference&operation=getSyncProgressUpNextNitro
 func (s *SyncService) GetUpNextNitro(ctx context.Context, opts *uri.UpNextNitroOptions) ([]*str.ShowProgress, *str.Response, error) {
 	return s.getShowProgress(ctx, "sync/progress/up_next_nitro", opts)
 }
