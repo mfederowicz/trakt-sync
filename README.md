@@ -58,7 +58,7 @@ The three `ignore_*` values are `"true"` or `"false"`, quoted or not (`ignore_co
 
 ## Usage
 
-`trakt-sync` supports a `-config` flag whose value should correspond to a TOML file.
+`trakt-sync` supports a `-c` flag whose value should correspond to a TOML file.
 If not provided, `trakt-sync` will try to use a global config file (assumed to be located at `$HOME/trakt-sync.toml`).
 Otherwise, if no configuration TOML file is found then `trakt-sync` uses a built-in parameters depends on selected module.
 A value given on the command line (for example `-t shows`) wins over the same option in the config file (`type = "shows"`), which wins over the built-in default.
@@ -68,7 +68,7 @@ One exception: `type` in the config file is ignored by `episodes`, `lists`, `mov
 
 `trakt-sync` accepts the following command line parameters:
 
-- `-config [PATH]` - path to config file in TOML format, defaults to `$HOME/trakt-sync.toml` if present.
+- `-c [PATH]` - path to config file in TOML format, defaults to `$HOME/trakt-sync.toml` if present.
 - `-version` - get trakt-sync version.
 
 ### Command Line Commands
