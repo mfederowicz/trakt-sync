@@ -69,6 +69,7 @@ One exception: `type` in the config file is ignored by `episodes`, `lists`, `mov
 `trakt-sync` accepts the following command line parameters:
 
 - `-c [PATH]` - path to config file in TOML format, defaults to `$HOME/trakt-sync.toml` if present.
+- `-v` - print additional verbose information, such as the URL of each request.
 - `-version` - get trakt-sync version.
 
 ### Command Line Commands
