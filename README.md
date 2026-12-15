@@ -38,9 +38,11 @@ client_secret = "xxxxxxxxxxxxxxxxxxxxxxxxxxxx"
 token_path = "~/.config/trakt-sync/token.json"
 errorCode = 0
 warningCode = 0
-per_page = 500
+per_page = 250
 pages_limit = 10
 ```
+Trakt serves at most 250 items per page and lowers a larger `per_page` to 250 without an error
+([trakt/trakt-api#1116](https://github.com/trakt/trakt-api/discussions/1116)).
 Optional defaults for the recommendation filters (the flags of the same name win over them):
 ```console
 ignore_collected = "true"
