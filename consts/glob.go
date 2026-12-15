@@ -162,6 +162,8 @@ const (
 	NotesUsage                   = "allow to overwrite notes"
 	OnlyRewatchingUsage          = "only shows you are rewatching ie: -only_rewatching"
 	OutputUsage                  = "allow to overwrite default output filename"
+	PagesLimitMoreMsg            = "stopped at pages_limit %d, more items may follow; raise pages_limit in the config file to get them\n"
+	PagesLimitReachedMsg         = "stopped at pages_limit %d of %s pages; raise pages_limit in the config file to get the rest\n"
 	PagesNoLimit                 = 0
 	PrivacyUsage                 = "allow to overwrite privacy"
 	ProgressUsage                = "progress 12.56"

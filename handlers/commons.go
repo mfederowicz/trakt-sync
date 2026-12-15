@@ -650,7 +650,7 @@ func (c *CommonLogic) FetchCommentUserLikes(client *trakt.Client, options *str.O
 	}
 
 	// Check if there are more pages
-	if client.HavePages(page, resp, options.PagesLimit) {
+	if MorePages(client, page, resp, options) {
 		waitPageDelay()
 		// Fetch items from the next page
 		nextPage := page + consts.NextPageStep
@@ -681,7 +681,7 @@ func (c *CommonLogic) FetchTrendingComments(client *trakt.Client, options *str.O
 	}
 
 	// Check if there are more pages
-	if client.HavePages(page, resp, options.PagesLimit) {
+	if MorePages(client, page, resp, options) {
 		waitPageDelay()
 		// Fetch items from the next page
 		nextPage := page + consts.NextPageStep
@@ -712,7 +712,7 @@ func (c *CommonLogic) FetchRecentComments(client *trakt.Client, options *str.Opt
 	}
 
 	// Check if there are more pages
-	if client.HavePages(page, resp, options.PagesLimit) {
+	if MorePages(client, page, resp, options) {
 		waitPageDelay()
 		// Fetch items from the next page
 		nextPage := page + consts.NextPageStep
@@ -743,7 +743,7 @@ func (c *CommonLogic) FetchUpdatedComments(client *trakt.Client, options *str.Op
 	}
 
 	// Check if there are more pages
-	if client.HavePages(page, resp, options.PagesLimit) {
+	if MorePages(client, page, resp, options) {
 		waitPageDelay()
 		// Fetch items from the next page
 		nextPage := page + consts.NextPageStep
@@ -771,7 +771,7 @@ func (c *CommonLogic) FetchMovieRecommendations(client *trakt.Client, options *s
 	}
 
 	// Check if there are more pages
-	if client.HavePages(page, resp, options.PagesLimit) {
+	if MorePages(client, page, resp, options) {
 		waitPageDelay()
 		// Fetch items from the next page
 		nextPage := page + consts.NextPageStep
@@ -799,7 +799,7 @@ func (c *CommonLogic) FetchShowRecommendations(client *trakt.Client, options *st
 	}
 
 	// Check if there are more pages
-	if client.HavePages(page, resp, options.PagesLimit) {
+	if MorePages(client, page, resp, options) {
 		waitPageDelay()
 		// Fetch items from the next page
 		nextPage := page + consts.NextPageStep
@@ -1759,7 +1759,7 @@ func (c CommonLogic) FetchHistoryList(client *trakt.Client, options *str.Options
 	}
 
 	// Check if there are more pages
-	if client.HavePages(page, resp, options.PagesLimit) {
+	if MorePages(client, page, resp, options) {
 		waitPageDelay()
 
 		// Fetch items from the next page
@@ -1792,7 +1792,7 @@ func (c CommonLogic) FetchRatings(client *trakt.Client, options *str.Options, pa
 	}
 
 	// Check if there are more pages
-	if client.HavePages(page, resp, options.PagesLimit) {
+	if MorePages(client, page, resp, options) {
 		waitPageDelay()
 
 		// Fetch items from the next page
@@ -1826,7 +1826,7 @@ func (c CommonLogic) FetchUsersRatings(client *trakt.Client, options *str.Option
 	}
 
 	// Check if there are more pages
-	if client.HavePages(page, resp, options.PagesLimit) {
+	if MorePages(client, page, resp, options) {
 		waitPageDelay()
 
 		// Fetch items from the next page
@@ -1924,7 +1924,7 @@ func (c *CommonLogic) FetchWatchlist(client *trakt.Client, options *str.Options,
 	}
 
 	// Check if there are more pages
-	if client.HavePages(page, resp, options.PagesLimit) {
+	if MorePages(client, page, resp, options) {
 		waitPageDelay()
 		// Fetch items from the next page
 		nextPage := page + consts.NextPageStep
@@ -1955,7 +1955,7 @@ func (c CommonLogic) FetchFavorites(client *trakt.Client, options *str.Options, 
 	}
 
 	// Check if there are more pages
-	if client.HavePages(page, resp, options.PagesLimit) {
+	if MorePages(client, page, resp, options) {
 		waitPageDelay()
 		// Fetch items from the next page
 		nextPage := page + consts.NextPageStep
@@ -2042,7 +2042,7 @@ func (c *CommonLogic) FetchUsersHiddenItems(client *trakt.Client, options *str.O
 	}
 
 	// Check if there are more pages
-	if client.HavePages(page, resp, options.PagesLimit) {
+	if MorePages(client, page, resp, options) {
 		waitPageDelay()
 		// Fetch items from the next page
 		nextPage := page + consts.NextPageStep
@@ -2119,7 +2119,7 @@ func (c CommonLogic) FetchUsersLikes(client *trakt.Client, options *str.Options,
 	}
 
 	// Check if there are more pages
-	if client.HavePages(page, resp, options.PagesLimit) {
+	if MorePages(client, page, resp, options) {
 		waitPageDelay()
 		// Fetch items from the next page
 		nextPage := page + consts.NextPageStep
@@ -2149,7 +2149,7 @@ func (c CommonLogic) FetchUsersListLikes(client *trakt.Client, options *str.Opti
 	}
 
 	// Check if there are more pages
-	if client.HavePages(page, resp, options.PagesLimit) {
+	if MorePages(client, page, resp, options) {
 		waitPageDelay()
 		// Fetch items from the next page
 		nextPage := page + consts.NextPageStep
@@ -2179,7 +2179,7 @@ func (c CommonLogic) FetchUsersCollection(client *trakt.Client, options *str.Opt
 	}
 
 	// Check if there are more pages
-	if client.HavePages(page, resp, options.PagesLimit) {
+	if MorePages(client, page, resp, options) {
 		waitPageDelay()
 		// Fetch items from the next page
 		nextPage := page + consts.NextPageStep
@@ -2213,7 +2213,7 @@ func (c *CommonLogic) FetchUsersComments(client *trakt.Client, options *str.Opti
 	}
 
 	// Check if there are more pages
-	if client.HavePages(page, resp, options.PagesLimit) {
+	if MorePages(client, page, resp, options) {
 		waitPageDelay()
 		// Fetch items from the next page
 		nextPage := page + consts.NextPageStep
@@ -2244,7 +2244,7 @@ func (c CommonLogic) FetchUsersNotes(client *trakt.Client, options *str.Options,
 	}
 
 	// Check if there are more pages
-	if client.HavePages(page, resp, options.PagesLimit) {
+	if MorePages(client, page, resp, options) {
 		waitPageDelay()
 		// Fetch items from the next page
 		nextPage := page + consts.NextPageStep
@@ -2287,7 +2287,7 @@ func (c CommonLogic) FetchUsersCollaborations(client *trakt.Client, options *str
 	}
 
 	// Check if there are more pages
-	if client.HavePages(page, resp, options.PagesLimit) {
+	if MorePages(client, page, resp, options) {
 		waitPageDelay()
 		// Fetch items from the next page
 		nextPage := page + consts.NextPageStep
@@ -2370,7 +2370,7 @@ func (c CommonLogic) FetchUsersListItems(client *trakt.Client, options *str.Opti
 	}
 
 	// Check if there are more pages
-	if client.HavePages(page, resp, options.PagesLimit) {
+	if MorePages(client, page, resp, options) {
 		waitPageDelay()
 		// Fetch items from the next page
 		nextPage := page + consts.NextPageStep
@@ -2406,7 +2406,7 @@ func (c CommonLogic) FetchUsersListComments(client *trakt.Client, options *str.O
 	}
 
 	// Check if there are more pages
-	if client.HavePages(page, resp, options.PagesLimit) {
+	if MorePages(client, page, resp, options) {
 		waitPageDelay()
 		// Fetch items from the next page
 		nextPage := page + consts.NextPageStep
@@ -2432,7 +2432,7 @@ func (c CommonLogic) FetchBlockedUsers(client *trakt.Client, options *str.Option
 	}
 
 	// Check if there are more pages
-	if client.HavePages(page, resp, options.PagesLimit) {
+	if MorePages(client, page, resp, options) {
 		waitPageDelay()
 		// Fetch items from the next page
 		nextPage := page + consts.NextPageStep
@@ -2459,7 +2459,7 @@ func (c CommonLogic) FetchFollowers(client *trakt.Client, options *str.Options, 
 	}
 
 	// Check if there are more pages
-	if client.HavePages(page, resp, options.PagesLimit) {
+	if MorePages(client, page, resp, options) {
 		waitPageDelay()
 		// Fetch items from the next page
 		nextPage := page + consts.NextPageStep
@@ -2486,7 +2486,7 @@ func (c CommonLogic) FetchFollowing(client *trakt.Client, options *str.Options, 
 	}
 
 	// Check if there are more pages
-	if client.HavePages(page, resp, options.PagesLimit) {
+	if MorePages(client, page, resp, options) {
 		waitPageDelay()
 		// Fetch items from the next page
 		nextPage := page + consts.NextPageStep
@@ -2513,7 +2513,7 @@ func (c CommonLogic) FetchFriends(client *trakt.Client, options *str.Options, pa
 	}
 
 	// Check if there are more pages
-	if client.HavePages(page, resp, options.PagesLimit) {
+	if MorePages(client, page, resp, options) {
 		waitPageDelay()
 		// Fetch items from the next page
 		nextPage := page + consts.NextPageStep
@@ -2542,7 +2542,7 @@ func (c CommonLogic) FetchUsersHistory(client *trakt.Client, options *str.Option
 	}
 
 	// Check if there are more pages
-	if client.HavePages(page, resp, options.PagesLimit) {
+	if MorePages(client, page, resp, options) {
 		waitPageDelay()
 		// Fetch items from the next page
 		nextPage := page + consts.NextPageStep
@@ -2592,7 +2592,7 @@ func (c CommonLogic) FetchUsersWatchlist(client *trakt.Client, options *str.Opti
 	}
 
 	// Check if there are more pages
-	if client.HavePages(page, resp, options.PagesLimit) {
+	if MorePages(client, page, resp, options) {
 		waitPageDelay()
 		// Fetch items from the next page
 		nextPage := page + consts.NextPageStep
@@ -2622,7 +2622,7 @@ func (c CommonLogic) FetchUsersWatchlistComments(client *trakt.Client, options *
 	}
 
 	// Check if there are more pages
-	if client.HavePages(page, resp, options.PagesLimit) {
+	if MorePages(client, page, resp, options) {
 		waitPageDelay()
 		// Fetch items from the next page
 		nextPage := page + consts.NextPageStep
@@ -2667,7 +2667,7 @@ func (c CommonLogic) FetchUsersFavorites(client *trakt.Client, options *str.Opti
 	}
 
 	// Check if there are more pages
-	if client.HavePages(page, resp, options.PagesLimit) {
+	if MorePages(client, page, resp, options) {
 		waitPageDelay()
 		// Fetch items from the next page
 		nextPage := page + consts.NextPageStep
@@ -2697,7 +2697,7 @@ func (c CommonLogic) FetchUsersFavoritesComments(client *trakt.Client, options *
 	}
 
 	// Check if there are more pages
-	if client.HavePages(page, resp, options.PagesLimit) {
+	if MorePages(client, page, resp, options) {
 		waitPageDelay()
 		// Fetch items from the next page
 		nextPage := page + consts.NextPageStep

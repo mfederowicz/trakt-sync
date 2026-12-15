@@ -2,6 +2,7 @@
 package handlers
 
 import (
+	"fmt"
 	"net/http"
 	"os"
 	"path/filepath"
@@ -167,13 +168,16 @@ func TestSyncUpNextPagesUntilEmpty(t *testing.T) {
 		full       int // pages 1..full hold a show, later pages are empty
 		wantPages  []string
 		wantShows  int
+		wantNotice bool
 	}{
 		{name: "up next goes past a page count that says it is the last page", handler: SyncGetUpNextHandler{}, path: "/sync/progress/up_next",
 			full: 2, wantPages: []string{"1", "2", "3"}, wantShows: 2},
 		{name: "up next nitro goes past a page count that says it is the last page", handler: SyncGetUpNextNitroHandler{}, path: "/sync/progress/up_next_nitro",
 			full: 2, wantPages: []string{"1", "2", "3"}, wantShows: 2},
 		{name: "up next stops at pages_limit", handler: SyncGetUpNextHandler{}, path: "/sync/progress/up_next",
-			pagesLimit: 3, full: 10, wantPages: []string{"1", "2", "3"}, wantShows: 3},
+			pagesLimit: 3, full: 10, wantPages: []string{"1", "2", "3"}, wantShows: 3, wantNotice: true},
+		{name: "up next reaches an empty page at pages_limit", handler: SyncGetUpNextHandler{}, path: "/sync/progress/up_next",
+			pagesLimit: 3, full: 2, wantPages: []string{"1", "2", "3"}, wantShows: 2},
 		{name: "up next with an empty first page", handler: SyncGetUpNextHandler{}, path: "/sync/progress/up_next",
 			full: 0, wantPages: []string{"1"}, wantShows: 0},
 	}
@@ -198,8 +202,14 @@ func TestSyncUpNextPagesUntilEmpty(t *testing.T) {
 			})
 
 			options := str.Options{Module: consts.Sync, PagesLimit: tt.pagesLimit, Output: filepath.Join(t.TempDir(), "out.json")}
-			test.AssertNilError(t, tt.handler.Handle(&options, s.Client))
+			output := captureStdout(t, func() {
+				test.AssertNilError(t, tt.handler.Handle(&options, s.Client))
+			})
 			test.AssertNoDiff(t, tt.wantPages, pages)
+			notice := fmt.Sprintf(consts.PagesLimitMoreMsg, tt.pagesLimit)
+			if got := strings.Contains(output, notice); got != tt.wantNotice {
+				t.Errorf("pages_limit notice printed = %v, want %v", got, tt.wantNotice)
+			}
 			data, err := os.ReadFile(options.Output)
 			test.AssertNilError(t, err)
 			if got := strings.Count(string(data), `"title": "Reacher"`); got != tt.wantShows {

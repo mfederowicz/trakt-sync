@@ -10,6 +10,7 @@ import (
 	"github.com/mfederowicz/trakt-sync/cfg"
 	"github.com/mfederowicz/trakt-sync/cli"
 	"github.com/mfederowicz/trakt-sync/consts"
+	"github.com/mfederowicz/trakt-sync/handlers"
 	"github.com/mfederowicz/trakt-sync/printer"
 	"github.com/mfederowicz/trakt-sync/str"
 	"github.com/mfederowicz/trakt-sync/trakt"
@@ -83,7 +84,7 @@ func fetchCollectionList(client *trakt.Client, options *str.Options, page int) (
 	}
 
 	// Check if there are more pages
-	if client.HavePages(page, resp, options.PagesLimit) {
+	if handlers.MorePages(client, page, resp, options) {
 		time.Sleep(time.Duration(consts.SleepNumberOfSeconds) * time.Second)
 		// Fetch items from the next page
 		nextPage := page + consts.NextPageStep

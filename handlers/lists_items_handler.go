@@ -72,7 +72,7 @@ func (h ListsItemsHandler) fetchListItems(client *trakt.Client, options *str.Opt
 	}
 
 	// Check if there are more pages
-	if client.HavePages(page, resp, options.PagesLimit) {
+	if MorePages(client, page, resp, options) {
 		waitPageDelay()
 		// Fetch items from the next page
 		nextPage := page + consts.NextPageStep

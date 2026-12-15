@@ -87,7 +87,7 @@ func (h SmartListsItemsHandler) fetchItems(client *trakt.Client, options *str.Op
 	}
 
 	// Check if there are more pages
-	if client.HavePages(page, resp, options.PagesLimit) {
+	if MorePages(client, page, resp, options) {
 		waitPageDelay()
 		nextPageItems, err := h.fetchItems(client, options, opts, page+consts.NextPageStep)
 		if err != nil {

@@ -69,7 +69,7 @@ func (s SyncGetCollectionHandler) syncGetCollected(client *trakt.Client, options
 	}
 
 	// Check if there are more pages
-	if client.HavePages(page, resp, options.PagesLimit) {
+	if MorePages(client, page, resp, options) {
 		waitPageDelay()
 
 		// Fetch items from the next page
@@ -97,7 +97,7 @@ func (s SyncGetCollectionHandler) syncGetCollectedSeasons(client *trakt.Client, 
 	}
 
 	// Check if there are more pages
-	if client.HavePages(page, resp, options.PagesLimit) {
+	if MorePages(client, page, resp, options) {
 		waitPageDelay()
 
 		// Fetch items from the next page

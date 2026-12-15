@@ -43,6 +43,9 @@ pages_limit = 10
 ```
 Trakt serves at most 250 items per page and lowers a larger `per_page` to 250 without an error
 ([trakt/trakt-api#1116](https://github.com/trakt/trakt-api/discussions/1116)).
+Without these two keys an action fetches at most 2 pages of 100 items (`per_page = 100`, `pages_limit = 2`). When
+`pages_limit` stops the paging before the last page, trakt-sync prints `stopped at pages_limit 2 of 7 pages; raise
+pages_limit in the config file to get the rest`; raise `pages_limit` (and `per_page`, up to 250) to export everything.
 Optional defaults for the recommendation filters (the flags of the same name win over them):
 ```console
 ignore_collected = "true"
