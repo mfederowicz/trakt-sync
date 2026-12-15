@@ -54,7 +54,7 @@ func (h ShowsAnticipatedHandler) fetchShowsAnticipated(client *trakt.Client, opt
 	}
 
 	// Check if there are more pages
-	if client.HavePages(page, resp, options.PagesLimit) {
+	if MorePages(client, page, resp, options) {
 		waitPageDelay()
 
 		// Fetch items from the next page

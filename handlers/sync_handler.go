@@ -30,7 +30,7 @@ func fetchSyncProgress(client *trakt.Client, options *str.Options, page int, fet
 	}
 
 	// Check if there are more pages
-	if client.HavePages(page, resp, options.PagesLimit) {
+	if MorePages(client, page, resp, options) {
 		waitPageDelay()
 		// Fetch items from the next page
 		nextPageItems, err := fetchSyncProgress(client, options, page+consts.NextPageStep, fetch)
@@ -53,7 +53,11 @@ func fetchSyncProgressUntilEmpty(options *str.Options, page int, fetch syncProgr
 	}
 
 	_, paginated := resp.Header[trakt.HeaderPaginationPage]
-	if !paginated || len(list) == consts.ZeroValue || (options.PagesLimit > consts.ZeroValue && page >= options.PagesLimit) {
+	if !paginated || len(list) == consts.ZeroValue {
+		return list, nil
+	}
+	if options.PagesLimit > consts.ZeroValue && page >= options.PagesLimit {
+		printer.Printf(consts.PagesLimitMoreMsg, options.PagesLimit)
 		return list, nil
 	}
 

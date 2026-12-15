@@ -56,7 +56,7 @@ func (p PeopleShowEpisodesHandler) fetchShowEpisodeCredits(client *trakt.Client,
 		return nil, err
 	}
 
-	if client.HavePages(page, resp, options.PagesLimit) {
+	if MorePages(client, page, resp, options) {
 		waitPageDelay()
 		nextPageItems, err := p.fetchShowEpisodeCredits(client, options, page+consts.NextPageStep)
 		if err != nil {

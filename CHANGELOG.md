@@ -47,6 +47,8 @@ schedule.
 
 ### Fixed
 
+- Paged actions (such as `sync -a get_ratings`, `sync -a get_history`, `users -a watchlist` and `sync -a get_up_next`) print `stopped at pages_limit 2 of 7 pages; raise pages_limit in the config file to get the rest` when `pages_limit` ends the paging before the last page. Before, the export stopped there without a word and looked complete; without `per_page` and `pages_limit` in the config file that is after 200 items.
+
 ### Removed
 
 - The code behind `movies -a hot`, `streaming` and `refresh` is removed; the actions were locked since 2026-11-17 and 2026-11-20. The action names stay: they still send no request and now stop with `movies -a hot is removed since 2026-12-07: Trakt removed this endpoint from its API, the live API no longer serves it; no request was sent`.

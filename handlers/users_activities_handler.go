@@ -77,7 +77,7 @@ func (h UsersActivitiesHandler) fetchActivities(client *trakt.Client, options *s
 	}
 
 	// Check if there are more pages
-	if client.HavePages(page, resp, options.PagesLimit) {
+	if MorePages(client, page, resp, options) {
 		waitPageDelay()
 		nextPageItems, err := h.fetchActivities(client, options, opts, page+consts.NextPageStep)
 		if err != nil {

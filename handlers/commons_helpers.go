@@ -255,7 +255,19 @@ func checkMovieFilters(options *str.Options) error {
 // pageFetcher fetches one page of a paginated list.
 type pageFetcher[T any] func(opts *uri.ListOptions) ([]T, *str.Response, error)
 
-// fetchAllPages fetches a list starting at page, following pages while client.HavePages allows.
+// MorePages reports whether the page after page should be fetched. When only pages_limit stops the paging before
+// the last page, it prints a notice so a cut export does not look complete.
+func MorePages(client *trakt.Client, page int, resp *str.Response, options *str.Options) bool {
+	if client.HavePages(page, resp, options.PagesLimit) {
+		return true
+	}
+	if client.HavePages(page, resp, consts.PagesNoLimit) {
+		printer.Printf(consts.PagesLimitReachedMsg, options.PagesLimit, resp.Header.Get(trakt.HeaderPaginationPageCount))
+	}
+	return false
+}
+
+// fetchAllPages fetches a list starting at page, following pages while MorePages allows.
 func fetchAllPages[T any](client *trakt.Client, options *str.Options, page int, fetch pageFetcher[T]) ([]T, error) {
 	opts := uri.ListOptions{Page: page, Limit: options.PerPage, Extended: options.ExtendedInfo}
 	list, resp, err := fetch(&opts)
@@ -263,7 +275,7 @@ func fetchAllPages[T any](client *trakt.Client, options *str.Options, page int, 
 		return nil, err
 	}
 
-	if client.HavePages(page, resp, options.PagesLimit) {
+	if MorePages(client, page, resp, options) {
 		waitPageDelay()
 		nextPageItems, err := fetchAllPages(client, options, page+consts.NextPageStep, fetch)
 		if err != nil {

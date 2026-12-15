@@ -99,7 +99,7 @@ func fetchUsersPersonalLists(client *trakt.Client, options *str.Options, page in
 	}
 
 	// Check if there are more pages
-	if client.HavePages(page, resp, options.PagesLimit) {
+	if MorePages(client, page, resp, options) {
 		waitPageDelay()
 		nextPageItems, err := fetchUsersPersonalLists(client, options, page+consts.NextPageStep)
 		if err != nil {
