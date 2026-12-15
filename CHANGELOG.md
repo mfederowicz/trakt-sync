@@ -32,6 +32,14 @@ schedule.
 
 ### Added
 
+### Changed
+
+### Fixed
+
+## [1.34.0] - 2026-12-15
+
+### Added
+
 - List exports (such as `users -a lists`, `lists -a list` and `lists -a trending`) keep `total_runtime`, the runtime in minutes of every item on the list. Trakt leaves it out for lists from a source that does not carry it.
 - Library: `str.PersonalList.TotalRuntime`.
 - `users -a watchlist -sort` takes `for_you` and `cleanup`, the two VIP only watchlist sorts. With `cleanup` the export keeps `cleanup_reasons`, up to 2 reasons to remove each item. `users -a favorites -sort` still rejects both.
@@ -61,7 +69,7 @@ schedule.
 - Library: `SearchService.RemoveRecentSearch` keeps its signature but no code: it returns a `*trakt.EndpointRemovedError` and sends no request, as before.
 - The code behind `social_recommendations -a movies` and `-a shows`, the whole module, is removed; the actions were locked since 2026-11-20. The module, its action names and flags stay: they still send no request and now stop with `social_recommendations -a movies is removed since 2026-12-07: Trakt removed this endpoint from its API, the live API no longer serves it; no request was sent`. `recommendations` is not affected.
 - Library: `SocialRecommendationsService.GetSocialMovieRecommendations` and `GetSocialShowRecommendations` keep their signatures but no code: they return a `*trakt.EndpointRemovedError` and send no request, as before.
-- The code behind the seven Plex actions of `users` (`plex_settings`, `update_plex_settings`, `plex_connect`, `plex_disconnect`, `plex_servers`, `plex_server`, `plex_sync`) and behind `users -a add_saved_filters` and `delete_saved_filter` is removed; the actions were locked since 2026-11-18, 2026-11-20 and 2026-11-27. The action names and flags stay: they still send no request and now stop with `users -a plex_settings is removed since 2026-12-07: Trakt removed this endpoint from its API, the live API no longer serves it; no request was sent`. `users -a saved_filters` is unchanged.
+- The code behind the seven Plex actions of `users` (`plex_settings`, `update_plex_settings`, `plex_connect`, `plex_disconnect`, `plex_servers`, `plex_server`, `plex_sync`) and behind `users -a add_saved_filters` and `delete_saved_filter` is removed; the actions were locked since 2026-11-18, 2026-11-20 and 2026-11-27. The action names and flags stay: they still send no request and now stop with `users -a plex_settings is removed since 2026-12-07: Trakt removed this endpoint from its API, the live API no longer serves it; no request was sent`. `users -a saved_filters` is listed under Changed.
 - Library: `UsersService.GetPlexSettings`, `UpdatePlexSettings`, `ConnectPlex`, `DisconnectPlex`, `GetPlexServers`, `GetPlexServerAccounts`, `SyncPlex`, `AddSavedFilters` and `DeleteSavedFilter` keep their signatures but no code: they return a `*trakt.EndpointRemovedError` and send no request, as before. The Plex and saved-filter types in `str` stay.
 
 ## [1.33.0] - 2026-11-27
@@ -966,7 +974,8 @@ schedule.
 - First release, with the `calendars`, `collection`, `help`, `history`, `lists`, `people`, `search` and `watchlist`
   commands exporting Trakt data to JSON.
 
-[Unreleased]: https://github.com/mfederowicz/trakt-sync/compare/v1.33.0...HEAD
+[Unreleased]: https://github.com/mfederowicz/trakt-sync/compare/v1.34.0...HEAD
+[1.34.0]: https://github.com/mfederowicz/trakt-sync/compare/v1.33.0...v1.34.0
 [1.33.0]: https://github.com/mfederowicz/trakt-sync/compare/v1.32.0...v1.33.0
 [1.32.0]: https://github.com/mfederowicz/trakt-sync/compare/v1.31.0...v1.32.0
 [1.31.0]: https://github.com/mfederowicz/trakt-sync/compare/v1.30.0...v1.31.0
