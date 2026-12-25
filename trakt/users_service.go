@@ -102,33 +102,10 @@ func (u *UsersService) GetUserProfile(ctx context.Context, id string) (*str.User
 
 // GetSavedFilters Get all saved filters a users has created.
 //
-// API docs: https://developer.trakt.tv/?section=reference&operation=getUsersFiltersSaved
-//
-// Deprecated: Trakt removed this endpoint from its API contract on 2026-12-11; the live API answers 410
-// saved_filters_retired (checked 2026-12-07). The method sends no request and returns an *EndpointRemovedError;
-// in a later release it will be removed.
-func (u *UsersService) GetSavedFilters(ctx context.Context, section string) ([]*str.SavedFilter, *str.Response, error) {
-	if err := lockedEndpoint(http.MethodGet, "users/saved_filters/{section}"); err != nil {
-		return nil, nil, err
-	}
-	var url string
-
-	url = fmt.Sprintf("users/saved_filters/%s", section)
-
-	req, err := u.client.NewRequest(http.MethodGet, url, nil)
-	if err != nil {
-		return nil, nil, err
-	}
-
-	lists := []*str.SavedFilter{}
-	resp, err := u.client.Do(ctx, req, &lists)
-
-	if err != nil {
-		u.client.debug("fetch lists err:" + err.Error())
-		return nil, resp, err
-	}
-
-	return lists, resp, nil
+// Deprecated: Trakt removed this endpoint from its API contract on 2026-12-11; the live API answers 410 saved_filters_retired (checked 2026-12-07).
+// Its code is removed: the method sends no request and returns an *EndpointRemovedError.
+func (*UsersService) GetSavedFilters(_ context.Context, _ string) ([]*str.SavedFilter, *str.Response, error) {
+	return nil, nil, removedEndpoint(http.MethodGet, "users/saved_filters/{section}")
 }
 
 // GetStats Returns stats about the movies, shows, and episodes a user has watched, collected, and rated.

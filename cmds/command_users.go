@@ -78,7 +78,6 @@ func usersListsFunc(cmd *Command, _ ...string) error {
 		consts.Settings:            handlers.UsersSettingsHandler{},
 		consts.FollowingRequests:   handlers.UsersFollowingRequestsHandler{},
 		consts.FollowerRequests:    handlers.UsersFollowerRequestsHandler{},
-		consts.SavedFilters:        handlers.UsersSavedFiltersHandler{},
 		consts.HiddenItems:         handlers.UsersHiddenItemsHandler{},
 		consts.AddHiddenItems:      handlers.UsersAddHiddenItemsHandler{},
 		consts.RemoveHiddenItems:   handlers.UsersRemoveHiddenItemsHandler{},
