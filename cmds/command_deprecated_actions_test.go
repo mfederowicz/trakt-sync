@@ -111,7 +111,7 @@ func TestLockedActionsSendNothing(t *testing.T) {
 		{name: "search remove_recent", cmd: SearchCmd, args: []string{"-a", "remove_recent", "-q", "reacher", "-i", "139606"}, want: "search -a remove_recent" + removed},
 		{name: "users add_saved_filters", cmd: UsersCmd, args: []string{"-a", "add_saved_filters"}, want: "users -a add_saved_filters" + retired},
 		{name: "users delete_saved_filter", cmd: UsersCmd, args: []string{"-a", "delete_saved_filter", "-i", "101"}, want: "users -a delete_saved_filter" + retired},
-		{name: "users saved_filters", cmd: UsersCmd, args: []string{"-a", "saved_filters", "-t", "movies"}, want: "users -a saved_filters is locked since 2026-12-11" + retiredStatus},
+		{name: "users saved_filters", cmd: UsersCmd, args: []string{"-a", "saved_filters", "-t", "movies"}, want: "users -a saved_filters is removed since 2026-12-25" + retiredStatus},
 		{name: "social_recommendations movies", cmd: SocialRecommendationsCmd, args: []string{"-a", "movies"}, want: "social_recommendations -a movies" + removed},
 		{name: "social_recommendations shows", cmd: SocialRecommendationsCmd, args: []string{"-a", "shows", "-watch_window", "30"}, want: "social_recommendations -a shows" + removed},
 	}

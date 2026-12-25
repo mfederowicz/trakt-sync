@@ -36,6 +36,11 @@ schedule.
 
 ### Fixed
 
+### Removed
+
+- The code behind `users -a saved_filters` is removed; the action was locked since 2026-12-11. The action name and flags stay: it still sends no request and now stops with `users -a saved_filters is removed since 2026-12-25: Trakt retired saved filters, the live API answers 410 saved_filters_retired; no request was sent`.
+- Library: `UsersService.GetSavedFilters` keeps its signature but no code: it returns a `*trakt.EndpointRemovedError` and sends no request, as before. `str.SavedFilter` stays.
+
 ## [1.34.0] - 2026-12-15
 
 ### Added

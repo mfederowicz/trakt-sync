@@ -67,7 +67,7 @@ func TestLockedEndpointsSendNoRequest(t *testing.T) {
 			reason: "Trakt retired saved filters, the live API answers 410 saved_filters_retired", call: func(c *Client) (*str.Response, error) {
 				return c.Users.DeleteSavedFilter(ctx, 101)
 			}},
-		{name: "GetSavedFilters", method: http.MethodGet, route: "users/saved_filters/{section}",
+		{name: "GetSavedFilters", method: http.MethodGet, route: "users/saved_filters/{section}", removed: "2026-12-25",
 			reason: "Trakt retired saved filters, the live API answers 410 saved_filters_retired", call: func(c *Client) (*str.Response, error) {
 				_, resp, err := c.Users.GetSavedFilters(ctx, "movies")
 				return resp, err
