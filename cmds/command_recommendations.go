@@ -2,6 +2,7 @@
 package cmds
 
 import (
+	"errors"
 	"fmt"
 
 	"github.com/mfederowicz/trakt-sync/cfg"
@@ -13,6 +14,7 @@ var (
 	_recommendationsInternalID        = RecommendationsCmd.Flag.String("i", cfg.DefaultConfig().InternalID, consts.TraktIDUsage)
 	_recommendationsAction            = RecommendationsCmd.Flag.String("a", cfg.DefaultConfig().Action, consts.ActionUsage)
 	_recommendationsHide              = RecommendationsCmd.Flag.Bool("hide", cfg.DefaultConfig().Hide, consts.HideUsage)
+	_recommendationsUnhide            = RecommendationsCmd.Flag.Bool("unhide", false, consts.UnhideUsage)
 	_recommendationsIgnoreCollected   = RecommendationsCmd.Flag.String("ignore_collected", string(cfg.DefaultConfig().IgnoreCollected), consts.IgnoreCollectedUsage)
 	_recommendationsIgnoreWatchlisted = RecommendationsCmd.Flag.String("ignore_watchlisted", string(cfg.DefaultConfig().IgnoreWatchlisted), consts.IgnoreWatchlistedUsage)
 	_recommendationsIgnoreWatched     = RecommendationsCmd.Flag.String("ignore_watched", string(cfg.DefaultConfig().IgnoreWatched), consts.IgnoreWatchedUsage)
@@ -21,11 +23,11 @@ var (
 	_recommendationsTheme             = RecommendationsCmd.Flag.String("theme", consts.EmptyString, consts.ThemeUsage)
 )
 
-// RecommendationsCmd manage movie and shows recommendations for user.
+// RecommendationsCmd manage movie, shows and people recommendations for user.
 var RecommendationsCmd = &Command{
 	Name:    "recommendations",
 	Usage:   "",
-	Summary: "Recommendations manage movie and shows recommendations for user",
+	Summary: "Recommendations manage movie, shows and people recommendations for user",
 	Help:    `recommendations command`,
 }
 
@@ -37,12 +39,17 @@ func recommendationsFunc(cmd *Command, _ ...string) error {
 	var recommendationsHandlers = map[string]handlers.Handler{
 		consts.Movies: handlers.RecommendationsMoviesHandler{},
 		consts.Shows:  handlers.RecommendationsShowsHandler{},
+		consts.People: handlers.RecommendationsPeopleHandler{},
 	}
 	handler, err := cmd.common.GetHandlerForMap(options.Action, recommendationsHandlers)
 
 	if err != nil {
-		cmd.common.GenActionsUsage(cmd.Name, []string{consts.Movies, consts.Shows})
+		cmd.common.GenActionsUsage(cmd.Name, []string{consts.Movies, consts.Shows, consts.People})
 		return unknownActionError(cmd.Name, options.Action)
+	}
+
+	if options.Unhide && options.Action != consts.People {
+		return fmt.Errorf("%s/%s: %w", cmd.Name, options.Action, errors.New(consts.UnhideOnlyPeopleMsg))
 	}
 
 	err = handler.Handle(options, client)

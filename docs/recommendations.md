@@ -28,6 +28,21 @@ $ ./trakt-sync recommendations -a shows -ignore_collected false -ignore_watchlis
 ```console
 $ ./trakt-sync recommendations -a shows -ignore_watched true -watch_window 30
 ```
+##### People to follow (VIP only):
+Up to 24 actors, directors, writers and creators you may want to follow (`people -a follow` follows one), without the people you already follow or hid.
+`source` is `taste` when the list is based on what you watched and `popular` when there is too little history. The filters below do not apply to `-a people`.
+Without Trakt VIP the action stops with an error:
+```console
+$ ./trakt-sync recommendations -a people
+```
+##### Hide and unhide a recommended person (VIP only):
+`-unhide` works only with `-a people`:
+```console
+$ ./trakt-sync recommendations -a people -i bryan-cranston -hide
+```
+```console
+$ ./trakt-sync recommendations -a people -i bryan-cranston -unhide
+```
 ##### Extended info:
 `-ex full` adds the extended fields of each movie or show (`language`, `genres`, `overview`, `runtime`, `rating`, ...) to the export.
 ```console
