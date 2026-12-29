@@ -3,7 +3,7 @@
 Trakt API routes (from the contract) and whether trakt-sync implements them.
 
 - Source: [trakt/trakt-api](https://github.com/trakt/trakt-api) contracts, via the generated spec at <https://developer.trakt.tv/openapi.json>.
-- Snapshot date: 2026-12-11. Update rows when the contract changes.
+- Snapshot date: 2026-12-29. Update rows when the contract changes.
 - ✅ implemented: a service method in `trakt/` calls this exact route.
 - 🟡 needs checking: a service method calls this route only through a generic path parameter (for example `sync/collection/%s`); confirm the CLI accepts this value.
 - ⬜ missing: no service method calls this route.
@@ -30,8 +30,8 @@ Trakt API routes (from the contract) and whether trakt-sync implements them.
 | [`networks`](#networks) | 1 | 0 | 0 | 0 | 0 | 1 |
 | [`notes`](#notes) | 5 | 0 | 0 | 0 | 0 | 5 |
 | [`oauth`](#oauth) | 3 | 0 | 0 | 0 | 2 | 5 |
-| [`people`](#people) | 7 | 0 | 0 | 2 | 0 | 9 |
-| [`recommendations`](#recommendations) | 4 | 0 | 0 | 0 | 0 | 4 |
+| [`people`](#people) | 9 | 0 | 0 | 2 | 0 | 11 |
+| [`recommendations`](#recommendations) | 4 | 0 | 3 | 0 | 0 | 7 |
 | [`scrobble`](#scrobble) | 3 | 0 | 0 | 0 | 0 | 3 |
 | [`search`](#search) | 5 | 0 | 0 | 0 | 0 | 5 |
 | [`seasons`](#seasons) | 1 | 0 | 0 | 0 | 0 | 1 |
@@ -39,10 +39,10 @@ Trakt API routes (from the contract) and whether trakt-sync implements them.
 | [`smart-lists`](#smart-lists) | 4 | 0 | 0 | 0 | 0 | 4 |
 | [`sync`](#sync) | 37 | 0 | 0 | 0 | 0 | 37 |
 | [`team`](#team) | 1 | 0 | 0 | 0 | 0 | 1 |
-| [`users`](#users) | 86 | 0 | 0 | 14 | 1 | 101 |
+| [`users`](#users) | 86 | 0 | 2 | 14 | 1 | 103 |
 | [`watchnow`](#watchnow) | 2 | 0 | 0 | 0 | 0 | 2 |
 | [`younify`](#younify) | 0 | 0 | 0 | 6 | 0 | 6 |
-| **Total** | **305** | **0** | **0** | **26** | **3** | **334** |
+| **Total** | **307** | **0** | **5** | **26** | **3** | **341** |
 
 ## awards
 
@@ -229,6 +229,8 @@ Trakt API routes (from the contract) and whether trakt-sync implements them.
 | ✅ | GET | `/people/updates/{start_date}` | Get recently updated people | `PeopleService.GetRecentlyUpdatedPeople` |
 | ✅ | GET | `/people/{id}/` | Get a single person | `PeopleService.GetSinglePerson` |
 | ⚠️ | GET | `/people/{id}/awards` | Get person awards |  |
+| ✅ | POST | `/people/{id}/follow` | Follow a person | `PeopleService.FollowPerson` |
+| ✅ | DELETE | `/people/{id}/follow` | Unfollow a person | `PeopleService.UnfollowPerson` |
 | ⚠️ | GET | `/people/{id}/lists/{type}/{sort}` | Get lists containing this person | `PeopleService.GetListsContainingThisPerson` |
 | ✅ | GET | `/people/{id}/movies` | Get movie credits | `PeopleService.GetMovieCredits` |
 | ✅ | POST | `/people/{id}/report` | Report a person | `PeopleService.ReportPerson` |
@@ -241,6 +243,9 @@ Trakt API routes (from the contract) and whether trakt-sync implements them.
 | :---: | --- | --- | --- | --- |
 | ✅ | GET | `/recommendations/movies/` | Get movie recommendations | `RecommendationsService.GetMovieRecommendations` |
 | ✅ | DELETE | `/recommendations/movies/{id}` | Hide a movie recommendation | `RecommendationsService.HideMovieRecommendation` |
+| ⬜ | GET | `/recommendations/people/` | Get people to follow |  |
+| ⬜ | POST | `/recommendations/people/{id}/hide` | Hide a recommended person |  |
+| ⬜ | DELETE | `/recommendations/people/{id}/hide` | Unhide a recommended person |  |
 | ✅ | GET | `/recommendations/shows/` | Get show recommendations | `RecommendationsService.GetShowRecommendations` |
 | ✅ | DELETE | `/recommendations/shows/{id}` | Hide a show recommendation | `RecommendationsService.HideShowRecommendation` |
 
@@ -404,6 +409,8 @@ Trakt API routes (from the contract) and whether trakt-sync implements them.
 | ✅ | POST | `/users/hidden/{section}` | Add hidden items | `UsersService.AddHiddenItems` |
 | ✅ | POST | `/users/hidden/{section}/remove` | Remove hidden items | `UsersService.RemoveHiddenItems` |
 | ✅ | GET | `/users/reactions/comments` | Get comment reactions | `UsersService.GetCommentReactions` |
+| ⬜ | GET | `/users/me/following/people/` | Get followed people |  |
+| ⬜ | GET | `/users/me/following/people/titles` | Get upcoming titles from followed people |  |
 | ✅ | GET | `/users/requests/` | Get follow requests | `UsersService.GetFollowRequests` |
 | ✅ | GET | `/users/requests/following` | Get pending following requests | `UsersService.GetPendingFollowingRequests` |
 | ✅ | POST | `/users/requests/{id}` | Approve follow request | `UsersService.ApproveFollowRequest` |
@@ -521,7 +528,7 @@ The ⚠️ routes are live API gaps, not client bugs. A row that ends with "Upst
 
 | Go method | Route | Note |
 | --- | --- | --- |
-| `MoviesService.RefreshMovieMetadata`, `ShowsService.RefreshShowMetadata`, `PeopleService.RefreshPersonMetadata`, `SearchService.RemoveRecentSearch`, `UsersService.AddSavedFilters`, `DeleteSavedFilter`, `SyncService.UpdateFavorites`, `SocialRecommendationsService.*` | `POST /movies/{id}/refresh`, `/shows/{id}/refresh`, `/people/{id}/refresh`, `POST /search/recent/remove`, `POST /users/saved_filters`, `DELETE /users/saved_filters/{id}`, `PUT /sync/favorites`, `GET /social_recommendations/movies/`, `/shows/` | Trakt dropped these 9 routes from the contract on 2026-10-13 (trakt/trakt-api `f3a3b0c`), but the live API still served all of them then (checked 2026-10-13: 200/201/204, 426 for the VIP ones, while a made-up path answers 400 or 405; re-checked 2026-10-14 through the CLI against trakt/trakt-api `2349f49`: all still served, `PUT /sync/favorites` not re-run; re-checked 2026-11-08 against trakt/trakt-api `832622b`: the 8 routes other than `PUT /sync/favorites` still served, and `POST /users/saved_filters` and `DELETE /users/saved_filters/{id}` work for a non-VIP account). Re-checked 2026-11-20 with raw requests (GETs, the three refreshes, and a malformed JSON body on the other writes, so nothing was written): `GET /social_recommendations/movies` and `/shows`, the three refresh routes (for ids that answer 200 on their GET) and `POST /search/recent/remove` answer 404 with an empty body, the same as a made-up path; `POST /users/saved_filters` and `DELETE /users/saved_filters/{id}` answer 410 `{"error":"saved_filters_retired"}`; `PUT /sync/favorites` still answers 400 `invalid_request_body`, the same as the `POST /sync/history` control (again 2026-12-25). The actions and methods of the 8 gone routes were locked in the `deprecation` registry on 2026-11-20 (no request is sent); `PUT /sync/favorites` stays ✅, deprecated, and still sends its request. The rows stayed in the totals until their code was removed: `POST /movies/{id}/refresh`, `/shows/{id}/refresh`, `/people/{id}/refresh`, `POST /search/recent/remove` `GET /social_recommendations/movies/` and `/shows/` (the whole `social_recommendations` section), `POST /users/saved_filters` and `DELETE /users/saved_filters/{id}` left the table on 2026-12-07, when the code behind `movies -a refresh`, `shows -a refresh`, `people -a refresh`, `search -a remove_recent`, `social_recommendations -a movies` and `-a shows`, and `users -a add_saved_filters` and `delete_saved_filter` was removed. Only `PUT /sync/favorites` stays, so the total is one more than the 333 routes in the contract (2026-12-25). |
+| `MoviesService.RefreshMovieMetadata`, `ShowsService.RefreshShowMetadata`, `PeopleService.RefreshPersonMetadata`, `SearchService.RemoveRecentSearch`, `UsersService.AddSavedFilters`, `DeleteSavedFilter`, `SyncService.UpdateFavorites`, `SocialRecommendationsService.*` | `POST /movies/{id}/refresh`, `/shows/{id}/refresh`, `/people/{id}/refresh`, `POST /search/recent/remove`, `POST /users/saved_filters`, `DELETE /users/saved_filters/{id}`, `PUT /sync/favorites`, `GET /social_recommendations/movies/`, `/shows/` | Trakt dropped these 9 routes from the contract on 2026-10-13 (trakt/trakt-api `f3a3b0c`), but the live API still served all of them then (checked 2026-10-13: 200/201/204, 426 for the VIP ones, while a made-up path answers 400 or 405; re-checked 2026-10-14 through the CLI against trakt/trakt-api `2349f49`: all still served, `PUT /sync/favorites` not re-run; re-checked 2026-11-08 against trakt/trakt-api `832622b`: the 8 routes other than `PUT /sync/favorites` still served, and `POST /users/saved_filters` and `DELETE /users/saved_filters/{id}` work for a non-VIP account). Re-checked 2026-11-20 with raw requests (GETs, the three refreshes, and a malformed JSON body on the other writes, so nothing was written): `GET /social_recommendations/movies` and `/shows`, the three refresh routes (for ids that answer 200 on their GET) and `POST /search/recent/remove` answer 404 with an empty body, the same as a made-up path; `POST /users/saved_filters` and `DELETE /users/saved_filters/{id}` answer 410 `{"error":"saved_filters_retired"}`; `PUT /sync/favorites` still answers 400 `invalid_request_body`, the same as the `POST /sync/history` control (again 2026-12-25). The actions and methods of the 8 gone routes were locked in the `deprecation` registry on 2026-11-20 (no request is sent); `PUT /sync/favorites` stays ✅, deprecated, and still sends its request. The rows stayed in the totals until their code was removed: `POST /movies/{id}/refresh`, `/shows/{id}/refresh`, `/people/{id}/refresh`, `POST /search/recent/remove` `GET /social_recommendations/movies/` and `/shows/` (the whole `social_recommendations` section), `POST /users/saved_filters` and `DELETE /users/saved_filters/{id}` left the table on 2026-12-07, when the code behind `movies -a refresh`, `shows -a refresh`, `people -a refresh`, `search -a remove_recent`, `social_recommendations -a movies` and `-a shows`, and `users -a add_saved_filters` and `delete_saved_filter` was removed. Only `PUT /sync/favorites` stays, so the total is one more than the 340 routes in the contract (2026-12-29). |
 | `MoviesService.GetHotMovies`, `GetStreamingMovies` | `GET /movies/hot`, `/movies/streaming/{period}` | live API returns 404 (checked 2026-09-24; streaming with `{"error":"endpoint removed"}`). Trakt answered [trakt/trakt-api#1074](https://github.com/trakt/trakt-api/issues/1074): the streaming charts are retired and hot was never served; on 2026-11-17 the contract removed these two routes and `GET /shows/hot`, `/shows/streaming/{period}` (trakt/trakt-api `e9bf819`). The code behind the movie actions and methods is removed (2026-12-07, `deprecation` registry): they send no request, and the movie rows left the table like the shows rows. |
 | `YounifyService.*` | `/younify/*` (all 6 routes) | `GET /younify/connections` returns 401 for the maintainer's OAuth token, and the developer portal's own "try it" gets 401 too (checked 2026-09-25); 403 on 2026-10-31 and again on 2026-11-14. Younify looks limited to Trakt's own apps. The other routes change the account and were not tried; assumed the same. The CLI explains a 401 or 403. Since 2026-10-29 the contract (trakt/trakt-api `28e57aa`) adds `POST /younify/users/refresh` (the service in the body) and an optional `skip_sync` body on every refresh route; since 2026-11-18 (`0c044fd`) it marks all 6 routes first-party only (403). trakt-sync sends `skip_sync` from `younify -a refresh -skip_sync` and has `YounifyService.RefreshServiceByBody` for the body route (library only, the CLI keeps the path routes); both are mock-tested only. Upstream issue: [trakt/trakt-api#1075](https://github.com/trakt/trakt-api/issues/1075) |
 | `UsersService.GetMonthInReview`, `GetYearInReview`, `GetSocialActivity` | `GET /users/{id}/mir/{year}/{month}`, `/users/{id}/yir/{year}`, `/users/{id}/yir/{year}/{year_end}`, `/users/{id}/yir/all`, `/users/{id}/{type}/activities` | live API returns 401 for month and year in review while `GET /users/reactions/comments` (OAuth required) works with the same token (checked 2026-09-25, again 2026-10-31, 2026-11-04 and 2026-11-08). Since 2026-11-09 the contract documents why (trakt/trakt-api `c37ae56`): only official Trakt apps can call these routes, the profile owner needs VIP, and other apps get a 401. The same commit added `yir/{year}/{year_end}` and `yir/all` with the same access; trakt-sync does not implement them. The CLI explains the 401. Activities answered 403 on 2026-10-31, and the contract marks it limited to first-party apps; the CLI explains the 403 as limited access. |

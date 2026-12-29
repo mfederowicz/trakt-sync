@@ -34,6 +34,8 @@ schedule.
 
 - `people -a summary` keeps `followable`, whether users can follow this person, and `sync -a last_activities` keeps `people`, with the last time you followed a person (`followed_at`) and hid a recommended one (`hidden_at`). Before, the export dropped both.
 - Library: `str.Person.Followable`, `str.UserLastActivities.People` and `str.PeopleActivities`.
+- `people -a follow -i <person>` (Trakt VIP only) follows an actor, director, writer or creator and exports `followed_at` with the person; `people -a unfollow -i <person>` stops following them and works without VIP.
+- Library: `PeopleService.FollowPerson`, `PeopleService.UnfollowPerson` and `str.FollowedPerson`.
 
 ### Changed
 

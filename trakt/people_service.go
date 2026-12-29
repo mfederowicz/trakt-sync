@@ -282,3 +282,41 @@ func (p *PeopleService) ReportPerson(ctx context.Context, id string, report *str
 
 	return resp, nil
 }
+
+// FollowPerson Follow an actor, director, writer or creator (VIP only). The response status is 201 for a new follow
+// and 200 when the user already follows the person. A person who cannot be followed gives a *ConflictError.
+//
+// API docs: https://developer.trakt.tv/?section=reference&operation=postPeopleFollow
+func (p *PeopleService) FollowPerson(ctx context.Context, id string) (*str.FollowedPerson, *str.Response, error) {
+	var url = fmt.Sprintf("people/%s/follow", id)
+	req, err := p.client.NewRequest(http.MethodPost, url, nil)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	result := new(str.FollowedPerson)
+	resp, err := p.client.Do(ctx, req, result)
+	if err != nil {
+		return nil, resp, err
+	}
+
+	return result, resp, nil
+}
+
+// UnfollowPerson Stop following a person. It also succeeds when the user did not follow them.
+//
+// API docs: https://developer.trakt.tv/?section=reference&operation=deletePeopleUnfollow
+func (p *PeopleService) UnfollowPerson(ctx context.Context, id string) (*str.Response, error) {
+	var url = fmt.Sprintf("people/%s/follow", id)
+	req, err := p.client.NewRequest(http.MethodDelete, url, nil)
+	if err != nil {
+		return nil, err
+	}
+
+	resp, err := p.client.Do(ctx, req, nil)
+	if err != nil {
+		return resp, err
+	}
+
+	return resp, nil
+}
