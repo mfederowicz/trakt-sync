@@ -535,6 +535,19 @@ $ ./trakt-sync users -a followers -u username
 ```console
 $ ./trakt-sync users -a following -u username
 ```
+##### Get followed people (VIP only)
+The actors, directors, writers and creators you follow, newest first (`people -a follow` follows one). Always your own account, `-u` is ignored.
+Without Trakt VIP the action stops with an error:
+```console
+$ ./trakt-sync users -a following_people
+```
+##### Get upcoming titles from followed people (VIP only)
+Movies and shows that are not out yet and have someone you follow on them, soonest first, titles with no date last. `people` holds everyone
+you follow on that title with their `roles` (`acting`, `directing`, `writing`, `creating`). Always your own account, `-u` is ignored.
+All pages are fetched (paging follows `per_page` and `pages_limit`):
+```console
+$ ./trakt-sync users -a following_people_titles
+```
 ##### Get friends
 ```console
 $ ./trakt-sync users -a friends -u username

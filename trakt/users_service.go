@@ -992,6 +992,46 @@ func (u *UsersService) GetFollowing(ctx context.Context, user string, options *u
 	return items, resp, nil
 }
 
+// GetFollowedPeople Returns the actors, directors, writers and creators the authenticated user follows, newest first
+// (VIP only). GetFollowing returns followed users.
+// API docs: https://developer.trakt.tv/?section=reference&operation=getUsersFollowedPeopleAll
+func (u *UsersService) GetFollowedPeople(ctx context.Context) ([]*str.FollowedPerson, *str.Response, error) {
+	req, err := u.client.NewRequest(http.MethodGet, "users/me/following/people", nil)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	list := []*str.FollowedPerson{}
+	resp, err := u.client.Do(ctx, req, &list)
+	if err != nil {
+		return nil, resp, err
+	}
+
+	return list, resp, nil
+}
+
+// GetFollowedPeopleTitles Returns movies and shows that are not out yet and have a person the authenticated user
+// follows on them, soonest first, titles with no date last (VIP only).
+// API docs: https://developer.trakt.tv/?section=reference&operation=getUsersFollowedPeopleTitles
+func (u *UsersService) GetFollowedPeopleTitles(ctx context.Context, opts *uri.ListOptions) ([]*str.FollowedPersonTitle, *str.Response, error) {
+	url, err := uri.AddQuery("users/me/following/people/titles", opts)
+	if err != nil {
+		return nil, nil, err
+	}
+	req, err := u.client.NewRequest(http.MethodGet, url, nil)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	list := []*str.FollowedPersonTitle{}
+	resp, err := u.client.Do(ctx, req, &list)
+	if err != nil {
+		return nil, resp, err
+	}
+
+	return list, resp, nil
+}
+
 // GetFriends Returns all friends for a user including when the relationship began.
 // Friendship is a 2 way relationship where each user follows the other.
 // API docs: https://developer.trakt.tv/?section=reference&operation=getUsersFriends

@@ -43,6 +43,8 @@ func TestUsersReviewAndActivityFlags(t *testing.T) {
 		{name: "activities ignore flags", args: []string{"-a", "activities", "-t", "friends", "-ignore_collected", "true", "-ignore_watched=true", "-ignore_watchlisted", "false"},
 			wantType: "friends", wantOutput: "export_users_activities_friends.json", wantIgnore: []string{"true", "true", "false"}},
 		{name: "comment reactions", args: []string{"-a", "comment_reactions"}, wantOutput: "export_users_comment_reactions.json"},
+		{name: "following people", args: []string{"-a", "following_people"}, wantOutput: "export_users_following_people.json"},
+		{name: "following people titles", args: []string{"-a", "following_people_titles"}, wantOutput: "export_users_following_people_titles.json"},
 	}
 	for _, tt := range tests {
 		tt := tt

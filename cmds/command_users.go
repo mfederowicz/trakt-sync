@@ -139,6 +139,9 @@ func usersListsFunc(cmd *Command, _ ...string) error {
 		consts.DataSyncPaused:      handlers.UsersDataSyncItemsHandler{},
 		consts.DataSyncSkipped:     handlers.UsersDataSyncItemsHandler{},
 		consts.UndoDataSync:        handlers.UsersUndoDataSyncHandler{},
+
+		consts.FollowingPeople:       handlers.UsersFollowingPeopleHandler{},
+		consts.FollowingPeopleTitles: handlers.UsersFollowingPeopleTitlesHandler{},
 	}
 
 	handler, err = cmd.common.GetHandlerForMap(options.Action, allHandlers)
@@ -150,7 +153,8 @@ func usersListsFunc(cmd *Command, _ ...string) error {
 		consts.UpdateList, consts.DeleteList, consts.ListLikes, consts.ListLike, consts.ListItems,
 		consts.AddListItems, consts.RemoveListItems, consts.ReorderListItems, consts.UpdateListItem,
 		consts.ListComments, consts.ListReport, consts.Follow, consts.Unfollow, consts.BlockedUsers,
-		consts.Block, consts.Unblock, consts.Followers, consts.Following, consts.Friends, consts.History, consts.Ratings,
+		consts.Block, consts.Unblock, consts.Followers, consts.Following, consts.FollowingPeople, consts.FollowingPeopleTitles,
+		consts.Friends, consts.History, consts.Ratings,
 		consts.Watchlist, consts.WatchlistComments, consts.Favorites, consts.FavoritesComments, consts.Watching,
 		consts.Watched, consts.Stats, consts.Report, consts.SmartLists, consts.SmartList, consts.AddSmartList,
 		consts.UpdateSmartList, consts.DeleteSmartList, consts.SmartListDrafts, consts.SmartListDraft, consts.ConvertToSmartList,

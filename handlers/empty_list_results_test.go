@@ -102,6 +102,8 @@ func TestListHandlersEmptyResult(t *testing.T) {
 		{module: "users", name: "blocked_users", handler: UsersBlockedUsersHandler{}},
 		{module: "users", name: "followers", handler: UsersFollowersHandler{}},
 		{module: "users", name: "following", handler: UsersFollowingHandler{}},
+		{module: "users", name: "following_people", handler: UsersFollowingPeopleHandler{}},
+		{module: "users", name: "following_people_titles", handler: UsersFollowingPeopleTitlesHandler{}},
 		{module: "users", name: "friends", handler: UsersFriendsHandler{}},
 		{module: "users", name: "smart_lists", handler: UsersSmartListsHandler{}},
 		{module: "users", name: "data_syncs", handler: UsersDataSyncsHandler{}},

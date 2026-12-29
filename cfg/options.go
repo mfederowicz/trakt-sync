@@ -1087,7 +1087,7 @@ func getOutputForModuleUsers(options *str.Options) string {
 			strType+"_"+strSection)
 	case consts.Settings, consts.Profile, consts.Likes, consts.FollowingRequests, consts.FollowerRequests,
 		consts.ListLikes, consts.ListItems, consts.Follow, consts.BlockedUsers, consts.Followers, consts.Following,
-		consts.Friends, consts.History, consts.Ratings, consts.Watchlist, consts.WatchlistComments, consts.Favorites,
+		consts.FollowingPeople, consts.FollowingPeopleTitles, consts.Friends, consts.History, consts.Ratings, consts.Watchlist, consts.WatchlistComments, consts.Favorites,
 		consts.FavoritesComments:
 		options.Output = fmt.Sprintf(
 			consts.DefaultOutputFormat2,
