@@ -369,6 +369,16 @@ func notOpenToAPIApps(action string, err error) error {
 	return nil
 }
 
+// vipOnlyError explains a 403 on the follow and recommend people routes, which Trakt documents as vip_required
+// (other VIP only routes answer 426, see cli.HandleVIPResponse). It returns nil for any other error.
+func vipOnlyError(action string, err error) error {
+	var forbidden *trakt.ForbiddenError
+	if errors.As(err, &forbidden) {
+		return fmt.Errorf(consts.VIPOnlyMsg, action, err)
+	}
+	return nil
+}
+
 // sortRouteType maps -t to the {type} of the users watchlist / favorites /{type}/{sort} routes and checks -sort.
 func sortRouteType(section string, options *str.Options) (string, error) {
 	valid := cfg.UsersSortPathValues

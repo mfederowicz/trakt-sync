@@ -53,3 +53,14 @@ people -a refresh is removed since 2026-12-07: Trakt removed this endpoint from 
 $ ./trakt-sync people -a report -i john-wayne -r metadata -message "birthday is wrong"
 ```
 `-r` is one of: `duplicate`, `remove`, `data_refresh`, `metadata`, `adult`, `language`, `spam`, `tmdb`, `other`.
+##### Follow a person (VIP only)
+Follow an actor, director, writer or creator. The export holds `followed_at` and the `person`; following someone again keeps the original date.
+`followable` in `people -a summary` says whether a person can be followed. Without Trakt VIP the action stops with an error:
+```console
+$ ./trakt-sync people -a follow -i bryan-cranston
+```
+##### Unfollow a person
+Works without VIP. Trakt answers the same when you did not follow the person:
+```console
+$ ./trakt-sync people -a unfollow -i bryan-cranston
+```

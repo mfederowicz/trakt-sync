@@ -128,6 +128,8 @@ const (
 	PeopleSortUsage              = "lists sort: popular, likes, comments, items, added, updated"
 	PeopleTypeUsage              = "lists type: all, personal, official, watchlist, favorites"
 	PersonLanguageRejected       = "language %q rejected by Trakt, use a code like pt or pt-br: %w"
+	PersonNotFollowable          = "person %s cannot be followed, see followable in people -a summary"
+	PersonNotFoundWithID         = "person %s not found"
 	PersonReportPending          = "person %s already has a pending report from this user"
 	SeasonIDReportPending        = "season %s already has a pending report from this user"
 	EpisodeIDReportPending       = "episode %s already has a pending report from this user"
@@ -181,6 +183,7 @@ const (
 	RecommendationNotFoundWithID = "recommendation not found with Id:%s"
 	RemoveUsage                  = "allow remove item"
 	ReplyUsage                   = "allow to overwrite reply"
+	FollowedPeopleLimit          = "you already follow the most people Trakt allows: %w"
 	FollowerRequestUsage         = "allow to overwrite follower_request"
 	ResetAtUsage                 = "allow to overwrite reset_at"
 	ScrobbleError                = "scrobble error:%w"
@@ -262,5 +265,6 @@ const (
 	UsersStatsNoContent          = "users -a stats: Trakt has no stats for %s (stats are computed for VIP users only), nothing was written"
 	VerboseUsage                 = "print additional verbose information"
 	VersionUsage                 = "get trakt-sync version"
+	VIPOnlyMsg                   = "%s is for Trakt VIP users only: %w"
 	WatchedProgressError         = "watched progress error:%w"
 )

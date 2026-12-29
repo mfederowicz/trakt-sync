@@ -44,12 +44,14 @@ func peopleFunc(cmd *Command, _ ...string) error {
 		consts.ShowEpisodes: handlers.PeopleShowEpisodesHandler{},
 		consts.Lists:        handlers.PeopleListsHandler{},
 
-		consts.Report: handlers.PeopleReportHandler{},
+		consts.Report:   handlers.PeopleReportHandler{},
+		consts.Follow:   handlers.PeopleFollowHandler{},
+		consts.Unfollow: handlers.PeopleUnfollowHandler{},
 	}
 	handler, err := cmd.common.GetHandlerForMap(options.Action, allHandlers)
 
 	if err != nil {
-		cmd.common.GenActionsUsage(cmd.Name, []string{consts.Updates, consts.UpdatedIDs, consts.Summary, consts.Movies, consts.Shows, consts.ShowEpisodes, consts.Lists, consts.Refresh, consts.Report})
+		cmd.common.GenActionsUsage(cmd.Name, []string{consts.Updates, consts.UpdatedIDs, consts.Summary, consts.Movies, consts.Shows, consts.ShowEpisodes, consts.Lists, consts.Refresh, consts.Report, consts.Follow, consts.Unfollow})
 		return unknownActionError(cmd.Name, options.Action)
 	}
 
