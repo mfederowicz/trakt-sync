@@ -32,6 +32,14 @@ schedule.
 
 ### Added
 
+### Changed
+
+### Fixed
+
+## [1.35.0] - 2026-12-29
+
+### Added
+
 - `people -a summary` keeps `followable`, whether users can follow this person, and `sync -a last_activities` keeps `people`, with the last time you followed a person (`followed_at`) and hid a recommended one (`hidden_at`). Before, the export dropped both.
 - Library: `str.Person.Followable`, `str.UserLastActivities.People` and `str.PeopleActivities`.
 - `people -a follow -i <person>` (Trakt VIP only) follows an actor, director, writer or creator and exports `followed_at` with the person; `people -a unfollow -i <person>` stops following them and works without VIP.
@@ -41,8 +49,6 @@ schedule.
 - `recommendations -a people` (Trakt VIP only) exports up to 24 people you may want to follow, with their `role`, the titles you know them from and `source` (`taste` or `popular`). `-hide -i <person>` stops Trakt from recommending a person, and the new flag `-unhide -i <person>` undoes it; `-unhide` works only with `-a people`.
 - Library: `RecommendationsService.GetPeopleRecommendations`, `HidePersonRecommendation` and `UnhidePersonRecommendation`, `str.RecommendedPeople`, `str.RecommendedPerson`, `str.RecommendedPersonTitle` and `str.Options.Unhide`.
 - Library: `str.UserLastActivities.Collaborations`, `str.Comments.ReactedAt`, `str.Lists.ReactedAt` and `str.Collaborations`.
-
-### Changed
 
 ### Fixed
 
@@ -991,7 +997,8 @@ schedule.
 - First release, with the `calendars`, `collection`, `help`, `history`, `lists`, `people`, `search` and `watchlist`
   commands exporting Trakt data to JSON.
 
-[Unreleased]: https://github.com/mfederowicz/trakt-sync/compare/v1.34.0...HEAD
+[Unreleased]: https://github.com/mfederowicz/trakt-sync/compare/v1.35.0...HEAD
+[1.35.0]: https://github.com/mfederowicz/trakt-sync/compare/v1.34.0...v1.35.0
 [1.34.0]: https://github.com/mfederowicz/trakt-sync/compare/v1.33.0...v1.34.0
 [1.33.0]: https://github.com/mfederowicz/trakt-sync/compare/v1.32.0...v1.33.0
 [1.32.0]: https://github.com/mfederowicz/trakt-sync/compare/v1.31.0...v1.32.0
