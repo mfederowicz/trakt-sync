@@ -40,10 +40,13 @@ schedule.
 - Library: `UsersService.GetFollowedPeople`, `UsersService.GetFollowedPeopleTitles`, `str.FollowedPersonTitle` and `str.FollowedPersonRoles`.
 - `recommendations -a people` (Trakt VIP only) exports up to 24 people you may want to follow, with their `role`, the titles you know them from and `source` (`taste` or `popular`). `-hide -i <person>` stops Trakt from recommending a person, and the new flag `-unhide -i <person>` undoes it; `-unhide` works only with `-a people`.
 - Library: `RecommendationsService.GetPeopleRecommendations`, `HidePersonRecommendation` and `UnhidePersonRecommendation`, `str.RecommendedPeople`, `str.RecommendedPerson`, `str.RecommendedPersonTitle` and `str.Options.Unhide`.
+- Library: `str.UserLastActivities.Collaborations`, `str.Comments.ReactedAt`, `str.Lists.ReactedAt` and `str.Collaborations`.
 
 ### Changed
 
 ### Fixed
+
+- `sync -a last_activities` keeps `collaborations` (`updated_at`) and the `reacted_at` dates of `comments` and `lists`. Before, the export dropped them without a word.
 
 ### Removed
 
