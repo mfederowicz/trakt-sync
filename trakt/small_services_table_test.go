@@ -62,6 +62,22 @@ func TestRecommendationsServiceRequests(t *testing.T) {
 				_, err := c.Recommendations.HideShowRecommendation(ctx, "922")
 				return nil, err
 			}},
+		{name: "HidePersonRecommendation", method: http.MethodPost, path: "/recommendations/people/bryan-cranston/hide", status: http.StatusNoContent,
+			call: func(c *Client) (any, error) {
+				_, err := c.Recommendations.HidePersonRecommendation(ctx, "bryan-cranston")
+				return nil, err
+			}},
+		{name: "UnhidePersonRecommendation", method: http.MethodDelete, path: "/recommendations/people/bryan-cranston/hide", status: http.StatusNoContent,
+			call: func(c *Client) (any, error) {
+				_, err := c.Recommendations.UnhidePersonRecommendation(ctx, "bryan-cranston")
+				return nil, err
+			}},
+		{name: "GetPeopleRecommendations", method: http.MethodGet, path: "/recommendations/people",
+			body: `{"source":"taste","people":[{"person":{"name":"Bryan Cranston"},"role":"acting","watched_count":3,"titles":[{"type":"show","show":{"title":"Breaking Bad"}}]}]}`,
+			call: func(c *Client) (any, error) {
+				r, _, err := c.Recommendations.GetPeopleRecommendations(ctx)
+				return r, err
+			}},
 		{name: "GetMovieRecommendations", method: http.MethodGet, path: "/recommendations/movies", query: "limit=10", body: recommendations,
 			call: func(c *Client) (any, error) {
 				r, _, err := c.Recommendations.GetMovieRecommendations(ctx, opts)

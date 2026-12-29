@@ -342,6 +342,7 @@ func setOptionsDependsOnModuleScrobble(options str.Options) str.Options {
 func setOptionsDependsOnModuleRecommendations(options str.Options) str.Options {
 	options.Action = *_recommendationsAction
 	options.Hide = *_recommendationsHide
+	options.Unhide = *_recommendationsUnhide
 	options.InternalID = *_recommendationsInternalID
 	options.Theme = *_recommendationsTheme
 	return _recommendationsFilters.apply(options)

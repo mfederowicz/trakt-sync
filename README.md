@@ -93,7 +93,7 @@ One exception: `type` in the config file is ignored by `episodes`, `lists`, `mov
 - [`networks`](./docs/networks.md) - Get a list of all TV networks
 - [`notes`](./docs/notes.md) - Manage notes created by user
 - [`people`](./docs/people.md) - Returns all data for selected person.
-- [`recommendations`](./docs/recommendations.md) - Recommendations manage movie and shows recommendations for user
+- [`recommendations`](./docs/recommendations.md) - Recommendations manage movie, shows and people recommendations for user
 - [`scrobble`](./docs/scrobble.md) - Scrobble for start/pause/stop movie,show,episode
 - [`search`](./docs/search.md) - Searches can use queries or ID lookups.
 - [`seasons`](./docs/seasons.md) - Returns data about seasons: summary, season, episodes, translations, comments etc...

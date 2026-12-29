@@ -69,6 +69,7 @@ type Options struct {
 	Format            string
 	Hidden            string
 	Hide              bool
+	Unhide            bool
 	HideItems         string
 	ID                string
 	IgnoreCollected   string

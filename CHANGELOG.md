@@ -38,6 +38,8 @@ schedule.
 - Library: `PeopleService.FollowPerson`, `PeopleService.UnfollowPerson` and `str.FollowedPerson`.
 - `users -a following_people` (Trakt VIP only) exports the actors, directors, writers and creators you follow, newest first; `users -a following_people_titles` (Trakt VIP only) exports their movies and shows that are not out yet, soonest first, with the people you follow on each title and their `roles`. Both are for your own account.
 - Library: `UsersService.GetFollowedPeople`, `UsersService.GetFollowedPeopleTitles`, `str.FollowedPersonTitle` and `str.FollowedPersonRoles`.
+- `recommendations -a people` (Trakt VIP only) exports up to 24 people you may want to follow, with their `role`, the titles you know them from and `source` (`taste` or `popular`). `-hide -i <person>` stops Trakt from recommending a person, and the new flag `-unhide -i <person>` undoes it; `-unhide` works only with `-a people`.
+- Library: `RecommendationsService.GetPeopleRecommendations`, `HidePersonRecommendation` and `UnhidePersonRecommendation`, `str.RecommendedPeople`, `str.RecommendedPerson`, `str.RecommendedPersonTitle` and `str.Options.Unhide`.
 
 ### Changed
 

@@ -31,7 +31,7 @@ Trakt API routes (from the contract) and whether trakt-sync implements them.
 | [`notes`](#notes) | 5 | 0 | 0 | 0 | 0 | 5 |
 | [`oauth`](#oauth) | 3 | 0 | 0 | 0 | 2 | 5 |
 | [`people`](#people) | 9 | 0 | 0 | 2 | 0 | 11 |
-| [`recommendations`](#recommendations) | 4 | 0 | 3 | 0 | 0 | 7 |
+| [`recommendations`](#recommendations) | 7 | 0 | 0 | 0 | 0 | 7 |
 | [`scrobble`](#scrobble) | 3 | 0 | 0 | 0 | 0 | 3 |
 | [`search`](#search) | 5 | 0 | 0 | 0 | 0 | 5 |
 | [`seasons`](#seasons) | 1 | 0 | 0 | 0 | 0 | 1 |
@@ -42,7 +42,7 @@ Trakt API routes (from the contract) and whether trakt-sync implements them.
 | [`users`](#users) | 88 | 0 | 0 | 14 | 1 | 103 |
 | [`watchnow`](#watchnow) | 2 | 0 | 0 | 0 | 0 | 2 |
 | [`younify`](#younify) | 0 | 0 | 0 | 6 | 0 | 6 |
-| **Total** | **309** | **0** | **3** | **26** | **3** | **341** |
+| **Total** | **312** | **0** | **0** | **26** | **3** | **341** |
 
 ## awards
 
@@ -243,9 +243,9 @@ Trakt API routes (from the contract) and whether trakt-sync implements them.
 | :---: | --- | --- | --- | --- |
 | ✅ | GET | `/recommendations/movies/` | Get movie recommendations | `RecommendationsService.GetMovieRecommendations` |
 | ✅ | DELETE | `/recommendations/movies/{id}` | Hide a movie recommendation | `RecommendationsService.HideMovieRecommendation` |
-| ⬜ | GET | `/recommendations/people/` | Get people to follow |  |
-| ⬜ | POST | `/recommendations/people/{id}/hide` | Hide a recommended person |  |
-| ⬜ | DELETE | `/recommendations/people/{id}/hide` | Unhide a recommended person |  |
+| ✅ | GET | `/recommendations/people/` | Get people to follow | `RecommendationsService.GetPeopleRecommendations` |
+| ✅ | POST | `/recommendations/people/{id}/hide` | Hide a recommended person | `RecommendationsService.HidePersonRecommendation` |
+| ✅ | DELETE | `/recommendations/people/{id}/hide` | Unhide a recommended person | `RecommendationsService.UnhidePersonRecommendation` |
 | ✅ | GET | `/recommendations/shows/` | Get show recommendations | `RecommendationsService.GetShowRecommendations` |
 | ✅ | DELETE | `/recommendations/shows/{id}` | Hide a show recommendation | `RecommendationsService.HideShowRecommendation` |
 
