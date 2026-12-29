@@ -15,6 +15,7 @@ type Person struct {
 	Gender             *string    `json:"gender,omitempty"`
 	KnownForDepartment *string    `json:"known_for_department,omitempty"`
 	UpdatedAt          *Timestamp `json:"updated_at,omitempty"`
+	Followable         *bool      `json:"followable,omitempty"`
 	CollectedAt        *Timestamp `json:"collected_at,omitempty"`
 	HiddenAt           *Timestamp `json:"hidden_at,omitempty"`
 }
