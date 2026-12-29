@@ -72,6 +72,8 @@ const (
 	Follow                = "follow"
 	Followers             = "followers"
 	Following             = "following"
+	FollowingPeople       = "following_people"
+	FollowingPeopleTitles = "following_people_titles"
 	Friends               = "friends"
 	FollowerRequests      = "follower_requests"
 	Genres                = "genres"

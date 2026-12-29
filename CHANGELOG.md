@@ -36,6 +36,8 @@ schedule.
 - Library: `str.Person.Followable`, `str.UserLastActivities.People` and `str.PeopleActivities`.
 - `people -a follow -i <person>` (Trakt VIP only) follows an actor, director, writer or creator and exports `followed_at` with the person; `people -a unfollow -i <person>` stops following them and works without VIP.
 - Library: `PeopleService.FollowPerson`, `PeopleService.UnfollowPerson` and `str.FollowedPerson`.
+- `users -a following_people` (Trakt VIP only) exports the actors, directors, writers and creators you follow, newest first; `users -a following_people_titles` (Trakt VIP only) exports their movies and shows that are not out yet, soonest first, with the people you follow on each title and their `roles`. Both are for your own account.
+- Library: `UsersService.GetFollowedPeople`, `UsersService.GetFollowedPeopleTitles`, `str.FollowedPersonTitle` and `str.FollowedPersonRoles`.
 
 ### Changed
 

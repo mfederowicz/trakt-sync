@@ -14,7 +14,8 @@ import (
 	"github.com/stretchr/testify/assert"
 )
 
-// TestUsersTypedRoutes checks that the typed ratings routes of the contract are reached through users -a ratings -t.
+// TestUsersTypedRoutes checks that the typed ratings routes of the contract are reached through users -a ratings -t,
+// and that the followed people routes always use the own account.
 func TestUsersTypedRoutes(t *testing.T) {
 	fs := afero.NewMemMapFs()
 	assert.NoError(t, fs.MkdirAll("/usr-typed/", consts.X755))
@@ -32,6 +33,8 @@ func TestUsersTypedRoutes(t *testing.T) {
 		{name: "ratings movies", args: []string{"-a", "ratings", "-t", "movies"}, wantPath: "/users/sean/ratings/movies"},
 		{name: "ratings shows", args: []string{"-a", "ratings", "-t", "shows"}, wantPath: "/users/sean/ratings/shows"},
 		{name: "ratings episodes", args: []string{"-a", "ratings", "-t", "episodes"}, wantPath: "/users/sean/ratings/episodes"},
+		{name: "following people ignores -u", args: []string{"-a", "following_people"}, wantPath: "/users/me/following/people"},
+		{name: "following people titles ignores -u", args: []string{"-a", "following_people_titles"}, wantPath: "/users/me/following/people/titles"},
 	}
 	for _, tt := range tests {
 		tt := tt

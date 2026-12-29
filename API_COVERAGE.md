@@ -39,10 +39,10 @@ Trakt API routes (from the contract) and whether trakt-sync implements them.
 | [`smart-lists`](#smart-lists) | 4 | 0 | 0 | 0 | 0 | 4 |
 | [`sync`](#sync) | 37 | 0 | 0 | 0 | 0 | 37 |
 | [`team`](#team) | 1 | 0 | 0 | 0 | 0 | 1 |
-| [`users`](#users) | 86 | 0 | 2 | 14 | 1 | 103 |
+| [`users`](#users) | 88 | 0 | 0 | 14 | 1 | 103 |
 | [`watchnow`](#watchnow) | 2 | 0 | 0 | 0 | 0 | 2 |
 | [`younify`](#younify) | 0 | 0 | 0 | 6 | 0 | 6 |
-| **Total** | **307** | **0** | **5** | **26** | **3** | **341** |
+| **Total** | **309** | **0** | **3** | **26** | **3** | **341** |
 
 ## awards
 
@@ -409,8 +409,8 @@ Trakt API routes (from the contract) and whether trakt-sync implements them.
 | ✅ | POST | `/users/hidden/{section}` | Add hidden items | `UsersService.AddHiddenItems` |
 | ✅ | POST | `/users/hidden/{section}/remove` | Remove hidden items | `UsersService.RemoveHiddenItems` |
 | ✅ | GET | `/users/reactions/comments` | Get comment reactions | `UsersService.GetCommentReactions` |
-| ⬜ | GET | `/users/me/following/people/` | Get followed people |  |
-| ⬜ | GET | `/users/me/following/people/titles` | Get upcoming titles from followed people |  |
+| ✅ | GET | `/users/me/following/people/` | Get followed people | `UsersService.GetFollowedPeople` |
+| ✅ | GET | `/users/me/following/people/titles` | Get upcoming titles from followed people | `UsersService.GetFollowedPeopleTitles` |
 | ✅ | GET | `/users/requests/` | Get follow requests | `UsersService.GetFollowRequests` |
 | ✅ | GET | `/users/requests/following` | Get pending following requests | `UsersService.GetPendingFollowingRequests` |
 | ✅ | POST | `/users/requests/{id}` | Approve follow request | `UsersService.ApproveFollowRequest` |
