@@ -62,7 +62,7 @@ $ ./trakt-sync shows -a collected -period all
 $ ./trakt-sync shows -a anticipated
 ```
 ##### Get anticipated show recommendations
-Needs your login (OAuth). Returns unreleased shows ranked for your taste, at most 100 in total, each with a `score` and its `released` date (`YYYY-MM-DD`, left out when Trakt does not know it yet). Takes no filters or `-ex`; paging follows `per_page` and `pages_limit`.
+Needs your login (OAuth). Returns unreleased shows ranked for your taste, at most 100 in total, each with a `score` and its `released` date (`YYYY-MM-DD`, left out when Trakt does not know it yet). `followed_people` lists the people you follow who worked on the title, with their `roles` (`acting`, `directing`, `writing` or `creating`), and is empty when there are none. Takes no filters or `-ex`; paging follows `per_page` and `pages_limit`.
 ```console
 $ ./trakt-sync shows -a anticipated_recommendations -> export_shows_anticipated_recommendations.json
 ```

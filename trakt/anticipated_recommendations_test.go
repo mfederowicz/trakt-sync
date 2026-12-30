@@ -11,11 +11,15 @@ import (
 )
 
 func TestGetAnticipatedRecommendations(t *testing.T) {
-	const body = `[{"score":0.92,"released":"2026-12-18","movie":{"title":"Avatar: Fire and Ash","ids":{"trakt":1}}},` +
-		`{"score":0.81,"released":null,"show":{"title":"Andor","ids":{"trakt":2}}}]`
+	const body = `[{"score":0.92,"released":"2026-12-18","followed_people":[{"person":{"name":"James Cameron","ids":{"trakt":3}},"roles":["directing","writing"]}],"movie":{"title":"Avatar: Fire and Ash","ids":{"trakt":1}}},` +
+		`{"score":0.81,"released":null,"followed_people":[],"show":{"title":"Andor","ids":{"trakt":2}}}]`
 	want := []*str.AnticipatedRecommendation{
-		{Score: test.Ptr(0.92), Released: str.String("2026-12-18"), Movie: &str.Movie{Title: str.String("Avatar: Fire and Ash"), IDs: &str.IDs{Trakt: test.Ptr(int64(1))}}},
-		{Score: test.Ptr(0.81), Show: &str.Show{Title: str.String("Andor"), IDs: &str.IDs{Trakt: test.Ptr(int64(2))}}},
+		{Score: test.Ptr(0.92), Released: str.String("2026-12-18"), Movie: &str.Movie{Title: str.String("Avatar: Fire and Ash"), IDs: &str.IDs{Trakt: test.Ptr(int64(1))}},
+			FollowedPeople: []*str.FollowedPersonRoles{
+				{Person: &str.Person{Name: str.String("James Cameron"), IDs: &str.IDs{Trakt: test.Ptr(int64(3))}}, Roles: []string{"directing", "writing"}},
+			}},
+		{Score: test.Ptr(0.81), Show: &str.Show{Title: str.String("Andor"), IDs: &str.IDs{Trakt: test.Ptr(int64(2))}},
+			FollowedPeople: []*str.FollowedPersonRoles{}},
 	}
 	ctx := context.Background()
 	opts := &uri.ListOptions{Page: 2, Limit: 50}

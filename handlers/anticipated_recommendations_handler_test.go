@@ -22,11 +22,12 @@ func TestAnticipatedRecommendationsHandlers(t *testing.T) {
 		body    string
 	}{
 		{name: "movies", handler: MoviesAnticipatedRecommendationsHandler{}, path: "/movies/recommendations/anticipated",
-			body: `[{"score":0.92,"released":"2026-12-18","movie":{"title":"Avatar: Fire and Ash","ids":{"trakt":1}}}]`},
+			body: `[{"score":0.92,"released":"2026-12-18","followed_people":[{"person":{"name":"James Cameron","ids":{"trakt":3}},"roles":["directing","writing"]}],"movie":{"title":"Avatar: Fire and Ash","ids":{"trakt":1}}}]`},
 		{name: "shows", handler: ShowsAnticipatedRecommendationsHandler{}, path: "/shows/recommendations/anticipated",
-			body: `[{"score":0.81,"released":null,"show":{"title":"Andor","ids":{"trakt":2}}}]`},
+			body: `[{"score":0.81,"released":null,"followed_people":[],"show":{"title":"Andor","ids":{"trakt":2}}}]`},
 		{name: "media", handler: MediaAnticipatedRecommendationsHandler{}, path: "/media/recommendations/anticipated",
-			body: `[{"score":0.92,"released":"2026-12-18","movie":{"title":"Avatar: Fire and Ash","ids":{"trakt":1}}},{"score":0.81,"released":null,"show":{"title":"Andor","ids":{"trakt":2}}}]`},
+			body: `[{"score":0.92,"released":"2026-12-18","followed_people":[{"person":{"name":"James Cameron","ids":{"trakt":3}},"roles":["directing","writing"]}],"movie":{"title":"Avatar: Fire and Ash","ids":{"trakt":1}}},` +
+				`{"score":0.81,"released":null,"followed_people":[],"show":{"title":"Andor","ids":{"trakt":2}}}]`},
 	}
 	for _, h := range handlers {
 		h := h

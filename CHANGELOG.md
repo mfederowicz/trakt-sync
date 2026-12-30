@@ -32,6 +32,9 @@ schedule.
 
 ### Added
 
+- `movies`, `shows` and `media -a anticipated_recommendations` keep `followed_people`: the people you follow who worked on the title, with their `roles`, empty when there are none. Before, the export dropped it.
+- Library: `str.AnticipatedRecommendation.FollowedPeople`.
+
 ### Changed
 
 ### Fixed
